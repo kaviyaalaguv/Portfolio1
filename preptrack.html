@@ -1716,7 +1716,126 @@ footer .buttons {
         transform: none;
     }
 }
+/* MOBILE OVERFLOW FIX — desktop styles unchanged */
 
+@media (max-width: 900px) {
+
+    html, body {
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    @supports (overflow: clip) {
+        html, body {
+            overflow-x: clip;
+        }
+    }
+
+    .hero-card,
+    .split-layout,
+    .landing-showcase,
+    .feature-block,
+    .feature-block.reverse {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero-card,
+    .hero-visual,
+    .board,
+    .feature-content,
+    .feature-image,
+    .info-card,
+    .evaluation-card,
+    .screen-card,
+    .prototype-panel,
+    .project-meta,
+    .split-layout > *,
+    .landing-showcase > *,
+    .hero-secondary-screens > *,
+    .feature-point > * {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .hero-card {
+        overflow: hidden;
+    }
+
+    .hero-secondary-screens {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .meta-value,
+    .section-title,
+    .hero-title,
+    .feature-content,
+    .board figcaption,
+    .note {
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .card-grid,
+    .card-grid.two,
+    .evaluation-grid,
+    .gallery {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .nav-links {
+        min-width: 0;
+        width: min(260px, calc(100% - 36px));
+    }
+
+    .btn {
+        max-width: 100%;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .board figcaption {
+        flex-wrap: wrap;
+    }
+
+    .journey-step,
+    .tag {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    .lightbox {
+        max-width: calc(100% - 24px);
+    }
+
+    .lightbox-controls {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .hero-card {
+        padding-inline: 14px;
+    }
+
+    .hero-title {
+        font-size: clamp(30px, 10vw, 36px);
+    }
+
+    .project-meta {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .btn {
+        padding-inline: 16px;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+}
 </style>
 </head>
 
