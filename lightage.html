@@ -1,0 +1,5101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hospitality Lighting Catalogue | Kaviya Alagu V</title>
+
+<meta name="description" content="A commercial graphic design case study exploring technical product presentation, catalogue layout, visual hierarchy and hospitality lighting programmes for United Hotel Supply.">
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2300c6ff'/%3E%3Cstop offset='100%25' stop-color='%230072ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='46' fill='url(%23g)'/%3E%3Ccircle cx='50' cy='50' r='24' fill='white' opacity='0.18'/%3E%3Cpath d='M34 52 L46 64 L68 38' stroke='white' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+<style>
+
+/* ========================================
+   GLOBAL DESIGN SYSTEM
+======================================== */
+
+:root{
+    --background:#000000;
+    --surface:#0d0d12;
+    --text:#ffffff;
+    --muted:rgba(255,255,255,0.70);
+    --subtle:rgba(255,255,255,0.46);
+    --purple:#7c3aed;
+    --indigo:#6366f1;
+    --highlight:#c4b5fd;
+    --border:rgba(255,255,255,0.09);
+    --glass:linear-gradient(
+        145deg,
+        rgba(255,255,255,0.06),
+        rgba(255,255,255,0.02)
+    );
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+    scroll-padding-top:120px;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:
+        radial-gradient(
+            ellipse at 10% 0%,
+            rgba(124,58,237,0.15),
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 90% 10%,
+            rgba(59,130,246,0.12),
+            transparent 35%
+        ),
+        #000;
+    color:var(--text);
+    overflow-x:hidden;
+    line-height:1.8;
+}
+
+::selection{
+    background:#7c3aed;
+    color:#fff;
+}
+
+a{
+    color:inherit;
+    text-decoration:none;
+}
+
+button{
+    font:inherit;
+}
+
+button,a{
+    -webkit-tap-highlight-color:transparent;
+}
+
+button:focus-visible,
+a:focus-visible{
+    outline:2px solid var(--highlight);
+    outline-offset:5px;
+}
+
+img{
+    display:block;
+    max-width:100%;
+}
+
+h1,h2,h3,h4{
+    font-family:'Space Grotesk',sans-serif;
+    line-height:1.2;
+}
+
+p{
+    color:var(--muted);
+    font-size:15px;
+    line-height:1.9;
+}
+
+.container{
+    width:min(1320px,calc(100% - 140px));
+    margin:0 auto;
+}
+
+main,
+footer{
+    position:relative;
+    z-index:2;
+}
+
+/* ========================================
+   AMBIENT BACKGROUND
+======================================== */
+
+.ambient-glow{
+    position:fixed;
+    width:500px;
+    height:500px;
+    border-radius:50%;
+    filter:blur(170px);
+    pointer-events:none;
+    z-index:0;
+    opacity:0.13;
+}
+
+.glow-purple{
+    background:#7c3aed;
+    top:-180px;
+    left:-180px;
+}
+
+.glow-blue{
+    background:#2563eb;
+    bottom:0;
+    right:-250px;
+}
+
+.cursor-glow{
+    position:fixed;
+    top:0;
+    left:0;
+    width:320px;
+    height:320px;
+    background:radial-gradient(
+        circle,
+        rgba(255,255,255,0.045),
+        transparent 70%
+    );
+    transform:translate(-50%,-50%);
+    pointer-events:none;
+    z-index:1;
+    opacity:0;
+    transition:opacity 0.3s;
+}
+
+/* ========================================
+   SCROLL PROGRESS
+======================================== */
+
+.progress-bar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:0%;
+    height:3px;
+    background:linear-gradient(
+        90deg,
+        #7c3aed,
+        #6366f1,
+        #c4b5fd
+    );
+    box-shadow:0 0 15px rgba(124,58,237,0.65);
+    z-index:3000;
+}
+
+/* ========================================
+   NAVIGATION
+======================================== */
+
+.navbar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    padding:22px 70px;
+    background:rgba(0,0,0,0.48);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    border-bottom:1px solid rgba(255,255,255,0.06);
+    z-index:2000;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:30px;
+}
+
+.logo{
+    font-family:'Playfair Display',serif;
+    font-size:34px;
+    font-weight:600;
+    letter-spacing:-1px;
+    line-height:1;
+}
+
+.logo span{
+    color:var(--highlight);
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.nav-links a{
+    position:relative;
+    padding:10px 16px;
+    border-radius:30px;
+    font-size:13px;
+    color:var(--muted);
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    background:rgba(255,255,255,0.07);
+    color:#fff;
+}
+
+.nav-links a::after{
+    content:"";
+    position:absolute;
+    bottom:5px;
+    left:50%;
+    width:0;
+    height:1px;
+    background:var(--highlight);
+    transform:translateX(-50%);
+    transition:width 0.3s;
+}
+
+.nav-links a:hover::after{
+    width:35%;
+}
+
+.menu-toggle{
+    display:none;
+    width:44px;
+    height:44px;
+    border-radius:12px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid var(--border);
+    color:#fff;
+    cursor:pointer;
+    font-size:22px;
+}
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+.btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    padding:15px 25px;
+    border-radius:50px;
+    font-size:13px;
+    font-weight:500;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:
+        transform 0.3s,
+        background 0.3s,
+        box-shadow 0.3s;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+}
+
+.btn.primary{
+    color:#fff;
+    background:linear-gradient(
+        135deg,
+        #7c3aed,
+        #6366f1
+    );
+    box-shadow:0 10px 35px rgba(124,58,237,0.24);
+}
+
+.btn.primary:hover{
+    box-shadow:0 15px 40px rgba(124,58,237,0.40);
+}
+
+.btn.secondary{
+    background:rgba(255,255,255,0.035);
+    border-color:rgba(255,255,255,0.14);
+    color:#fff;
+}
+
+.btn.secondary:hover{
+    background:rgba(255,255,255,0.10);
+    border-color:rgba(255,255,255,0.25);
+}
+
+/* ========================================
+   HERO
+======================================== */
+
+.hero{
+    padding:145px 0 65px;
+}
+
+.hero-card{
+    position:relative;
+    overflow:hidden;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:center;
+    gap:45px;
+    padding:55px;
+    border:1px solid var(--border);
+    border-radius:38px;
+    background:linear-gradient(
+        145deg,
+        rgba(255,255,255,0.065),
+        rgba(255,255,255,0.018)
+    );
+    box-shadow:0 30px 90px rgba(0,0,0,0.45);
+}
+
+.hero-card::before{
+    content:"";
+    position:absolute;
+    width:500px;
+    height:500px;
+    top:-300px;
+    right:-100px;
+    background:rgba(124,58,237,0.15);
+    filter:blur(100px);
+    border-radius:50%;
+    pointer-events:none;
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+}
+
+.eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    color:var(--highlight);
+    font-size:11px;
+    font-weight:500;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    margin-bottom:22px;
+}
+
+.eyebrow::before{
+    content:"";
+    width:24px;
+    height:1px;
+    background:var(--highlight);
+}
+
+.hero h1{
+    font-size:clamp(42px,4.5vw,76px);
+    font-weight:600;
+    letter-spacing:-3px;
+    line-height:1.06;
+}
+
+.hero h1 span{
+    display:block;
+    font-family:'Playfair Display',serif;
+    font-style:italic;
+    font-weight:600;
+    background:linear-gradient(
+        120deg,
+        #ffffff,
+        #c4b5fd
+    );
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero-description{
+    max-width:540px;
+    margin-top:25px;
+    font-size:15px;
+}
+
+.tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:9px;
+    margin-top:25px;
+}
+
+.tag{
+    padding:8px 13px;
+    background:rgba(255,255,255,0.035);
+    border:1px solid var(--border);
+    border-radius:30px;
+    font-size:11px;
+    color:var(--muted);
+}
+
+.hero-buttons{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:32px;
+}
+
+.hero-visual{
+    position:relative;
+    min-height:480px;
+    border-radius:28px;
+    overflow:hidden;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(0,0,0,0.12),
+            rgba(0,0,0,0.45)
+        ),
+        url('lightage1.jpg') center/cover no-repeat;
+    border:1px solid rgba(255,255,255,0.10);
+    display:flex;
+    align-items:flex-end;
+    padding:24px;
+}
+
+.hero-visual::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        transparent 45%,
+        rgba(0,0,0,0.65)
+    );
+    pointer-events:none;
+}
+
+.hero-visual-caption{
+    position:relative;
+    z-index:2;
+    width:100%;
+    padding:20px;
+    background:rgba(0,0,0,0.50);
+    backdrop-filter:blur(16px);
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:18px;
+}
+
+.hero-visual-caption small{
+    color:rgba(255,255,255,0.65);
+    font-size:10px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+}
+
+.hero-visual-caption h3{
+    margin-top:8px;
+    font-size:22px;
+}
+
+.hero-visual-caption p{
+    margin-top:5px;
+    font-size:12px;
+}
+
+/* ========================================
+   PROJECT METADATA
+======================================== */
+
+.project-meta{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    margin-top:24px;
+    border:1px solid var(--border);
+    background:var(--glass);
+    border-radius:24px;
+    overflow:hidden;
+}
+
+.meta-item{
+    padding:26px 28px;
+    border-right:1px solid var(--border);
+}
+
+.meta-item:last-child{
+    border-right:none;
+}
+
+.meta-label{
+    display:block;
+    margin-bottom:8px;
+    font-size:10px;
+    text-transform:uppercase;
+    letter-spacing:1.6px;
+    color:var(--subtle);
+}
+
+.meta-value{
+    display:block;
+    font-size:14px;
+    font-weight:500;
+    color:#fff;
+}
+
+/* ========================================
+   SCROLL INDICATOR
+======================================== */
+
+.scroll-indicator{
+    display:flex;
+    justify-content:center;
+    padding-top:32px;
+}
+
+.scroll-pill{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:10px 22px;
+    border:1px solid var(--border);
+    background:rgba(255,255,255,0.025);
+    border-radius:40px;
+    color:var(--subtle);
+    font-size:12px;
+    transition:0.3s;
+}
+
+.scroll-pill:hover{
+    color:#fff;
+    background:rgba(255,255,255,0.07);
+    transform:translateY(3px);
+}
+
+/* ========================================
+   SECTION STYLING
+======================================== */
+
+.section{
+    padding:85px 0;
+}
+
+.section-header{
+    max-width:850px;
+    margin-bottom:38px;
+}
+
+.section-number{
+    display:block;
+    margin-bottom:13px;
+    color:var(--highlight);
+    font-size:11px;
+    font-weight:500;
+    letter-spacing:2px;
+    text-transform:uppercase;
+}
+
+.section-title{
+    font-size:clamp(32px,4vw,52px);
+    font-weight:600;
+    letter-spacing:-1.8px;
+    margin-bottom:18px;
+}
+
+.section-title em{
+    font-family:'Playfair Display',serif;
+    color:var(--highlight);
+    font-weight:600;
+}
+
+.section-description{
+    max-width:800px;
+    font-size:15px;
+    color:var(--muted);
+}
+
+.section-divider{
+    height:1px;
+    background:linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,0.13),
+        transparent
+    );
+}
+
+/* ========================================
+   SCROLL REVEAL
+======================================== */
+
+.js-reveal .reveal{
+    opacity:0;
+    transform:translateY(32px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s cubic-bezier(.2,.8,.2,1);
+}
+
+.js-reveal .reveal.active{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* ========================================
+   GLASS CARDS
+======================================== */
+
+.glass-card{
+    position:relative;
+    background:var(--glass);
+    border:1px solid var(--border);
+    border-radius:28px;
+    padding:32px;
+    overflow:hidden;
+    transition:
+        transform 0.35s,
+        border-color 0.35s,
+        box-shadow 0.35s;
+}
+
+.glass-card:hover{
+    transform:translateY(-5px);
+    border-color:rgba(196,181,253,0.22);
+    box-shadow:0 20px 60px rgba(124,58,237,0.07);
+}
+
+.glass-card h3{
+    font-size:23px;
+    letter-spacing:-0.5px;
+    margin-bottom:14px;
+}
+
+.glass-card p{
+    font-size:14px;
+}
+
+.two-column{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:24px;
+}
+
+.three-column{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:20px;
+}
+
+.card-label{
+    display:block;
+    margin-bottom:20px;
+    color:var(--highlight);
+    font-size:11px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+}
+
+/* ========================================
+   PROJECT OVERVIEW
+======================================== */
+
+.overview-layout{
+    display:grid;
+    grid-template-columns:1.3fr 0.7fr;
+    gap:24px;
+}
+
+.overview-main{
+    padding:40px;
+}
+
+.overview-main h3{
+    font-size:30px;
+    margin-bottom:20px;
+}
+
+.overview-main p+p{
+    margin-top:18px;
+}
+
+.overview-details{
+    padding:30px;
+}
+
+.detail-row{
+    padding:17px 0;
+    border-bottom:1px solid var(--border);
+}
+
+.detail-row:first-child{
+    padding-top:0;
+}
+
+.detail-row:last-child{
+    border-bottom:none;
+    padding-bottom:0;
+}
+
+.detail-row span{
+    display:block;
+    color:var(--subtle);
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    margin-bottom:6px;
+}
+
+.detail-row strong{
+    display:block;
+    color:#fff;
+    font-size:14px;
+    font-weight:500;
+}
+
+/* ========================================
+   PROJECT SCOPE
+======================================== */
+
+.scope-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    margin-top:25px;
+}
+
+.scope-card{
+    padding:28px;
+    border-radius:24px;
+    border:1px solid var(--border);
+    background:var(--glass);
+}
+
+.scope-value{
+    display:block;
+    font-family:'Space Grotesk',sans-serif;
+    font-size:46px;
+    font-weight:600;
+    line-height:1;
+    letter-spacing:-2px;
+    color:var(--highlight);
+    margin-bottom:12px;
+}
+
+.scope-card h3{
+    font-size:17px;
+    margin-bottom:8px;
+}
+
+.scope-card p{
+    font-size:12px;
+}
+
+/* ========================================
+   BRAND LIST
+======================================== */
+
+.brand-list{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:25px;
+}
+
+.brand-pill{
+    padding:10px 16px;
+    background:rgba(124,58,237,0.07);
+    border:1px solid rgba(196,181,253,0.16);
+    border-radius:30px;
+    font-size:12px;
+    color:#ddd6fe;
+}
+
+/* ========================================
+   RESPONSIBILITIES
+======================================== */
+
+.responsibility-grid{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:20px;
+}
+
+.responsibility-card{
+    padding:30px;
+}
+
+.card-icon{
+    width:48px;
+    height:48px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:rgba(124,58,237,0.13);
+    border:1px solid rgba(196,181,253,0.15);
+    border-radius:14px;
+    margin-bottom:22px;
+    color:var(--highlight);
+}
+
+.card-icon svg{
+    width:23px;
+    height:23px;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:1.5;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+
+.responsibility-card h3{
+    font-size:19px;
+}
+
+.responsibility-card p{
+    font-size:13px;
+}
+
+/* ========================================
+   DESIGN PROCESS
+======================================== */
+
+.process-grid{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:20px;
+}
+
+.process-card{
+    padding:30px;
+    min-height:220px;
+}
+
+.process-number{
+    display:block;
+    font-family:'Space Grotesk',sans-serif;
+    font-size:38px;
+    color:var(--highlight);
+    opacity:0.75;
+    font-weight:500;
+    margin-bottom:22px;
+    line-height:1;
+}
+
+.process-card h3{
+    font-size:20px;
+}
+
+.process-card p{
+    font-size:13px;
+}
+
+/* ========================================
+   DESIGN RATIONALE
+======================================== */
+
+.decision-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:24px;
+}
+
+.decision-card{
+    padding:34px;
+}
+
+.decision-card h3{
+    font-size:23px;
+    margin:18px 0 12px;
+}
+
+.decision-card p{
+    font-size:14px;
+}
+
+.decision-reason{
+    padding-top:20px;
+    margin-top:22px;
+    border-top:1px solid var(--border);
+}
+
+.decision-reason span{
+    display:block;
+    color:var(--highlight);
+    font-size:11px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    margin-bottom:8px;
+}
+
+.decision-reason p{
+    font-size:13px;
+}
+
+/* ========================================
+   VISUAL DESIGN DEMONSTRATIONS
+======================================== */
+
+.design-demo{
+    min-height:160px;
+    padding:24px;
+    background:#09090d;
+    border:1px solid var(--border);
+    border-radius:18px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:10px;
+}
+
+.demo-caption{
+    margin-top:10px;
+    color:var(--subtle);
+    font-size:10px;
+}
+
+.hierarchy-large{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:27px;
+    font-weight:700;
+    line-height:1.2;
+}
+
+.hierarchy-medium{
+    font-size:14px;
+    font-weight:500;
+    color:rgba(255,255,255,0.8);
+}
+
+.hierarchy-small{
+    font-size:11px;
+    color:var(--subtle);
+}
+
+.finish-tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+}
+
+.finish-tag{
+    display:inline-block;
+    padding:7px 12px;
+    border-radius:30px;
+    font-size:10px;
+    font-weight:500;
+    border:1px solid rgba(255,255,255,0.1);
+}
+
+.finish-nickel{
+    background:#c2c5ca;
+    color:#25272a;
+}
+
+.finish-black{
+    background:#202025;
+    color:#fff;
+}
+
+.finish-wood{
+    background:#b99976;
+    color:#21170e;
+}
+
+.finish-brass{
+    background:#c7ae75;
+    color:#2e2516;
+}
+
+.grid-demo{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+}
+
+.grid-demo span{
+    display:block;
+    height:49px;
+    background:linear-gradient(
+        145deg,
+        rgba(124,58,237,0.20),
+        rgba(124,58,237,0.04)
+    );
+    border:1px solid rgba(196,181,253,0.22);
+    border-radius:8px;
+}
+
+.brand-demo-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+}
+
+.brand-demo-header span{
+    font-size:12px;
+    font-weight:600;
+}
+
+.brand-demo-header small{
+    font-size:9px;
+    color:var(--subtle);
+}
+
+.brand-demo-line{
+    height:1px;
+    background:var(--border);
+}
+
+.brand-demo-content{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:7px;
+}
+
+.brand-demo-content span{
+    height:45px;
+    border-radius:6px;
+    background:rgba(255,255,255,0.07);
+}
+
+.brand-demo-footer{
+    font-size:9px;
+    color:var(--subtle);
+}
+
+/* ========================================
+   CATALOGUE SHOWCASE
+======================================== */
+
+.showcase-intro{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:30px;
+    margin-bottom:40px;
+}
+
+.showcase-intro .section-header{
+    margin-bottom:0;
+}
+
+.showcase-count{
+    flex-shrink:0;
+    text-align:right;
+}
+
+.showcase-count strong{
+    display:block;
+    font-family:'Space Grotesk',sans-serif;
+    font-size:44px;
+    color:var(--highlight);
+    line-height:1;
+}
+
+.showcase-count span{
+    font-size:11px;
+    color:var(--subtle);
+}
+
+.showcase{
+    margin-bottom:38px;
+    padding:34px;
+    border-radius:32px;
+    border:1px solid var(--border);
+    background:var(--glass);
+}
+
+.showcase:last-child{
+    margin-bottom:0;
+}
+
+.showcase-layout{
+    display:grid;
+    grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);
+    gap:40px;
+    align-items:center;
+}
+
+.showcase.reverse .showcase-image{
+    order:-1;
+}
+
+.showcase-number{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-size:11px;
+    letter-spacing:1.5px;
+    color:var(--highlight);
+    text-transform:uppercase;
+    margin-bottom:18px;
+}
+
+.showcase-number::before{
+    content:"";
+    width:24px;
+    height:1px;
+    background:var(--highlight);
+}
+
+.showcase-content h3{
+    font-size:clamp(26px,3vw,36px);
+    letter-spacing:-1px;
+    margin-bottom:12px;
+}
+
+.showcase-subtitle{
+    display:block;
+    color:var(--highlight);
+    font-size:13px;
+    font-weight:500;
+    margin-bottom:20px;
+}
+
+.showcase-content p{
+    font-size:14px;
+}
+
+.showcase-tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:20px;
+}
+
+.showcase-tag{
+    font-size:10px;
+    color:var(--muted);
+    border:1px solid var(--border);
+    background:rgba(255,255,255,0.03);
+    padding:7px 12px;
+    border-radius:30px;
+}
+
+.showcase-insight{
+    margin-top:25px;
+    padding:18px 20px;
+    border-left:2px solid var(--purple);
+    border-radius:0 12px 12px 0;
+    background:rgba(124,58,237,0.065);
+}
+
+.showcase-insight strong{
+    display:block;
+    font-size:11px;
+    font-weight:500;
+    color:var(--highlight);
+    text-transform:uppercase;
+    letter-spacing:1px;
+    margin-bottom:7px;
+}
+
+.showcase-insight p{
+    font-size:12px;
+}
+
+.showcase-image{
+    min-width:0;
+}
+
+.img-container{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:100%;
+    padding:20px;
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:20px;
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(124,58,237,0.09),
+            transparent 80%
+        ),
+        #09090d;
+    cursor:zoom-in;
+    overflow:hidden;
+    color:#fff;
+}
+
+.img-container img{
+    width:100%;
+    height:auto;
+    max-height:750px;
+    object-fit:contain;
+    border-radius:5px;
+    box-shadow:0 18px 45px rgba(0,0,0,0.35);
+    transition:transform 0.4s ease;
+}
+
+.img-container:hover img{
+    transform:scale(1.025);
+}
+
+.zoom-label{
+    position:absolute;
+    right:14px;
+    bottom:14px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:9px 14px;
+    border-radius:30px;
+    color:#fff;
+    font-size:10px;
+    background:rgba(0,0,0,0.78);
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,0.15);
+    transition:0.3s;
+}
+
+.zoom-label svg{
+    width:14px;
+    height:14px;
+    stroke:currentColor;
+    fill:none;
+    stroke-width:1.6;
+}
+
+.image-caption{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    margin-top:14px;
+    font-size:11px;
+    color:var(--subtle);
+}
+
+/* ========================================
+   FINAL DESIGN GALLERY
+======================================== */
+
+.gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:22px;
+}
+
+.gallery-card{
+    overflow:hidden;
+    border-radius:24px;
+    background:var(--glass);
+    border:1px solid var(--border);
+    transition:0.35s;
+}
+
+.gallery-card:hover{
+    transform:translateY(-5px);
+    border-color:rgba(196,181,253,0.25);
+    box-shadow:0 20px 45px rgba(124,58,237,0.08);
+}
+
+.gallery-card .img-container{
+    border:none;
+    border-radius:0;
+    height:340px;
+    padding:18px;
+}
+
+.gallery-card .img-container img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    box-shadow:none;
+}
+
+.gallery-caption{
+    padding:20px;
+}
+
+.gallery-caption span{
+    color:var(--highlight);
+    font-size:10px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+}
+
+.gallery-caption h3{
+    font-size:18px;
+    margin-top:8px;
+}
+
+.gallery-caption p{
+    font-size:12px;
+    margin-top:7px;
+}
+
+/* ========================================
+   QUALITY ASSURANCE
+======================================== */
+
+.quality-layout{
+    display:grid;
+    grid-template-columns:0.85fr 1.15fr;
+    gap:24px;
+    align-items:start;
+}
+
+.quality-intro{
+    padding:36px;
+}
+
+.quality-intro h3{
+    font-size:30px;
+    letter-spacing:-1px;
+}
+
+.quality-intro p{
+    margin-top:15px;
+}
+
+.quality-note{
+    margin-top:22px;
+    padding:18px;
+    border-radius:15px;
+    background:rgba(124,58,237,0.07);
+    border:1px solid rgba(196,181,253,0.12);
+}
+
+.quality-note p{
+    font-size:12px;
+}
+
+.checklist{
+    padding:12px 28px;
+    background:var(--glass);
+    border:1px solid var(--border);
+    border-radius:28px;
+}
+
+.check-row{
+    display:flex;
+    align-items:flex-start;
+    gap:15px;
+    padding:20px 0;
+    border-bottom:1px solid var(--border);
+}
+
+.check-row:last-child{
+    border-bottom:none;
+}
+
+.check-icon{
+    width:27px;
+    height:27px;
+    border-radius:50%;
+    background:rgba(124,58,237,0.12);
+    border:1px solid rgba(196,181,253,0.16);
+    color:var(--highlight);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    font-size:13px;
+}
+
+.check-row h4{
+    font-size:15px;
+    margin-bottom:5px;
+}
+
+.check-row p{
+    font-size:12px;
+}
+
+/* ========================================
+   LEARNINGS
+======================================== */
+
+.learning-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:20px;
+}
+
+.learning-card{
+    padding:30px;
+}
+
+.learning-card span{
+    color:var(--highlight);
+    font-size:11px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+}
+
+.learning-card h3{
+    font-size:22px;
+    margin-top:15px;
+}
+
+/* ========================================
+   PROFESSIONAL REFLECTION
+======================================== */
+
+.reflection{
+    position:relative;
+    overflow:hidden;
+    padding:55px;
+    border-radius:34px;
+    border:1px solid rgba(196,181,253,0.15);
+    background:
+        radial-gradient(
+            ellipse at 100% 0%,
+            rgba(124,58,237,0.15),
+            transparent 60%
+        ),
+        var(--glass);
+}
+
+.reflection h2{
+    max-width:850px;
+    font-size:clamp(30px,4vw,48px);
+    letter-spacing:-1.5px;
+    margin-bottom:22px;
+}
+
+.reflection h2 em{
+    font-family:'Playfair Display',serif;
+    color:var(--highlight);
+}
+
+.reflection p{
+    max-width:900px;
+}
+
+.reflection p+p{
+    margin-top:18px;
+}
+
+.reflection-divider{
+    height:1px;
+    background:var(--border);
+    margin:30px 0;
+}
+
+.reflection h3{
+    font-size:22px;
+    margin-bottom:12px;
+}
+
+/* ========================================
+   LIGHTBOX
+======================================== */
+
+.lightbox{
+    width:100%;
+    max-width:none;
+    height:100%;
+    max-height:none;
+    padding:24px;
+    margin:0;
+    border:none;
+    background:rgba(0,0,0,0.96);
+    color:#fff;
+    overflow:hidden;
+}
+
+.lightbox[open]{
+    display:flex;
+    flex-direction:column;
+}
+
+.lightbox::backdrop{
+    background:rgba(0,0,0,0.95);
+    backdrop-filter:blur(14px);
+}
+
+.lightbox-toolbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    padding:0 0 18px;
+}
+
+.lightbox-title{
+    font-size:13px;
+    color:var(--muted);
+}
+
+.lightbox-controls{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.lightbox-control{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-width:42px;
+    height:42px;
+    padding:0 12px;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,0.15);
+    background:rgba(255,255,255,0.07);
+    color:#fff;
+    cursor:pointer;
+    font-size:18px;
+    transition:0.3s;
+}
+
+.lightbox-control:hover{
+    background:rgba(124,58,237,0.35);
+}
+
+.lightbox-stage{
+    flex:1;
+    min-height:0;
+    display:flex;
+    overflow:auto;
+    border-radius:14px;
+}
+
+.lightbox-img{
+    display:block;
+    width:auto;
+    height:auto;
+    max-width:100%;
+    max-height:100%;
+    object-fit:contain;
+    margin:auto;
+    border-radius:5px;
+}
+
+.lightbox-stage.zoomed .lightbox-img{
+    max-width:none;
+    max-height:none;
+    width:150%;
+    flex-shrink:0;
+    margin:0;
+}
+
+.lightbox-hint{
+    text-align:center;
+    padding-top:12px;
+    color:var(--subtle);
+    font-size:11px;
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.footer{
+    padding:65px 0 30px;
+}
+
+.footer-card{
+    text-align:center;
+    padding:65px 35px;
+    border:1px solid var(--border);
+    border-radius:34px;
+    background:
+        radial-gradient(
+            ellipse at 50% 100%,
+            rgba(124,58,237,0.13),
+            transparent 65%
+        ),
+        var(--glass);
+}
+
+.footer-card h2{
+    font-size:clamp(32px,4vw,48px);
+    letter-spacing:-1.5px;
+    margin-bottom:15px;
+}
+
+.footer-card p{
+    max-width:600px;
+    margin:0 auto;
+}
+
+.footer-buttons{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:12px;
+    margin-top:28px;
+}
+
+.footer-bottom{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    padding:30px 0 0;
+    color:var(--subtle);
+    font-size:11px;
+}
+
+.footer-logo{
+    font-family:'Playfair Display',serif;
+    font-size:24px;
+    color:#fff;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media(max-width:1200px){
+
+    .container{
+        width:calc(100% - 90px);
+    }
+
+    .navbar{
+        padding:22px 45px;
+    }
+
+    .hero-card{
+        padding:38px;
+        gap:30px;
+    }
+
+    .hero-visual{
+        min-height:430px;
+    }
+
+    .showcase-layout{
+        gap:28px;
+    }
+
+}
+
+@media(max-width:1000px){
+
+    .hero-card{
+        grid-template-columns:1fr;
+    }
+
+    .hero-visual{
+        min-height:420px;
+    }
+
+    .hero h1{
+        font-size:65px;
+    }
+
+    .project-meta{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .meta-item:nth-child(2){
+        border-right:none;
+    }
+
+    .meta-item:nth-child(-n+2){
+        border-bottom:1px solid var(--border);
+    }
+
+    .overview-layout{
+        grid-template-columns:1fr;
+    }
+
+    .responsibility-grid,
+    .process-grid,
+    .gallery-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .showcase-layout{
+        grid-template-columns:1fr;
+    }
+
+    .showcase.reverse .showcase-image{
+        order:0;
+    }
+
+    .quality-layout{
+        grid-template-columns:1fr;
+    }
+
+    .nav-links a{
+        padding:10px 11px;
+        font-size:12px;
+    }
+
+}
+
+@media(max-width:768px){
+
+    html{
+        scroll-padding-top:90px;
+    }
+
+    .container{
+        width:calc(100% - 36px);
+    }
+
+    .navbar{
+        padding:17px 18px;
+    }
+
+    .logo{
+        font-size:29px;
+    }
+
+    .menu-toggle{
+        display:block;
+    }
+
+    .nav-links{
+        position:absolute;
+        top:calc(100% + 10px);
+        left:18px;
+        right:18px;
+        padding:14px;
+        display:none;
+        flex-direction:column;
+        align-items:stretch;
+        border-radius:20px;
+        background:#111116;
+        border:1px solid var(--border);
+        box-shadow:0 20px 50px rgba(0,0,0,0.4);
+    }
+
+    .nav-links.open{
+        display:flex;
+    }
+
+    .nav-links a{
+        font-size:13px;
+        padding:13px 16px;
+    }
+
+    .nav-links a::after{
+        display:none;
+    }
+
+    .hero{
+        padding:110px 0 35px;
+    }
+
+    .hero-card{
+        padding:25px;
+        border-radius:28px;
+        gap:28px;
+    }
+
+    .hero h1{
+        font-size:clamp(37px,9vw,55px);
+        letter-spacing:-1.8px;
+    }
+
+    .eyebrow{
+        font-size:9px;
+        letter-spacing:1.3px;
+    }
+
+    .hero-description{
+        font-size:13px;
+    }
+
+    .hero-visual{
+        min-height:320px;
+        padding:15px;
+        border-radius:20px;
+    }
+
+    .hero-visual-caption{
+        padding:15px;
+    }
+
+    .hero-visual-caption h3{
+        font-size:19px;
+    }
+
+    .project-meta{
+        margin-top:16px;
+        border-radius:20px;
+    }
+
+    .meta-item{
+        padding:20px 16px;
+    }
+
+    .meta-label{
+        font-size:9px;
+    }
+
+    .meta-value{
+        font-size:12px;
+    }
+
+    .section{
+        padding:55px 0;
+    }
+
+    .section-title{
+        font-size:34px;
+        letter-spacing:-1px;
+    }
+
+    .section-header{
+        margin-bottom:26px;
+    }
+
+    .section-description{
+        font-size:14px;
+    }
+
+    .glass-card,
+    .overview-main,
+    .overview-details,
+    .decision-card,
+    .quality-intro,
+    .learning-card{
+        padding:25px;
+        border-radius:22px;
+    }
+
+    .two-column,
+    .three-column,
+    .responsibility-grid,
+    .process-grid,
+    .decision-grid,
+    .learning-grid{
+        grid-template-columns:1fr;
+        gap:16px;
+    }
+
+    .scope-grid{
+        grid-template-columns:1fr;
+        gap:12px;
+    }
+
+    .scope-card{
+        padding:23px;
+    }
+
+    .scope-value{
+        font-size:38px;
+    }
+
+    .process-card{
+        min-height:auto;
+    }
+
+    .showcase-intro{
+        align-items:flex-start;
+    }
+
+    .showcase-count strong{
+        font-size:32px;
+    }
+
+    .showcase{
+        padding:20px;
+        border-radius:24px;
+        margin-bottom:24px;
+    }
+
+    .showcase-layout{
+        gap:25px;
+    }
+
+    .showcase-content h3{
+        font-size:28px;
+    }
+
+    .showcase-content p{
+        font-size:13px;
+    }
+
+    .img-container{
+        padding:12px;
+        border-radius:14px;
+    }
+
+    .img-container img{
+        max-height:none;
+    }
+
+    .gallery-grid{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:12px;
+    }
+
+    .gallery-card{
+        border-radius:16px;
+    }
+
+    .gallery-card .img-container{
+        height:240px;
+        padding:10px;
+    }
+
+    .gallery-caption{
+        padding:14px;
+    }
+
+    .gallery-caption h3{
+        font-size:15px;
+    }
+
+    .gallery-caption p{
+        font-size:10px;
+    }
+
+    .gallery-card .zoom-label{
+        font-size:0;
+        padding:8px;
+    }
+
+    .checklist{
+        padding:5px 20px;
+    }
+
+    .reflection{
+        padding:30px 24px;
+        border-radius:26px;
+    }
+
+    .reflection h2{
+        font-size:32px;
+    }
+
+    .footer{
+        padding:40px 0 20px;
+    }
+
+    .footer-card{
+        padding:45px 22px;
+        border-radius:26px;
+    }
+
+    .footer-bottom{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .lightbox{
+        padding:12px;
+    }
+
+    .lightbox-toolbar{
+        gap:10px;
+    }
+
+    .lightbox-title{
+        font-size:11px;
+    }
+
+    .lightbox-control{
+        min-width:36px;
+        height:36px;
+        padding:0 8px;
+        font-size:16px;
+    }
+
+}
+
+@media(max-width:420px){
+
+    .hero-buttons{
+        flex-direction:column;
+    }
+
+    .hero-buttons .btn{
+        width:100%;
+    }
+
+    .hero-visual{
+        min-height:270px;
+    }
+
+    .gallery-grid{
+        grid-template-columns:1fr;
+    }
+
+    .gallery-card .img-container{
+        height:auto;
+        min-height:260px;
+    }
+
+    .gallery-card .img-container img{
+        height:auto;
+        max-height:440px;
+    }
+
+    .showcase-intro{
+        display:block;
+    }
+
+    .showcase-count{
+        display:none;
+    }
+
+    .image-caption{
+        font-size:9px;
+    }
+
+}
+
+@media(pointer:coarse){
+
+    .cursor-glow{
+        display:none;
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+    html{
+        scroll-behavior:auto;
+    }
+
+    *,
+    *::before,
+    *::after{
+        animation-duration:0.01ms !important;
+        transition-duration:0.01ms !important;
+    }
+
+    .js-reveal .reveal{
+        opacity:1;
+        transform:none;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- AMBIENT BACKGROUND -->
+
+<div class="ambient-glow glow-purple" aria-hidden="true"></div>
+
+<div class="ambient-glow glow-blue" aria-hidden="true"></div>
+
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+<!-- SCROLL PROGRESS -->
+
+<div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+<!-- NAVIGATION -->
+
+<header class="navbar">
+
+    <a href="index.html" class="logo">
+        Kaviya<span>.</span>
+    </a>
+
+    <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+        aria-controls="navLinks">
+        ☰
+    </button>
+
+    <nav class="nav-links" id="navLinks">
+
+        <a href="index.html">← Portfolio</a>
+
+        <a href="#overview">Overview</a>
+
+        <a href="#process">Process</a>
+
+        <a href="#design-decisions">Design Decisions</a>
+
+        <a href="#final-designs">Final Designs</a>
+
+    </nav>
+
+</header>
+
+<main>
+
+<!-- ========================================
+     HERO
+========================================= -->
+
+<section class="hero" id="top">
+
+    <div class="container">
+
+        <div class="hero-card">
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    Selected Work / Graphic Design / 2026
+                </div>
+
+                <h1>
+                    Hospitality
+                    <span>Lighting</span>
+                    Catalogue
+                </h1>
+
+                <p class="hero-description">
+
+                    Transforming complex lighting specifications
+                    into structured, visually consistent and
+                    commercially focused catalogue designs
+                    for United Hotel Supply.
+
+                </p>
+
+                <div class="tags">
+
+                    <span class="tag">Graphic Design</span>
+
+                    <span class="tag">Catalogue Layout</span>
+
+                    <span class="tag">Technical Collateral</span>
+
+                    <span class="tag">Print & Digital Production</span>
+
+                    <span class="tag">Visual Hierarchy</span>
+
+                    <span class="tag">Typography</span>
+
+                </div>
+
+                <div class="hero-buttons">
+
+                    <a href="#overview" class="btn primary">
+                        Explore Case Study ↓
+                    </a>
+
+                    <a href="#final-designs" class="btn secondary">
+                        View Final Designs ↗
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="hero-visual">
+
+                <div class="hero-visual-caption">
+
+                    <small>Commercial Design Project</small>
+
+                    <h3>United Hotel Supply</h3>
+
+                    <p>
+                        Hospitality lighting programmes
+                        and technical product presentation.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- PROJECT METADATA -->
+
+        <div class="project-meta">
+
+            <div class="meta-item">
+
+                <span class="meta-label">Company</span>
+
+                <span class="meta-value">
+                    United Hotel Supply
+                </span>
+
+            </div>
+
+            <div class="meta-item">
+
+                <span class="meta-label">Role</span>
+
+                <span class="meta-value">
+                    Graphic Design Intern
+                </span>
+
+            </div>
+
+            <div class="meta-item">
+
+                <span class="meta-label">Project Type</span>
+
+                <span class="meta-value">
+                    Commercial Catalogue
+                </span>
+
+            </div>
+
+            <div class="meta-item">
+
+                <span class="meta-label">Deliverables</span>
+
+                <span class="meta-value">
+                    Product Sheets & PDFs
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="scroll-indicator">
+
+            <a href="#overview" class="scroll-pill">
+                Scroll to explore
+                <span>↓</span>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========================================
+     PROJECT OVERVIEW
+========================================= -->
+
+<section class="section" id="overview">
+
+    <div class="container">
+
+        <div class="section-header reveal">
+
+            <span class="section-number">
+                01 / Project Overview
+            </span>
+
+            <h2 class="section-title">
+                Designing for <em>visual clarity.</em>
+            </h2>
+
+            <p class="section-description">
+
+                A commercial catalogue design project focused
+                on making detailed hospitality lighting
+                information easier to understand, navigate
+                and present.
+
+            </p>
+
+        </div>
+
+        <div class="overview-layout">
+
+            <article class="glass-card overview-main reveal">
+
+                <span class="card-label">
+                    About the project
+                </span>
+
+                <h3>
+                    Technical information.
+                    Thoughtful presentation.
+                </h3>
+
+                <p>
+
+                    During my graphic design internship at
+                    United Hotel Supply, I worked on commercial
+                    product catalogue sheets for hospitality
+                    lighting programmes.
+
+                </p>
+
+                <p>
+
+                    The project involved organising provided
+                    product imagery, fixture specifications,
+                    dimensions, product codes and finish
+                    information into consistent catalogue
+                    layouts for commercial client review.
+
+                </p>
+
+                <p>
+
+                    My focus was on visual hierarchy, product
+                    presentation, spacing, alignment and
+                    maintaining consistency across different
+                    hotel lighting programmes.
+
+                </p>
+
+            </article>
+
+            <aside class="glass-card overview-details reveal">
+
+                <div class="detail-row">
+
+                    <span>Role</span>
+
+                    <strong>Graphic Designer Intern</strong>
+
+                </div>
+
+                <div class="detail-row">
+
+                    <span>Organisation</span>
+
+                    <strong>United Hotel Supply</strong>
+
+                </div>
+
+                <div class="detail-row">
+
+                    <span>Discipline</span>
+
+                    <strong>
+                        Commercial Graphic Design
+                    </strong>
+
+                </div>
+
+                <div class="detail-row">
+
+                    <span>Scope</span>
+
+                    <strong>
+                        Layout, typography, specifications,
+                        imagery and revisions
+                    </strong>
+
+                </div>
+
+                <div class="detail-row">
+
+                    <span>Output</span>
+
+                    <strong>
+                        High-resolution PDF exports
+                    </strong>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+        <div class="scope-grid reveal">
+
+            <div class="scope-card">
+
+                <span class="scope-value">05</span>
+
+                <h3>Featured programmes</h3>
+
+                <p>
+                    Five hotel lighting programmes
+                    showcased in this case study.
+                </p>
+
+            </div>
+
+            <div class="scope-card">
+
+                <span class="scope-value">03</span>
+
+                <h3>Column grid</h3>
+
+                <p>
+                    A recurring three-column layout
+                    for structured product presentation.
+                </p>
+
+            </div>
+
+            <div class="scope-card">
+
+                <span class="scope-value">16</span>
+
+                <h3>Fixtures on one sheet</h3>
+
+                <p>
+                    The featured Tru by Hilton page
+                    accommodates sixteen lighting fixtures.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<div class="container">
+
+    <div class="section-divider"></div>
+
+</div>
+
+<!-- ========================================
+     BRIEF AND CHALLENGE
+========================================= -->
+
+<section class="section" id="brief">
+
+    <div class="container">
+
+        <div class="section-header reveal">
+
+            <span class="section-number">
+                02 / Context & Challenge
+            </span>
+
+            <h2 class="section-title">
+                Understanding the brief.
+            </h2>
+
+            <p class="section-description">
+
+                The challenge was not simply to make
+                the catalogue look attractive. It was
+                to communicate detailed product information
+                without compromising consistency or readability.
+
+            </p>
+
+        </div>
+
+        <div class="two-column">
+
+            <article class="glass-card reveal">
+
+                <span class="card-label">
+                    The assignment
+                </span>
+
+                <h3>The Design Brief</h3>
+
+                <p>
+
+                    The assignment was to produce commercial
+                    product catalogue sheets for hotel
+                    lighting programmes, including Courtyard
+                    by Marriott, Fairfield Inn & Suites,
+                    Super 8 by Wyndham, Spark by Hilton
+                    and Tru by Hilton.
+
+                </p>
+
+                <p style="margin-top:16px;">
+
+                    Product specifications, images and text
+                    were provided through reference materials.
+                    My responsibility was to transform these
+                    assets into structured, presentation-ready
+                    catalogue layouts tailored for commercial
+                    client review.
+
+                </p>
+
+            </article>
+
+            <article class="glass-card reveal">
+
+                <span class="card-label">
+                    The problem
+                </span>
+
+                <h3>The Design Challenge</h3>
+
+                <p>
+
+                    The core challenge was arranging large
+                    volumes of repetitive product information,
+                    including product codes, physical dimensions,
+                    material and finish tags, and fixture imagery.
+
+                </p>
+
+                <p style="margin-top:16px;">
+
+                    The design required strict visual
+                    consistency across varying fixture quantities,
+                    while preserving readable specifications
+                    and making the information easier for
+                    commercial clients to scan.
+
+                </p>
+
+            </article>
+
+        </div>
+
+        <div class="brand-list reveal">
+
+            <span class="brand-pill">
+                Courtyard by Marriott
+            </span>
+
+            <span class="brand-pill">
+                Fairfield Inn & Suites
+            </span>
+
+            <span class="brand-pill">
+                Super 8 by Wyndham
+            </span>
+
+            <span class="brand-pill">
+                Spark by Hilton
+            </span>
+
+            <span class="brand-pill">
+                Tru by Hilton
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+<div class="container">
+
+    <div class="section-divider"></div>
+
+</div>
+
+<!-- ========================================
+     ROLE AND RESPONSIBILITIES
+========================================= -->
+
+<section class="section" id="responsibilities">
+
+    <div class="container">
+
+        <div class="section-header reveal">
+
+            <span class="section-number">
+                03 / My Contribution
+            </span>
+
+            <h2 class="section-title">
+                My role & responsibilities.
+            </h2>
+
+            <p class="section-description">
+
+                My contribution covered the visual organisation
+                of provided product information, layout
+                execution, revisions and final production exports.
+
+            </p>
+
+        </div>
+
+        <div class="responsibility-grid">
+
+            <!-- CARD 1 -->
+
+            <article class="glass-card responsibility-card reveal">
+
+                <div class="card-icon">
+
+                    <svg viewBox="0 0 24 24">
+
+                        <rect x="3" y="3" width="7" height="7" rx="1"/>
+
+                        <rect x="14" y="3" width="7" height="7" rx="1"/>
+
+                        <rect x="3" y="14" width="7" height="7" rx="1"/>
+
+                        <rect x="14" y="14" width="7" height="7" rx="1"/>
+
+                    </svg>
+
+                </div>
+
+                <h3>Catalogue Layout</h3>
+
+                <p>
+
+                    Organised provided product codes,
+                    dimensions and raw text into systematic,
+                    repeatable product cards.
+
+                </p>
+
+            </article>
+
+            <!-- CARD 2 -->
+
+            <article class="glass-card responsibility-card reveal">
+
+                <div class="card-icon">
+
+                    <svg viewBox="0 0 24 24">
+
+                        <path d="M4 5h16M12 5v14M8 19h8M4 5v3M20 5v3"/>
+
+                    </svg>
+
+                </div>
+
+                <h3>Typography & Hierarchy</h3>
+
+                <p>
+
+                    Established clear distinctions between
+                    brand headers, product codes, dimensions
+                    and finish information.
+
+                </p>
+
+            </article>
+
+            <!-- CARD 3 -->
+
+            <article class="glass-card responsibility-card reveal">
+
+                <div class="card-icon">
+
+                    <svg viewBox="0 0 24 24">
+
+                        <rect x="3" y="3" width="18" height="18" rx="2"/>
+
+                        <circle cx="8" cy="8" r="2"/>
+
+                        <path d="M3 17l6-5 4 4 4-6 4 5"/>
+
+                    </svg>
+
+                </div>
+
+                <h3>Product Presentation</h3>
+
+                <p>
+
+                    Cropped and positioned fixture imagery
+                    consistently within designated product
+                    card boundaries.
+
+                </p>
+
+            </article>
+
+            <!-- CARD 4 -->
+
+            <article class="glass-card responsibility-card reveal">
+
+                <div class="card-icon">
+
+                    <svg viewBox="0 0 24 24">
+
+                        <path d="M4 4v16M20 4v16M8 7h8M8 12h8M8 17h8"/>
+
+                    </svg>
+
+                </div>
+
+                <h3>Alignment & Spacing</h3>
+
+                <p>
+
+                    Maintained consistent spacing, visual
+                    alignment and grid structure across
+                    multi-item catalogue pages.
+
+                </p>
+
+            </article>
+
+            <!-- CARD 5 -->
+
+            <article class="glass-card responsibility-card reveal">
+
+                <div class="card-icon">
+
+                    <svg viewBox="0 0 24 24">
+
+                        <path d="M20 7v5h-5M4 17v-5h5"/>
+
+                        <path d="M5 8a8 8 0 0113-3l2 3M4 16l2 3a8 8 0 0013-3"/>
+
+                    </svg>
+
+                </div>
+
+                <h3>Design Revisions</h3>
+
+                <p>
+
+                    Applied content corrections and
+                    refined catalogue layouts to maintain
+                    visual and technical consistency.
+
+                </p>
+
+            </article>
+
+            <!-- CARD 6 -->
+
+            <article class="glass-card responsibility-card reveal">
+
+                <div class="card-icon">
+
+                    <svg viewBox="0 0 24 24">
+
+                        <path d="M6 3h8l4 4v14H6zM14 3v5h4"/>
+
+                        <path d="M12 11v6M9 14l3 3 3-3"/>
+
+                    </svg>
+
+                </div>
+
+                <h3>Production Exports</h3>
+
+                <p>
+
+                    Prepared high-resolution PDF exports
+                    for commercial presentation,
+                    production and distribution.
+
+                </p>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+<div class="container">
+
+    <div class="section-divider"></div>
+
+</div>
+
+<!-- ========================================
+     DESIGN PROCESS
+========================================= -->
+
+<section class="section" id="process">
+
+    <div class="container">
+
+        <div class="section-header reveal">
+
+            <span class="section-number">
+                04 / Design Process
+            </span>
+
+            <h2 class="section-title">
+                From raw assets to <em>final layouts.</em>
+            </h2>
+
+            <p class="section-description">
+
+                A structured production workflow that
+                prioritised information organisation,
+                visual consistency and accurate presentation.
+
+            </p>
+
+        </div>
+
+        <div class="process-grid">
+
+            <article class="glass-card process-card reveal">
+
+                <span class="process-number">01</span>
+
+                <h3>Reference Materials</h3>
+
+                <p>
+
+                    Review the supplied product imagery,
+                    specifications, brand assets and
+                    reference content to understand
+                    the required information.
+
+                </p>
+
+            </article>
+
+            <article class="glass-card process-card reveal">
+
+                <span class="process-number">02</span>
+
+                <h3>Content Structuring</h3>
+
+                <p>
+
+                    Organise product names, codes,
+                    dimensions and finishes into
+                    consistent information groups.
+
+                </p>
+
+            </article>
+
+            <article class="glass-card process-card reveal">
+
+                <span class="process-number">03</span>
+
+                <h3>Grid & Card Layout</h3>
+
+                <p>
+
+                    Arrange fixture imagery and
+                    specifications within a repeatable
+                    three-column product card structure.
+
+                </p>
+
+            </article>
+
+            <article class="glass-card process-card reveal">
+
+                <span class="process-number">04</span>
+
+                <h3>Typography & Styling</h3>
+
+                <p>
+
+                    Establish visual hierarchy through
+                    header styling, readable technical
+                    text and distinct finish badges.
+
+                </p>
+
+            </article>
+
+            <article class="glass-card process-card reveal">
+
+                <span class="process-number">05</span>
+
+                <h3>Revisions & Refinement</h3>
+
+                <p>
+
+                    Apply content corrections and
+                    refine alignment, spacing and
+                    layout consistency across pages.
+
+                </p>
+
+            </article>
+
+            <article class="glass-card process-card reveal">
+
+                <span class="process-number">06</span>
+
+                <h3>Final Production</h3>
+
+                <p>
+
+                    Prepare the completed catalogue
+                    sheets as high-resolution PDFs
+                    for commercial presentation
+                    and distribution.
+
+                </p>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+<div class="container">
+
+    <div class="section-divider"></div>
+
+</div>
+
+<!-- ========================================
+     DESIGN DECISIONS
+========================================= -->
+
+<section class="section" id="design-decisions">
+
+    <div class="container">
+
+        <div class="section-header reveal">
+
+            <span class="section-number">
+                05 / Design Rationale
+            </span>
+
+            <h2 class="section-title">
+                The thinking behind <em>the design.</em>
+            </h2>
+
+            <p class="section-description">
+
+                Every layout decision served a practical
+                communication purpose, from organising
+                technical specifications to maintaining
+                a recognisable visual structure.
+
+            </p>
+
+        </div>
+
+        <div class="decision-grid">
+
+            <!-- INFORMATION HIERARCHY -->
+
+            <article class="glass-card decision-card reveal">
+
+                <div class="design-demo">
+
+                    <span class="hierarchy-large">
+                        Lighting Programme
+                    </span>
+
+                    <span class="hierarchy-medium">
+                        Product Name / Product Code
+                    </span>
+
+                    <span class="hierarchy-small">
+                        Dimensions · Material · Finish
+                    </span>
+
+                </div>
+
+                <div class="demo-caption">
+                    Illustrative typography hierarchy
+                </div>
+
+                <h3>01. Information Hierarchy</h3>
+
+                <p>
+
+                    Bold headers, dark rounded product
+                    cards and highlighted callout badges
+                    create clear visual separation between
+                    different levels of information.
+
+                </p>
+
+                <div class="decision-reason">
+
+                    <span>Why this decision?</span>
+
+                    <p>
+
+                        A clear hierarchy helps readers
+                        identify the programme first,
+                        locate a product and then examine
+                        its technical specifications.
+
+                    </p>
+
+                </div>
+
+            </article>
+
+            <!-- FINISH TAGS -->
+
+            <article class="glass-card decision-card reveal">
+
+                <div class="design-demo">
+
+                    <span class="hierarchy-medium">
+                        Material & Finish
+                    </span>
+
+                    <div class="finish-tags">
+
+                        <span class="finish-tag finish-nickel">
+                            Brushed Nickel
+                        </span>
+
+                        <span class="finish-tag finish-black">
+                            Matte Black
+                        </span>
+
+                        <span class="finish-tag finish-wood">
+                            Wood
+                        </span>
+
+                        <span class="finish-tag finish-brass">
+                            Antique Brass
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="demo-caption">
+                    Illustrative finish badge treatment
+                </div>
+
+                <h3>02. Micro-Typography & Tags</h3>
+
+                <p>
+
+                    Pill-style material and finish badges
+                    visually separate specifications from
+                    product names and other supporting
+                    information.
+
+                </p>
+
+                <div class="decision-reason">
+
+                    <span>Why this decision?</span>
+
+                    <p>
+
+                        Grouping finish information into
+                        distinct labels makes repeated
+                        technical content easier to locate
+                        and compare across fixtures.
+
+                    </p>
+
+                </div>
+
+            </article>
+
+            <!-- GRID SYSTEM -->
+
+            <article class="glass-card decision-card reveal">
+
+                <div class="design-demo">
+
+                    <div class="grid-demo">
+
+                        <span></span>
+                        <span></span>
+                        <span></span>
+
+                        <span></span>
+                        <span></span>
+                        <span></span>
+
+                    </div>
+
+                </div>
+
+                <div class="demo-caption">
+                    Simplified three-column layout diagram
+                </div>
+
+                <h3>03. Structured Grid System</h3>
+
+                <p>
+
+                    A consistent three-column card grid
+                    establishes a cohesive structure
+                    across different lighting fixture
+                    categories and product quantities.
+
+                </p>
+
+                <div class="decision-reason">
+
+                    <span>Why this decision?</span>
+
+                    <p>
+
+                        Repeating the same layout structure
+                        reduces visual inconsistency and
+                        provides a predictable reading
+                        pattern throughout the catalogue.
+
+                    </p>
+
+                </div>
+
+            </article>
+
+            <!-- BRAND PLACEMENT -->
+
+            <article class="glass-card decision-card reveal">
+
+                <div class="design-demo">
+
+                    <div class="brand-demo-header">
+
+                        <span>Hotel Brand</span>
+
+                        <small>Lighting Programme</small>
+
+                    </div>
+
+                    <div class="brand-demo-line"></div>
+
+                    <div class="brand-demo-content">
+
+                        <span></span>
+                        <span></span>
+                        <span></span>
+
+                    </div>
+
+                    <div class="brand-demo-line"></div>
+
+                    <div class="brand-demo-footer">
+
+                        United Hotel Supply · Contact Details
+
+                    </div>
+
+                </div>
+
+                <div class="demo-caption">
+                    Simplified brand placement diagram
+                </div>
+
+                <h3>04. Brand Identity Placement</h3>
+
+                <p>
+
+                    Hotel brand logos were integrated
+                    alongside United Hotel Supply
+                    contact footers and quick-quote
+                    callouts.
+
+                </p>
+
+                <div class="decision-reason">
+
+                    <span>Why this decision?</span>
+
+                    <p>
+
+                        Separating brand identification,
+                        product information and contact
+                        details gives each element a
+                        clear purpose within the layout.
+
+                    </p>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+<div class="container">
+
+    <div class="section-divider"></div>
+
+</div>
+
+<!-- ========================================
+     VISUAL BREAKDOWN
+========================================= -->
+
+<section class="section" id="visual-breakdown">
+
+    <div class="container">
+
+        <div class="showcase-intro reveal">
+
+            <div class="section-header">
+
+                <span class="section-number">
+                    06 / Visual Breakdown
+                </span>
+
+                <h2 class="section-title">
+                    One system. <em>Five programmes.</em>
+                </h2>
+
+                <p class="section-description">
+
+                    Exploring how the catalogue layout
+                    adapts to different hotel brands,
+                    fixture quantities, material finishes
+                    and commercial requirements.
+
+                </p>
+
+            </div>
+
+            <div class="showcase-count">
+
+                <strong>05</strong>
+
+                <span>Featured designs</span>
+
+            </div>
+
+        </div>
+
+        <!-- =================================
+             COURTYARD BY MARRIOTT
+        ================================== -->
+
+        <article class="showcase reveal">
+
+            <div class="showcase-layout">
+
+                <div class="showcase-content">
+
+                    <span class="showcase-number">
+                        Catalogue 01
+                    </span>
+
+                    <h3>Courtyard by Marriott</h3>
+
+                    <span class="showcase-subtitle">
+
+                        Header Hierarchy & Brand-Specific Layout
+
+                    </span>
+
+                    <p>
+
+                        This layout establishes the header
+                        hierarchy for the Courtyard by
+                        Marriott Lighting Programme.
+
+                        My work focused on balancing brand
+                        identity elements, including the
+                        hotel logo and lighting programme
+                        tag, with a three-column product
+                        grid featuring curated fixtures,
+                        clear dimensions, material badges
+                        and company contact details.
+
+                    </p>
+
+                    <div class="showcase-tags">
+
+                        <span class="showcase-tag">
+                            Brand Hierarchy
+                        </span>
+
+                        <span class="showcase-tag">
+                            Three-Column Grid
+                        </span>
+
+                        <span class="showcase-tag">
+                            Product Presentation
+                        </span>
+
+                    </div>
+
+                    <div class="showcase-insight">
+
+                        <strong>Design rationale</strong>
+
+                        <p>
+
+                            Establish a recognisable
+                            programme header while giving
+                            product imagery and technical
+                            information sufficient visual
+                            space.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="showcase-image">
+
+                    <button
+                        class="img-container"
+                        type="button"
+                        data-image="lightage1.png"
+                        aria-label="Enlarge Courtyard by Marriott catalogue">
+
+                        <img
+                            src="lightage1.png"
+                            alt="Courtyard by Marriott Hotel Lighting Program Sheet"
+                            loading="lazy">
+
+                        <span class="zoom-label">
+
+                            <svg viewBox="0 0 24 24">
+
+                                <circle cx="10" cy="10" r="6"/>
+
+                                <path d="M15 15l6 6M10 7v6M7 10h6"/>
+
+                            </svg>
+
+                            Enlarge design
+
+                        </span>
+
+                    </button>
+
+                    <div class="image-caption">
+
+                        <span>Courtyard Lighting Programme</span>
+
+                        <span>Final design</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </article>
+
+        <!-- =================================
+             FAIRFIELD INN & SUITES
+        ================================== -->
+
+        <article class="showcase reverse reveal">
+
+            <div class="showcase-layout">
+
+                <div class="showcase-content">
+
+                    <span class="showcase-number">
+                        Catalogue 02
+                    </span>
+
+                    <h3>Fairfield Inn & Suites</h3>
+
+                    <span class="showcase-subtitle">
+
+                        Colour Adjustments & Finish Badge Styling
+
+                    </span>
+
+                    <p>
+
+                        For the Fairfield Inn & Suites sheet,
+                        the layout required incorporating
+                        specific material tags such as
+                        "Painted Antique Brass" across diverse
+                        fixture shapes, including pendants,
+                        flush mounts, wall sconces and mirrors.
+
+                        I managed the spacing to accommodate
+                        fifteen curated fixtures without
+                        cluttering the page structure.
+
+                    </p>
+
+                    <div class="showcase-tags">
+
+                        <span class="showcase-tag">
+                            15 Fixtures
+                        </span>
+
+                        <span class="showcase-tag">
+                            Material Finishes
+                        </span>
+
+                        <span class="showcase-tag">
+                            Visual Consistency
+                        </span>
+
+                    </div>
+
+                    <div class="showcase-insight">
+
+                        <strong>Design rationale</strong>
+
+                        <p>
+
+                            Maintain consistent finish
+                            labels and product boundaries
+                            even when fixture shapes and
+                            image proportions vary.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="showcase-image">
+
+                    <button
+                        class="img-container"
+                        type="button"
+                        data-image="lightage2.png"
+                        aria-label="Enlarge Fairfield Inn and Suites catalogue">
+
+                        <img
+                            src="lightage2.png"
+                            alt="Fairfield Inn & Suites Lighting Program Sheet"
+                            loading="lazy">
+
+                        <span class="zoom-label">
+
+                            <svg viewBox="0 0 24 24">
+
+                                <circle cx="10" cy="10" r="6"/>
+
+                                <path d="M15 15l6 6M10 7v6M7 10h6"/>
+
+                            </svg>
+
+                            Enlarge design
+
+                        </span>
+
+                    </button>
+
+                    <div class="image-caption">
+
+                        <span>Fairfield Lighting Programme</span>
+
+                        <span>Final design</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </article>
+
+        <!-- =================================
+             SUPER 8 BY WYNDHAM
+        ================================== -->
+
+        <article class="showcase reveal">
+
+            <div class="showcase-layout">
+
+                <div class="showcase-content">
+
+                    <span class="showcase-number">
+                        Catalogue 03
+                    </span>
+
+                    <h3>Super 8 by Wyndham</h3>
+
+                    <span class="showcase-subtitle">
+
+                        Multi-Row Consistency & Custom Finish Highlights
+
+                    </span>
+
+                    <p>
+
+                        This spread for the Super 8 by
+                        Wyndham lighting programme contains
+                        a dense fifteen-fixture layout
+                        across five rows.
+
+                        My responsibility was maintaining
+                        exact vertical and horizontal
+                        alignment, ensuring that variations
+                        such as custom colour tags
+                        "Match Sherwin Williams" and
+                        "Blue Poly" remained visually
+                        legible across repeated card
+                        components.
+
+                    </p>
+
+                    <div class="showcase-tags">
+
+                        <span class="showcase-tag">
+                            15 Fixtures
+                        </span>
+
+                        <span class="showcase-tag">
+                            Five Rows
+                        </span>
+
+                        <span class="showcase-tag">
+                            Custom Finishes
+                        </span>
+
+                    </div>
+
+                    <div class="showcase-insight">
+
+                        <strong>Design rationale</strong>
+
+                        <p>
+
+                            Preserve a predictable reading
+                            rhythm across multiple rows
+                            while accommodating longer,
+                            product-specific finish labels.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="showcase-image">
+
+                    <button
+                        class="img-container"
+                        type="button"
+                        data-image="lightage3.png"
+                        aria-label="Enlarge Super 8 by Wyndham catalogue">
+
+                        <img
+                            src="lightage3.png"
+                            alt="Super 8 by Wyndham Guestroom Lighting Program Sheet"
+                            loading="lazy">
+
+                        <span class="zoom-label">
+
+                            <svg viewBox="0 0 24 24">
+
+                                <circle cx="10" cy="10" r="6"/>
+
+                                <path d="M15 15l6 6M10 7v6M7 10h6"/>
+
+                            </svg>
+
+                            Enlarge design
+
+                        </span>
+
+                    </button>
+
+                    <div class="image-caption">
+
+                        <span>Super 8 Guestroom Programme</span>
+
+                        <span>Final design</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </article>
+
+        <!-- =================================
+             SPARK BY HILTON
+        ================================== -->
+
+        <article class="showcase reverse reveal">
+
+            <div class="showcase-layout">
+
+                <div class="showcase-content">
+
+                    <span class="showcase-number">
+                        Catalogue 04
+                    </span>
+
+                    <h3>Spark by Hilton</h3>
+
+                    <span class="showcase-subtitle">
+
+                        Layout Adaptability & Content Density
+
+                    </span>
+
+                    <p>
+
+                        The Spark Spring Scheme by Hilton
+                        required fitting fourteen fixtures
+                        alongside an inline company logo
+                        callout block.
+
+                        I adjusted the card flow around
+                        the contact block while maintaining
+                        readable typography for complex
+                        product specifications and
+                        dimensions.
+
+                    </p>
+
+                    <div class="showcase-tags">
+
+                        <span class="showcase-tag">
+                            14 Fixtures
+                        </span>
+
+                        <span class="showcase-tag">
+                            Flexible Grid
+                        </span>
+
+                        <span class="showcase-tag">
+                            Contact Callout
+                        </span>
+
+                    </div>
+
+                    <div class="showcase-insight">
+
+                        <strong>Design rationale</strong>
+
+                        <p>
+
+                            Adapt the recurring grid to
+                            accommodate additional commercial
+                            content without disrupting
+                            the overall catalogue structure.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="showcase-image">
+
+                    <button
+                        class="img-container"
+                        type="button"
+                        data-image="lightage4.png"
+                        aria-label="Enlarge Spark by Hilton catalogue">
+
+                        <img
+                            src="lightage4.png"
+                            alt="Spark Spring Scheme by Hilton Lighting Program Sheet"
+                            loading="lazy">
+
+                        <span class="zoom-label">
+
+                            <svg viewBox="0 0 24 24">
+
+                                <circle cx="10" cy="10" r="6"/>
+
+                                <path d="M15 15l6 6M10 7v6M7 10h6"/>
+
+                            </svg>
+
+                            Enlarge design
+
+                        </span>
+
+                    </button>
+
+                    <div class="image-caption">
+
+                        <span>Spark Spring Scheme</span>
+
+                        <span>Final design</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </article>
+
+        <!-- =================================
+             TRU BY HILTON
+        ================================== -->
+
+        <article class="showcase reveal">
+
+            <div class="showcase-layout">
+
+                <div class="showcase-content">
+
+                    <span class="showcase-number">
+                        Catalogue 05
+                    </span>
+
+                    <h3>Tru by Hilton</h3>
+
+                    <span class="showcase-subtitle">
+
+                        High-Density Layout & Production Polish
+
+                    </span>
+
+                    <p>
+
+                        Featuring sixteen curated fixtures,
+                        this Tru by Hilton page demonstrates
+                        high-density layout management.
+
+                        Despite the large number of items,
+                        I maintained clear padding around
+                        imagery and distinct pill tags
+                        such as "Satin Nickel", "Red"
+                        and "Teal" to reduce visual
+                        overload and produce a clean
+                        final production layout.
+
+                    </p>
+
+                    <div class="showcase-tags">
+
+                        <span class="showcase-tag">
+                            16 Fixtures
+                        </span>
+
+                        <span class="showcase-tag">
+                            High-Density Layout
+                        </span>
+
+                        <span class="showcase-tag">
+                            Production Polish
+                        </span>
+
+                    </div>
+
+                    <div class="showcase-insight">
+
+                        <strong>Design rationale</strong>
+
+                        <p>
+
+                            Balance information density
+                            with consistent image padding
+                            and distinct specification
+                            labels rather than allowing
+                            the page to become visually
+                            overwhelming.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="showcase-image">
+
+                    <button
+                        class="img-container"
+                        type="button"
+                        data-image="lightage5.png"
+                        aria-label="Enlarge Tru by Hilton catalogue">
+
+                        <img
+                            src="lightage5.png"
+                            alt="Tru by Hilton Hotels Lighting Program Sheet"
+                            loading="lazy">
+
+                        <span class="zoom-label">
+
+                            <svg viewBox="0 0 24 24">
+
+                                <circle cx="10" cy="10" r="6"/>
+
+                                <path d="M15 15l6 6M10 7v6M7 10h6"/>
+
+                            </svg>
+
+                            Enlarge design
+
+                        </span>
+
+                    </button>
+
+                    <div class="image-caption">
+
+                        <span>Tru Lighting Programme</span>
+
+                        <span>Final design</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+<div class="container">
+
+    <div class="section-divider"></div>
+
+</div>
+
+<!-- ========================================
+     FINAL DESIGN GALLERY
+========================================= -->
+
+<section class="section" id="final-designs">
+
+    <div class="container">
+
+        <div class="section-header reveal">
+
+            <span class="section-number">
+                07 / Final Deliverables
+            </span>
+
+            <h2 class="section-title">
+                The final collection.
+            </h2>
+
+            <p class="section-description">
+
+                Five featured hospitality lighting
+                catalogue sheets, presented together
+                to demonstrate the consistency and
+                adaptability of the visual layout system.
+
+                Select any design to inspect it
+                in full-screen view.
+
+            </p>
+
+        </div>
+
+        <div class="gallery-grid">
+
+            <!-- GALLERY 1 -->
+
+            <article class="gallery-card reveal">
+
+                <button
+                    type="button"
+                    class="img-container"
+                    data-image="lightage1.png"
+                    aria-label="View Courtyard by Marriott design">
+
+                    <img
+                        src="lightage1.png"
+                        alt="Courtyard by Marriott catalogue"
+                        loading="lazy">
+
+                    <span class="zoom-label">↗ View design</span>
+
+                </button>
+
+                <div class="gallery-caption">
+
+                    <span>Programme 01</span>
+
+                    <h3>Courtyard by Marriott</h3>
+
+                    <p>Brand hierarchy and product presentation.</p>
+
+                </div>
+
+            </article>
+
+            <!-- GALLERY 2 -->
+
+            <article class="gallery-card reveal">
+
+                <button
+                    type="button"
+                    class="img-container"
+                    data-image="lightage2.png"
+                    aria-label="View Fairfield Inn and Suites design">
+
+                    <img
+                        src="lightage2.png"
+                        alt="Fairfield Inn & Suites catalogue"
+                        loading="lazy">
+
+                    <span class="zoom-label">↗ View design</span>
+
+                </button>
+
+                <div class="gallery-caption">
+
+                    <span>Programme 02</span>
+
+                    <h3>Fairfield Inn & Suites</h3>
+
+                    <p>Finish styling and consistent spacing.</p>
+
+                </div>
+
+            </article>
+
+            <!-- GALLERY 3 -->
+
+            <article class="gallery-card reveal">
+
+                <button
+                    type="button"
+                    class="img-container"
+                    data-image="lightage3.png"
+                    aria-label="View Super 8 by Wyndham design">
+
+                    <img
+                        src="lightage3.png"
+                        alt="Super 8 by Wyndham catalogue"
+                        loading="lazy">
+
+                    <span class="zoom-label">↗ View design</span>
+
+                </button>
+
+                <div class="gallery-caption">
+
+                    <span>Programme 03</span>
+
+                    <h3>Super 8 by Wyndham</h3>
+
+                    <p>Multi-row alignment and custom finishes.</p>
+
+                </div>
+
+            </article>
+
+            <!-- GALLERY 4 -->
+
+            <article class="gallery-card reveal">
+
+                <button
+                    type="button"
+                    class="img-container"
+                    data-image="lightage4.png"
+                    aria-label="View Spark by Hilton design">
+
+                    <img
+                        src="lightage4.png"
+                        alt="Spark by Hilton catalogue"
+                        loading="lazy">
+
+                    <span class="zoom-label">↗ View design</span>
+
+                </button>
+
+                <div class="gallery-caption">
+
+                    <span>Programme 04</span>
+
+                    <h3>Spark by Hilton</h3>
+
+                    <p>Adaptable layout and commercial callouts.</p>
+
+                </div>
+
+            </article>
+
+            <!-- GALLERY 5 -->
+
+            <article class="gallery-card reveal">
+
+                <button
+                    type="button"
+                    class="img-container"
+                    data-image="lightage5.png"
+                    aria-label="View Tru by Hilton design">
+
+                    <img
+                        src="lightage5.png"
+                        alt="Tru by Hilton catalogue"
+                        loading="lazy">
+
+                    <span class="zoom-label">↗ View design</span>
+
+                </button>
+
+                <div class="gallery-caption">
+
+                    <span>Programme 05</span>
+
+                    <h3>Tru by Hilton</h3>
+
+                    <p>High-density technical product layout.</p>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+<div class="container">
+
+    <div class="section-divider"></div>
+
+</div>
+
+<!-- ========================================
+     PRODUCTION QUALITY
+========================================= -->
+
+<section class="section" id="quality">
+
+    <div class="container">
+
+        <div class="section-header reveal">
+
+            <span class="section-number">
+                08 / Production Considerations
+            </span>
+
+            <h2 class="section-title">
+                Precision beyond <em>aesthetics.</em>
+            </h2>
+
+            <p class="section-description">
+
+                Commercial catalogue design requires
+                careful attention to both visual
+                quality and technical information.
+
+            </p>
+
+        </div>
+
+        <div class="quality-layout">
+
+            <article class="glass-card quality-intro reveal">
+
+                <span class="card-label">
+                    Production mindset
+                </span>
+
+                <h3>
+                    Design is only effective when
+                    the information remains clear.
+                </h3>
+
+                <p>
+
+                    Unlike purely decorative visual
+                    work, technical catalogue design
+                    must preserve the relationship
+                    between product imagery, codes,
+                    dimensions and material finishes.
+
+                </p>
+
+                <p>
+
+                    Revisions, alignment corrections
+                    and careful production exports
+                    were important parts of my
+                    contribution to this project.
+
+                </p>
+
+                <div class="quality-note">
+
+                    <p>
+
+                        The adjacent checklist summarises
+                        the quality considerations relevant
+                        to this catalogue workflow. It is
+                        not a separate documented audit.
+
+                    </p>
+
+                </div>
+
+            </article>
+
+            <div class="checklist reveal">
+
+                <div class="check-row">
+
+                    <div class="check-icon">✓</div>
+
+                    <div>
+
+                        <h4>Specification consistency</h4>
+
+                        <p>
+
+                            Maintain a consistent presentation
+                            of supplied product codes,
+                            dimensions and finishes.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="check-row">
+
+                    <div class="check-icon">✓</div>
+
+                    <div>
+
+                        <h4>Image presentation</h4>
+
+                        <p>
+
+                            Keep fixture imagery clearly
+                            visible and consistently
+                            positioned within each card.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="check-row">
+
+                    <div class="check-icon">✓</div>
+
+                    <div>
+
+                        <h4>Typography and readability</h4>
+
+                        <p>
+
+                            Preserve clear separation
+                            between headers, product
+                            details and technical labels.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="check-row">
+
+                    <div class="check-icon">✓</div>
+
+                    <div>
+
+                        <h4>Grid alignment and spacing</h4>
+
+                        <p>
+
+                            Maintain visual consistency
+                            across repeated cards,
+                            columns and rows.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="check-row">
+
+                    <div class="check-icon">✓</div>
+
+                    <div>
+
+                        <h4>Brand and contact placement</h4>
+
+                        <p>
+
+                            Keep hotel identity elements
+                            and United Hotel Supply
+                            contact information distinct.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="check-row">
+
+                    <div class="check-icon">✓</div>
+
+                    <div>
+
+                        <h4>Final production exports</h4>
+
+                        <p>
+
+                            Prepare high-resolution
+                            catalogue outputs suitable
+                            for the intended commercial
+                            presentation.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<div class="container">
+
+    <div class="section-divider"></div>
+
+</div>
+
+<!-- ========================================
+     LEARNINGS
+========================================= -->
+
+<section class="section" id="learnings">
+
+    <div class="container">
+
+        <div class="section-header reveal">
+
+            <span class="section-number">
+                09 / Project Learnings
+            </span>
+
+            <h2 class="section-title">
+                What this project taught me.
+            </h2>
+
+            <p class="section-description">
+
+                Working on commercial product collateral
+                strengthened my understanding of graphic
+                design as a practical communication discipline.
+
+            </p>
+
+        </div>
+
+        <div class="learning-grid">
+
+            <article class="glass-card learning-card reveal">
+
+                <span>Learning 01</span>
+
+                <h3>Consistency is a design skill.</h3>
+
+                <p>
+
+                    Commercial layout design requires
+                    rigorous discipline in alignment,
+                    spacing and consistency across
+                    repeated visual elements.
+
+                </p>
+
+            </article>
+
+            <article class="glass-card learning-card reveal">
+
+                <span>Learning 02</span>
+
+                <h3>Hierarchy creates clarity.</h3>
+
+                <p>
+
+                    Managing repetitive specifications
+                    requires clear typography and
+                    functional graphic elements such
+                    as material tags and finish badges.
+
+                </p>
+
+            </article>
+
+            <article class="glass-card learning-card reveal">
+
+                <span>Learning 03</span>
+
+                <h3>Constraints guide design.</h3>
+
+                <p>
+
+                    Designing within supplied client
+                    specifications, brand requirements
+                    and existing assets is a fundamental
+                    skill in commercial graphic design.
+
+                </p>
+
+            </article>
+
+            <article class="glass-card learning-card reveal">
+
+                <span>Learning 04</span>
+
+                <h3>Refinement matters.</h3>
+
+                <p>
+
+                    Revisions, visual precision and
+                    production preparation are essential
+                    when creating multi-page commercial
+                    marketing collateral.
+
+                </p>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========================================
+     PROFESSIONAL TAKEAWAY
+========================================= -->
+
+<section class="section" id="reflection">
+
+    <div class="container">
+
+        <div class="reflection reveal">
+
+            <span class="section-number">
+                10 / Professional Reflection
+            </span>
+
+            <h2>
+
+                Making complex information
+                <em>visually accessible.</em>
+
+            </h2>
+
+            <p>
+
+                This internship project at United Hotel
+                Supply reinforced my technical layout
+                skills and appreciation for production
+                accuracy.
+
+                Working within brand guidelines and
+                structured product data taught me how
+                thoughtful graphic design can transform
+                complex catalogue information into
+                polished, commercially focused
+                presentation materials.
+
+            </p>
+
+            <div class="reflection-divider"></div>
+
+            <h3>Why I am proud of this project</h3>
+
+            <p>
+
+                This project represents the intersection
+                of technical understanding and visual
+                communication.
+
+                I am particularly proud of the challenge
+                of organising detailed specifications,
+                varied product imagery and different
+                hotel brand requirements into a cohesive
+                catalogue presentation.
+
+                It strengthened my ability to design
+                not only for aesthetics, but also for
+                clarity, consistency and practical
+                commercial requirements.
+
+            </p>
+
+            <div class="reflection-divider"></div>
+
+            <h3>What I would explore further</h3>
+
+            <p>
+
+                In future catalogue projects, I would
+                explore more reusable layout components,
+                a documented typography and spacing
+                system, and structured content validation
+                to support efficient revisions across
+                larger product collections.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- ========================================
+     FOOTER
+========================================= -->
+
+<footer class="footer">
+
+    <div class="container">
+
+        <div class="footer-card reveal">
+
+            <span class="section-number">
+                Explore more work
+            </span>
+
+            <h2>
+                More ideas. More designs.
+            </h2>
+
+            <p>
+
+                Explore my other graphic design,
+                visual communication and digital
+                product design projects.
+
+            </p>
+
+            <div class="footer-buttons">
+
+                <a href="index.html" class="btn primary">
+                    ← Back to Portfolio
+                </a>
+
+                <a href="index.html#visuals" class="btn secondary">
+                    View Other Visual Designs ↗
+                </a>
+
+                <a href="#top" class="btn secondary">
+                    Back to Top ↑
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <a href="index.html" class="footer-logo">
+                Kaviya.
+            </a>
+
+            <span>
+                Graphic Design & Digital Experiences
+            </span>
+
+            <span>
+                © 2026 Kaviya Alagu V
+            </span>
+
+        </div>
+
+    </div>
+
+</footer>
+
+<!-- ========================================
+     IMAGE LIGHTBOX
+========================================= -->
+
+<dialog
+    class="lightbox"
+    id="lightbox"
+    aria-label="Full-screen catalogue image preview">
+
+    <div class="lightbox-toolbar">
+
+        <div class="lightbox-title" id="lightboxTitle">
+            Catalogue preview
+        </div>
+
+        <div class="lightbox-controls">
+
+            <button
+                type="button"
+                class="lightbox-control"
+                id="previousImage"
+                aria-label="Previous catalogue image">
+
+                ←
+
+            </button>
+
+            <button
+                type="button"
+                class="lightbox-control"
+                id="nextImage"
+                aria-label="Next catalogue image">
+
+                →
+
+            </button>
+
+            <button
+                type="button"
+                class="lightbox-control"
+                id="zoomImage"
+                aria-label="Zoom catalogue image"
+                aria-pressed="false">
+
+                +
+
+            </button>
+
+            <button
+                type="button"
+                class="lightbox-control"
+                id="lightboxClose"
+                aria-label="Close image preview">
+
+                ×
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="lightbox-stage" id="lightboxStage">
+
+        <img
+            class="lightbox-img"
+            id="lightboxImg"
+            alt="Full-screen catalogue preview">
+
+    </div>
+
+    <div class="lightbox-hint">
+
+        Use arrow keys to browse · Zoom to inspect details · Esc to close
+
+    </div>
+
+</dialog>
+
+<script>
+
+/* ========================================
+   SCROLL PROGRESS
+======================================== */
+
+const progressBar = document.getElementById("progressBar");
+
+function updateProgress(){
+
+    const scrollTop =
+        window.scrollY ||
+        document.documentElement.scrollTop;
+
+    const scrollHeight =
+        document.documentElement.scrollHeight -
+        window.innerHeight;
+
+    const progress =
+        scrollHeight > 0
+        ? (scrollTop / scrollHeight) * 100
+        : 0;
+
+    progressBar.style.width =
+        Math.min(100, Math.max(0, progress)) + "%";
+
+}
+
+window.addEventListener(
+    "scroll",
+    updateProgress,
+    { passive:true }
+);
+
+window.addEventListener("resize", updateProgress);
+
+updateProgress();
+
+/* ========================================
+   SCROLL REVEAL
+======================================== */
+
+const revealElements =
+    document.querySelectorAll(".reveal");
+
+const reducedMotion =
+    window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+if(
+    "IntersectionObserver" in window &&
+    !reducedMotion
+){
+
+    document.body.classList.add("js-reveal");
+
+    const observer = new IntersectionObserver(
+
+        (entries, observerInstance) => {
+
+            entries.forEach(entry => {
+
+                if(entry.isIntersecting){
+
+                    entry.target.classList.add("active");
+
+                    observerInstance.unobserve(entry.target);
+
+                }
+
+            });
+
+        },
+
+        {
+            threshold:0.08,
+            rootMargin:"0px 0px -20px 0px"
+        }
+
+    );
+
+    revealElements.forEach(element => {
+
+        observer.observe(element);
+
+    });
+
+}else{
+
+    revealElements.forEach(element => {
+
+        element.classList.add("active");
+
+    });
+
+}
+
+/* ========================================
+   CURSOR GLOW
+======================================== */
+
+const cursorGlow =
+    document.getElementById("cursorGlow");
+
+if(
+    window.matchMedia("(pointer:fine)").matches &&
+    !reducedMotion
+){
+
+    window.addEventListener("pointermove", event => {
+
+        cursorGlow.style.left = event.clientX + "px";
+
+        cursorGlow.style.top = event.clientY + "px";
+
+        cursorGlow.style.opacity = "1";
+
+    }, { passive:true });
+
+    document.documentElement.addEventListener(
+        "pointerleave",
+        () => {
+
+            cursorGlow.style.opacity = "0";
+
+        }
+    );
+
+}
+
+/* ========================================
+   MOBILE NAVIGATION
+======================================== */
+
+const menuToggle =
+    document.getElementById("menuToggle");
+
+const navLinks =
+    document.getElementById("navLinks");
+
+function closeMenu(){
+
+    navLinks.classList.remove("open");
+
+    menuToggle.setAttribute(
+        "aria-expanded",
+        "false"
+    );
+
+    menuToggle.textContent = "☰";
+
+}
+
+menuToggle.addEventListener("click", () => {
+
+    const isOpen =
+        navLinks.classList.toggle("open");
+
+    menuToggle.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+    );
+
+    menuToggle.textContent =
+        isOpen ? "×" : "☰";
+
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+
+    link.addEventListener("click", closeMenu);
+
+});
+
+document.addEventListener("click", event => {
+
+    if(
+        !navLinks.contains(event.target) &&
+        !menuToggle.contains(event.target)
+    ){
+
+        closeMenu();
+
+    }
+
+});
+
+window.addEventListener("resize", () => {
+
+    if(window.innerWidth > 768){
+
+        closeMenu();
+
+    }
+
+});
+
+/* ========================================
+   LIGHTBOX IMAGE COLLECTION
+   ORIGINAL IMAGE FILENAMES PRESERVED
+======================================== */
+
+const catalogueImages = [
+
+    {
+        src:"lightage1.png",
+        title:"Courtyard by Marriott"
+    },
+
+    {
+        src:"lightage2.png",
+        title:"Fairfield Inn & Suites"
+    },
+
+    {
+        src:"lightage3.png",
+        title:"Super 8 by Wyndham"
+    },
+
+    {
+        src:"lightage4.png",
+        title:"Spark by Hilton"
+    },
+
+    {
+        src:"lightage5.png",
+        title:"Tru by Hilton"
+    }
+
+];
+
+const lightbox =
+    document.getElementById("lightbox");
+
+const lightboxImg =
+    document.getElementById("lightboxImg");
+
+const lightboxTitle =
+    document.getElementById("lightboxTitle");
+
+const lightboxStage =
+    document.getElementById("lightboxStage");
+
+const lightboxClose =
+    document.getElementById("lightboxClose");
+
+const previousImage =
+    document.getElementById("previousImage");
+
+const nextImage =
+    document.getElementById("nextImage");
+
+const zoomImage =
+    document.getElementById("zoomImage");
+
+let currentImageIndex = 0;
+
+let previousFocus = null;
+
+let previousOverflow = "";
+
+/* RESET ZOOM */
+
+function resetZoom(){
+
+    lightboxStage.classList.remove("zoomed");
+
+    lightboxStage.scrollTop = 0;
+
+    lightboxStage.scrollLeft = 0;
+
+    zoomImage.textContent = "+";
+
+    zoomImage.setAttribute(
+        "aria-pressed",
+        "false"
+    );
+
+    zoomImage.setAttribute(
+        "aria-label",
+        "Zoom catalogue image"
+    );
+
+}
+
+/* UPDATE IMAGE */
+
+function displayImage(index){
+
+    currentImageIndex =
+
+        (
+            index +
+            catalogueImages.length
+        ) % catalogueImages.length;
+
+    const image =
+        catalogueImages[currentImageIndex];
+
+    lightboxImg.src = image.src;
+
+    lightboxImg.alt =
+        image.title + " lighting catalogue";
+
+    lightboxTitle.textContent =
+
+        image.title +
+        " · " +
+        (currentImageIndex + 1) +
+        " / " +
+        catalogueImages.length;
+
+    resetZoom();
+
+}
+
+/* OPEN IMAGE */
+
+document.querySelectorAll("[data-image]").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const imageSource =
+            button.dataset.image;
+
+        const imageIndex =
+            catalogueImages.findIndex(
+                image => image.src === imageSource
+            );
+
+        if(imageIndex === -1){
+
+            return;
+
+        }
+
+        previousFocus = button;
+
+        displayImage(imageIndex);
+
+        previousOverflow =
+            document.body.style.overflow;
+
+        lightbox.showModal();
+
+        document.body.style.overflow = "hidden";
+
+        lightboxClose.focus();
+
+    });
+
+});
+
+/* CLOSE IMAGE */
+
+function closeLightbox(){
+
+    if(lightbox.open){
+
+        lightbox.close();
+
+    }
+
+}
+
+lightboxClose.addEventListener(
+    "click",
+    closeLightbox
+);
+
+lightbox.addEventListener("close", () => {
+
+    document.body.style.overflow =
+        previousOverflow;
+
+    resetZoom();
+
+    if(previousFocus){
+
+        previousFocus.focus({
+            preventScroll:true
+        });
+
+    }
+
+});
+
+/* PREVIOUS IMAGE */
+
+previousImage.addEventListener("click", () => {
+
+    displayImage(currentImageIndex - 1);
+
+});
+
+/* NEXT IMAGE */
+
+nextImage.addEventListener("click", () => {
+
+    displayImage(currentImageIndex + 1);
+
+});
+
+/* ZOOM IMAGE */
+
+zoomImage.addEventListener("click", () => {
+
+    const zoomed =
+        lightboxStage.classList.toggle("zoomed");
+
+    zoomImage.textContent =
+        zoomed ? "−" : "+";
+
+    zoomImage.setAttribute(
+        "aria-pressed",
+        String(zoomed)
+    );
+
+    zoomImage.setAttribute(
+        "aria-label",
+        zoomed
+        ? "Reset catalogue zoom"
+        : "Zoom catalogue image"
+    );
+
+    if(!zoomed){
+
+        lightboxStage.scrollTop = 0;
+
+        lightboxStage.scrollLeft = 0;
+
+    }
+
+});
+
+/* KEYBOARD NAVIGATION */
+
+document.addEventListener("keydown", event => {
+
+    if(lightbox.open){
+
+        if(event.key === "ArrowRight"){
+
+            event.preventDefault();
+
+            displayImage(currentImageIndex + 1);
+
+        }
+
+        if(event.key === "ArrowLeft"){
+
+            event.preventDefault();
+
+            displayImage(currentImageIndex - 1);
+
+        }
+
+    }else if(event.key === "Escape"){
+
+        closeMenu();
+
+    }
+
+});
+
+/* CLOSE ON EMPTY PREVIEW AREA */
+
+lightboxStage.addEventListener("click", event => {
+
+    if(
+        event.target === lightboxStage &&
+        !lightboxStage.classList.contains("zoomed")
+    ){
+
+        closeLightbox();
+
+    }
+
+});
+
+/* ========================================
+   IMAGE ERROR HANDLING
+======================================== */
+
+document.querySelectorAll(
+    ".img-container img"
+).forEach(image => {
+
+    function showImageError(){
+
+        image.style.display = "none";
+
+        const parent = image.closest(".img-container");
+
+        if(!parent){
+
+            return;
+
+        }
+
+        if(parent.querySelector(".image-error")){
+
+            return;
+
+        }
+
+        const message =
+            document.createElement("span");
+
+        message.className = "image-error";
+
+        message.style.cssText =
+
+            "display:block;" +
+            "padding:30px 15px;" +
+            "font-size:12px;" +
+            "color:rgba(255,255,255,.6);" +
+            "text-align:center;";
+
+        message.textContent =
+
+            "Image unavailable: " +
+            image.getAttribute("src");
+
+        parent.appendChild(message);
+
+        const zoomLabel =
+            parent.querySelector(".zoom-label");
+
+        if(zoomLabel){
+
+            zoomLabel.style.display = "none";
+
+        }
+
+        parent.disabled = true;
+
+        parent.style.cursor = "default";
+
+    }
+
+    image.addEventListener("error", showImageError);
+
+    if(image.complete && image.naturalWidth === 0){
+
+        showImageError();
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
