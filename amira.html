@@ -1,0 +1,5877 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AMIRA Audit | Product Design Case Study</title>
+
+<meta name="description" content="AMIRA Audit is a mobile structural inspection workflow redesign focused on evidence management, offline continuity, error recovery and structured audit reporting.">
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230B1421'/%3E%3Cpath d='M50 15L79 27V49C79 69 64 82 50 89C36 82 21 69 21 49V27Z' fill='none' stroke='%234B9CFA' stroke-width='5'/%3E%3Cpath d='M35 50L45 60L65 39' stroke='%234B9CFA' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,700&family=Poppins:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ==========================================
+   DESIGN TOKENS
+========================================== */
+
+:root {
+    --background: #000;
+    --text: #ffffff;
+    --muted: rgba(255,255,255,0.72);
+    --subtle: rgba(255,255,255,0.48);
+    --purple: #7c3aed;
+    --indigo: #6366f1;
+    --highlight: #c4b5fd;
+    --border: rgba(255,255,255,0.08);
+    --glass: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.06),
+        rgba(255,255,255,0.02)
+    );
+}
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text);
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    position: relative;
+    isolation: isolate;
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(124,58,237,0.15),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at top right,
+            rgba(59,130,246,0.12),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at bottom center,
+            rgba(255,255,255,0.03),
+            transparent 35%
+        ),
+        #000;
+}
+
+@supports (overflow: clip) {
+    html, body {
+        overflow-x: clip;
+    }
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+    color: inherit;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+main, header, section, article, figure, footer {
+    min-width: 0;
+    max-width: 100%;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--highlight);
+    outline-offset: 4px;
+}
+
+::selection {
+    background: var(--purple);
+    color: #fff;
+}
+
+/* BACKGROUND GLOW */
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.18;
+    pointer-events: none;
+    z-index: -1;
+}
+
+body::before {
+    top: -120px;
+    left: -120px;
+    background: #7c3aed;
+}
+
+body::after {
+    right: -120px;
+    bottom: -180px;
+    background: #2563eb;
+}
+
+.glow {
+    position: fixed;
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(
+        circle,
+        rgba(255,255,255,0.13),
+        transparent 70%
+    );
+    pointer-events: none;
+    transform: translate(-50%,-50%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 0;
+}
+
+/* PROGRESS BAR */
+
+.progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    width: 0%;
+    background: linear-gradient(
+        90deg,
+        #7c3aed,
+        #6366f1,
+        #c4b5fd
+    );
+    box-shadow: 0 0 16px rgba(124,58,237,0.5);
+    z-index: 3000;
+}
+
+/* NAVIGATION */
+
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 22px 70px;
+    background: rgba(0,0,0,0.42);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    z-index: 1000;
+}
+
+.nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    letter-spacing: -1px;
+    font-weight: 700;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.nav-links a {
+    position: relative;
+    padding: 10px 14px;
+    border-radius: 12px;
+    color: var(--muted);
+    font-size: 14px;
+    transition: 0.35s ease;
+}
+
+.nav-links a:hover {
+    background: rgba(255,255,255,0.06);
+    color: #fff;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    height: 2px;
+    width: 0;
+    left: 14px;
+    bottom: 6px;
+    background: #fff;
+    transition: 0.35s ease;
+}
+
+.nav-links a:hover::after {
+    width: calc(100% - 28px);
+}
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: 0;
+    padding: 8px;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* GENERAL LAYOUT */
+
+main, footer {
+    position: relative;
+    z-index: 1;
+}
+
+.container {
+    width: min(1320px, calc(100% - 140px));
+    margin-inline: auto;
+}
+
+.section {
+    padding: 85px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    color: var(--highlight);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+}
+
+.eyebrow::before {
+    content: "";
+    flex: 0 0 22px;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        #7c3aed,
+        #6366f1
+    );
+}
+
+.section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(32px,4vw,48px);
+    font-weight: 600;
+    letter-spacing: -1px;
+    line-height: 1.18;
+    margin-bottom: 24px;
+    overflow-wrap: anywhere;
+}
+
+.section-description {
+    font-size: 16px;
+    line-height: 1.9;
+    max-width: 850px;
+    margin-bottom: 38px;
+    color: var(--muted);
+}
+
+h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+p {
+    line-height: 1.9;
+    color: var(--muted);
+}
+
+/* BUTTONS */
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    max-width: 100%;
+    padding: 15px 28px;
+    border-radius: 999px;
+    text-align: center;
+    white-space: normal;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.4s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(
+        135deg,
+        #7c3aed,
+        #6366f1
+    );
+    border: 1px solid transparent;
+    color: #fff;
+    box-shadow: 0 12px 35px rgba(124,58,237,0.32);
+}
+
+.btn-primary:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 20px 45px rgba(124,58,237,0.42);
+}
+
+.btn-secondary {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #fff;
+}
+
+.btn-secondary:hover {
+    background: rgba(255,255,255,0.09);
+    border-color: rgba(255,255,255,0.30);
+    transform: translateY(-4px);
+}
+
+/* HERO */
+
+.hero {
+    padding: 155px 0 65px;
+}
+
+.hero-card {
+    position: relative;
+    display: grid;
+    grid-template-columns:
+        minmax(0,0.95fr)
+        minmax(0,1.05fr);
+    gap: 42px;
+    align-items: center;
+    padding: 58px 48px;
+    border-radius: 38px;
+    border: 1px solid rgba(255,255,255,0.07);
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.045),
+        rgba(255,255,255,0.018)
+    );
+    backdrop-filter: blur(16px);
+    box-shadow: 0 20px 70px rgba(0,0,0,0.42);
+    overflow: hidden;
+}
+
+.hero-card::before {
+    content: "";
+    position: absolute;
+    top: -30px;
+    right: -30px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(124,58,237,0.28),
+        transparent 72%
+    );
+    filter: blur(28px);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.hero-content {
+    min-width: 0;
+}
+
+.hero-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(44px,5.5vw,82px);
+    line-height: 1.04;
+    letter-spacing: -3px;
+    font-weight: 700;
+    margin: 12px 0 24px;
+    overflow-wrap: anywhere;
+}
+
+.hero-title span {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    background: linear-gradient(
+        135deg,
+        #fff,
+        #c4b5fd
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+    font-size: 23px;
+    line-height: 1.5;
+    font-weight: 500;
+    color: rgba(255,255,255,0.92);
+    margin-bottom: 18px;
+}
+
+.hero-description {
+    font-size: 15px;
+    line-height: 1.9;
+    color: rgba(255,255,255,0.65);
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.tag {
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(124,58,237,0.14);
+    border: 1px solid rgba(124,58,237,0.10);
+    color: #c4b5fd;
+    font-size: 12px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+/* HERO PHONE SHOWCASE */
+
+.hero-visual {
+    position: relative;
+    min-width: 0;
+    width: 100%;
+    padding: 30px 16px;
+    border-radius: 28px;
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(124,58,237,0.22),
+            transparent 60%
+        ),
+        radial-gradient(
+            circle at bottom right,
+            rgba(37,99,235,0.20),
+            transparent 60%
+        ),
+        rgba(255,255,255,0.025);
+    border: 1px solid var(--border);
+    overflow: hidden;
+}
+
+.hero-phones {
+    display: grid;
+    grid-template-columns:
+        minmax(0,0.85fr)
+        minmax(0,1fr)
+        minmax(0,0.85fr);
+    gap: 12px;
+    align-items: center;
+}
+
+.hero-phone {
+    position: relative;
+    min-width: 0;
+    padding: 5px;
+    background: #101010;
+    border: 1px solid rgba(255,255,255,0.13);
+    border-radius: 18px;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.5);
+    transition: 0.45s ease;
+}
+
+.hero-phone img {
+    width: 100%;
+    border-radius: 13px;
+}
+
+.hero-phone.center {
+    z-index: 2;
+}
+
+.hero-phone.side {
+    transform: translateY(12px);
+}
+
+.hero-phone:hover {
+    transform: translateY(-6px);
+}
+
+.showcase-label {
+    margin-top: 28px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--subtle);
+    letter-spacing: 0.8px;
+}
+
+/* PROJECT METADATA */
+
+.project-meta {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 25px;
+    margin-top: 30px;
+    padding: 32px;
+    border-radius: 28px;
+    background: var(--glass);
+    border: 1px solid var(--border);
+}
+
+.meta-item {
+    min-width: 0;
+}
+
+.meta-item i {
+    color: var(--highlight);
+    font-size: 20px;
+    margin-bottom: 14px;
+}
+
+.meta-label {
+    color: var(--subtle);
+    font-size: 11px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    margin-bottom: 7px;
+}
+
+.meta-value {
+    font-size: 15px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+/* INFORMATION CARDS */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 24px;
+}
+
+.card-grid.two {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+}
+
+.info-card {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    padding: 34px;
+    border-radius: 32px;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+    transition: 0.45s ease;
+}
+
+.info-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        rgba(255,255,255,0.07),
+        transparent 45%
+    );
+    opacity: 0;
+    transition: 0.45s ease;
+    pointer-events: none;
+}
+
+.info-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(255,255,255,0.16);
+    box-shadow: 0 22px 60px rgba(124,58,237,0.16);
+}
+
+.info-card:hover::before {
+    opacity: 1;
+}
+
+.card-icon {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    background: linear-gradient(
+        135deg,
+        #7c3aed,
+        #6366f1
+    );
+    color: #fff;
+    font-size: 23px;
+    margin-bottom: 24px;
+    box-shadow: 0 12px 30px rgba(124,58,237,0.28);
+}
+
+.card-number {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: var(--highlight);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.info-card h3 {
+    font-size: 24px;
+    line-height: 1.3;
+    margin-bottom: 14px;
+}
+
+.info-card p {
+    font-size: 14px;
+}
+
+/* DESIGN CHALLENGE */
+
+.challenge {
+    position: relative;
+    overflow: hidden;
+    margin-top: 32px;
+    padding: 42px;
+    border-radius: 32px;
+    background: linear-gradient(
+        135deg,
+        rgba(124,58,237,0.16),
+        rgba(99,102,241,0.06)
+    );
+    border: 1px solid rgba(124,58,237,0.22);
+}
+
+.challenge-label {
+    color: var(--highlight);
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+.challenge h3 {
+    font-size: clamp(23px,3vw,35px);
+    line-height: 1.5;
+    max-width: 950px;
+}
+
+/* WORKFLOW JOURNEY */
+
+.journey {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 28px 0 40px;
+}
+
+.journey-step {
+    padding: 12px 18px;
+    border-radius: 999px;
+    background: rgba(124,58,237,0.12);
+    border: 1px solid rgba(124,58,237,0.2);
+    color: #ddd6fe;
+    font-size: 13px;
+    max-width: 100%;
+}
+
+.journey-arrow {
+    color: var(--subtle);
+    font-size: 12px;
+}
+
+/* DOCUMENTATION BOARDS */
+
+.board {
+    min-width: 0;
+    width: 100%;
+    padding: 22px;
+    border-radius: 28px;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+    overflow: hidden;
+}
+
+.board img {
+    width: 100%;
+    border-radius: 12px;
+}
+
+.board figcaption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 18px 4px 0;
+    color: rgba(255,255,255,0.60);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+/* IMAGE ZOOM */
+
+.zoom {
+    display: block;
+    position: relative;
+    padding: 0;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    cursor: zoom-in;
+}
+
+.zoom-icon {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.7);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #fff;
+    font-size: 12px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.zoom:hover .zoom-icon,
+.zoom:focus-visible .zoom-icon {
+    opacity: 1;
+}
+
+/* FEATURE BLOCKS */
+
+.feature-block {
+    display: grid;
+    grid-template-columns:
+        minmax(0,1fr)
+        minmax(0,1fr);
+    align-items: center;
+    gap: 45px;
+    margin-bottom: 32px;
+    padding: 38px;
+    border-radius: 34px;
+    background: var(--glass);
+    border: 1px solid var(--border);
+}
+
+.feature-block.reverse .feature-visual {
+    order: 2;
+}
+
+.feature-block.reverse .feature-content {
+    order: 1;
+}
+
+.feature-visual {
+    min-width: 0;
+    width: 100%;
+    padding: 28px 20px;
+    background:
+        radial-gradient(
+            circle at top,
+            rgba(124,58,237,0.17),
+            transparent 65%
+        ),
+        rgba(255,255,255,0.025);
+    border: 1px solid var(--border);
+    border-radius: 26px;
+    overflow: hidden;
+}
+
+.feature-phones {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    align-items: start;
+    justify-content: center;
+    gap: 18px;
+}
+
+.feature-phones.single {
+    grid-template-columns: minmax(0,240px);
+}
+
+.feature-phone {
+    min-width: 0;
+}
+
+.phone-shell {
+    width: 100%;
+    min-width: 0;
+    padding: 6px;
+    background: #090b10;
+    border-radius: 23px;
+    border: 1px solid rgba(255,255,255,0.14);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.45);
+    overflow: hidden;
+}
+
+.phone-shell img {
+    width: 100%;
+    height: auto;
+    border-radius: 17px;
+}
+
+.phone-label {
+    margin-top: 16px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.feature-content {
+    min-width: 0;
+}
+
+.feature-kicker {
+    color: var(--highlight);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.6px;
+}
+
+.feature-content h3 {
+    font-size: clamp(25px,3vw,35px);
+    line-height: 1.25;
+    margin: 16px 0 18px;
+}
+
+.feature-content > p {
+    font-size: 15px;
+    margin-bottom: 24px;
+}
+
+.feature-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.feature-point {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.feature-point > div {
+    min-width: 0;
+}
+
+.feature-point i {
+    flex-shrink: 0;
+    color: var(--highlight);
+    margin-top: 6px;
+    font-size: 15px;
+}
+
+.feature-point strong {
+    display: block;
+    font-weight: 500;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.feature-point p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* SCREEN GALLERY */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 24px;
+}
+
+.screen-card {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 22px;
+    border-radius: 28px;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+    transition: 0.45s ease;
+}
+
+.screen-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(255,255,255,0.16);
+    box-shadow: 0 22px 60px rgba(124,58,237,0.16);
+}
+
+.screen-number {
+    color: var(--highlight);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    margin-bottom: 18px;
+}
+
+.screen-card .phone-shell {
+    max-width: 260px;
+    margin-inline: auto;
+}
+
+.screen-card figcaption {
+    margin-top: 22px;
+}
+
+.screen-card figcaption h3 {
+    font-size: 20px;
+    line-height: 1.3;
+    margin-bottom: 8px;
+}
+
+.screen-card figcaption p {
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* NOTES */
+
+.note {
+    margin-top: 30px;
+    padding: 22px 26px;
+    border-left: 3px solid #7c3aed;
+    border-radius: 0 18px 18px 0;
+    background: rgba(124,58,237,0.08);
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.note strong {
+    color: var(--highlight);
+    font-weight: 500;
+}
+
+/* DESIGN SYSTEM PREVIEW */
+
+.palette-grid {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.palette-card {
+    min-width: 0;
+    padding: 16px;
+    border-radius: 18px;
+    background: var(--glass);
+    border: 1px solid var(--border);
+}
+
+.swatch {
+    height: 78px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.10);
+    margin-bottom: 14px;
+}
+
+.palette-card h3 {
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.palette-card p {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+/* UX DECISIONS */
+
+.split-layout {
+    display: grid;
+    grid-template-columns:
+        minmax(0,1fr)
+        minmax(0,1fr);
+    gap: 42px;
+    align-items: start;
+}
+
+.decision {
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.decision:first-child {
+    padding-top: 0;
+}
+
+.decision:last-child {
+    border-bottom: none;
+}
+
+.decision h3 {
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.decision p {
+    font-size: 14px;
+}
+
+/* STATUS CARDS */
+
+.status-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.status-card {
+    min-width: 0;
+    padding: 28px;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 26px;
+}
+
+.status-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 500;
+    margin-bottom: 18px;
+}
+
+.status-tag.green {
+    background: rgba(98,221,177,0.10);
+    color: #62ddb1;
+}
+
+.status-tag.amber {
+    background: rgba(244,173,69,0.10);
+    color: #f4ad45;
+}
+
+.status-tag.blue {
+    background: rgba(75,156,250,0.10);
+    color: #8bbdf9;
+}
+
+.status-card h3 {
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.status-card p {
+    font-size: 14px;
+}
+
+/* FIGMA PANEL */
+
+.prototype-panel {
+    position: relative;
+    overflow: hidden;
+    padding: 65px 45px;
+    text-align: center;
+    border-radius: 38px;
+    background:
+        radial-gradient(
+            circle at top center,
+            rgba(124,58,237,0.22),
+            transparent 65%
+        ),
+        var(--glass);
+    border: 1px solid rgba(255,255,255,0.12);
+}
+
+.prototype-icon {
+    width: 72px;
+    height: 72px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 26px;
+    border-radius: 22px;
+    background: linear-gradient(
+        135deg,
+        #7c3aed,
+        #6366f1
+    );
+    color: #fff;
+    font-size: 32px;
+    box-shadow: 0 12px 30px rgba(124,58,237,0.28);
+}
+
+.prototype-panel .section-description {
+    margin-inline: auto;
+    margin-bottom: 0;
+}
+
+.prototype-panel .buttons {
+    justify-content: center;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 80px 24px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+footer h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 36px;
+    letter-spacing: -1px;
+    margin-bottom: 14px;
+}
+
+footer p {
+    font-size: 14px;
+}
+
+footer .buttons {
+    justify-content: center;
+}
+
+.footer-credit {
+    margin-top: 45px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.40);
+}
+
+/* IMAGE LIGHTBOX */
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(96vw,1500px);
+    max-height: 94vh;
+    max-height: 94dvh;
+    padding: 22px;
+    background: #101010;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 26px;
+    color: #fff;
+    overflow: auto;
+}
+
+.lightbox::backdrop {
+    background: rgba(0,0,0,0.88);
+    backdrop-filter: blur(12px);
+}
+
+.lightbox-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.lightbox-header h3 {
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+.lightbox-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    max-width: 100%;
+}
+
+.lightbox-control {
+    padding: 10px 15px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.close-lightbox {
+    padding: 10px 18px;
+    background: linear-gradient(
+        135deg,
+        #7c3aed,
+        #6366f1
+    );
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.lightbox img {
+    display: block;
+    max-width: 100%;
+    max-height: 78vh;
+    max-height: 78dvh;
+    object-fit: contain;
+    margin: auto;
+    border-radius: 8px;
+}
+
+.lightbox img.enlarged {
+    width: 100%;
+    max-height: none;
+}
+
+.missing-image {
+    padding: 24px 12px;
+    background: rgba(255,255,255,0.04);
+    border: 1px dashed rgba(255,255,255,0.25);
+    border-radius: 12px;
+    color: var(--highlight);
+    font-size: 12px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* SCROLL REVEAL */
+
+.reveal {
+    opacity: 1;
+    transform: none;
+}
+
+.reveal-ready .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition:
+        opacity 0.75s ease,
+        transform 0.75s cubic-bezier(.2,.8,.2,1);
+}
+
+.reveal-ready .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==========================================
+   TABLET RESPONSIVENESS
+========================================== */
+
+@media (max-width: 1100px) {
+
+    .container {
+        width: calc(100% - 70px);
+    }
+
+    nav {
+        padding: 20px 35px;
+    }
+
+    .hero-card {
+        padding: 42px 32px;
+        gap: 30px;
+    }
+
+    .info-card {
+        padding: 26px;
+    }
+
+    .gallery {
+        grid-template-columns:
+            repeat(3,minmax(0,1fr));
+    }
+
+    .feature-block {
+        gap: 30px;
+        padding: 30px;
+    }
+}
+
+@media (max-width: 900px) {
+
+    .hero-card,
+    .feature-block,
+    .split-layout {
+        grid-template-columns: minmax(0,1fr);
+    }
+
+    .hero-content {
+        text-align: center;
+    }
+
+    .hero-content .buttons,
+    .hero-content .tags {
+        justify-content: center;
+    }
+
+    .hero-visual {
+        max-width: 600px;
+        margin-inline: auto;
+    }
+
+    .project-meta,
+    .card-grid,
+    .status-grid,
+    .palette-grid {
+        grid-template-columns:
+            repeat(2,minmax(0,1fr));
+    }
+
+    .feature-block.reverse .feature-visual,
+    .feature-block.reverse .feature-content {
+        order: initial;
+    }
+
+    .feature-phones {
+        max-width: 500px;
+        margin-inline: auto;
+    }
+
+    .gallery {
+        grid-template-columns:
+            repeat(2,minmax(0,1fr));
+    }
+}
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 768px) {
+
+    html, body {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .container {
+        width: calc(100% - 32px);
+    }
+
+    nav {
+        padding: 16px 18px;
+        width: 100%;
+    }
+
+    .nav-logo {
+        font-size: 27px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 76px;
+        right: 16px;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        min-width: 0;
+        width: min(260px,calc(100vw - 32px));
+        max-width: 100%;
+        gap: 8px;
+        padding: 18px;
+        background: rgba(10,10,10,0.98);
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 12px 14px;
+    }
+
+    .nav-links a::after {
+        display: none;
+    }
+
+    body::before,
+    body::after,
+    .glow {
+        display: none;
+    }
+
+    .hero {
+        padding: 112px 0 35px;
+    }
+
+    .hero-card {
+        padding: 32px 18px 20px;
+        border-radius: 28px;
+        gap: 28px;
+    }
+
+    .hero-card::before {
+        display: none;
+    }
+
+    .hero-title {
+        font-size: clamp(36px,10vw,52px);
+        letter-spacing: -2px;
+    }
+
+    .hero-subtitle {
+        font-size: 19px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .hero-visual {
+        padding: 20px 10px;
+        border-radius: 20px;
+    }
+
+    .hero-phones {
+        gap: 7px;
+    }
+
+    .hero-phone {
+        padding: 3px;
+        border-radius: 12px;
+    }
+
+    .hero-phone img {
+        border-radius: 8px;
+    }
+
+    .hero-phone.side {
+        transform: translateY(7px);
+    }
+
+    .showcase-label {
+        font-size: 10px;
+        margin-top: 22px;
+    }
+
+    .hero-content .buttons,
+    .prototype-panel .buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-content .btn,
+    .prototype-panel .btn {
+        width: 100%;
+    }
+
+    .section {
+        padding: 55px 0;
+    }
+
+    .section-title {
+        font-size: clamp(27px,8vw,34px);
+    }
+
+    .section-description {
+        font-size: 14px;
+        margin-bottom: 28px;
+    }
+
+    .eyebrow {
+        font-size: 10px;
+        letter-spacing: 1.4px;
+    }
+
+    .project-meta {
+        padding: 20px;
+        gap: 24px 15px;
+        border-radius: 22px;
+    }
+
+    .meta-label {
+        font-size: 10px;
+    }
+
+    .meta-value {
+        font-size: 13px;
+    }
+
+    .card-grid,
+    .card-grid.two,
+    .status-grid {
+        grid-template-columns: minmax(0,1fr);
+    }
+
+    .info-card,
+    .status-card {
+        padding: 24px;
+        border-radius: 24px;
+    }
+
+    .info-card h3 {
+        font-size: 22px;
+    }
+
+    .challenge {
+        padding: 25px;
+        border-radius: 24px;
+    }
+
+    .challenge h3 {
+        font-size: 23px;
+    }
+
+    .journey {
+        gap: 8px;
+    }
+
+    .journey-step {
+        padding: 10px 13px;
+        font-size: 11px;
+    }
+
+    .feature-block {
+        padding: 18px;
+        gap: 26px;
+        border-radius: 24px;
+    }
+
+    .feature-visual {
+        padding: 18px 10px;
+        border-radius: 18px;
+    }
+
+    .feature-phones {
+        gap: 10px;
+    }
+
+    .feature-phones.single {
+        grid-template-columns: minmax(0,220px);
+    }
+
+    .phone-shell {
+        padding: 4px;
+        border-radius: 15px;
+    }
+
+    .phone-shell img {
+        border-radius: 11px;
+    }
+
+    .phone-label {
+        font-size: 10px;
+        margin-top: 12px;
+    }
+
+    .feature-content h3 {
+        font-size: 25px;
+    }
+
+    .feature-content > p {
+        font-size: 14px;
+    }
+
+    .gallery {
+        gap: 14px;
+        grid-template-columns:
+            repeat(2,minmax(0,1fr));
+    }
+
+    .screen-card {
+        padding: 12px;
+        border-radius: 20px;
+    }
+
+    .screen-number {
+        font-size: 10px;
+        margin-bottom: 12px;
+    }
+
+    .screen-card figcaption {
+        margin-top: 15px;
+    }
+
+    .screen-card figcaption h3 {
+        font-size: 16px;
+    }
+
+    .screen-card figcaption p {
+        font-size: 11px;
+    }
+
+    .zoom-icon {
+        width: 28px;
+        height: 28px;
+        bottom: 7px;
+        right: 7px;
+        font-size: 10px;
+        opacity: 1;
+    }
+
+    .board {
+        padding: 10px;
+        border-radius: 20px;
+    }
+
+    .board img {
+        border-radius: 8px;
+    }
+
+    .board figcaption {
+        font-size: 11px;
+        padding: 14px 3px 4px;
+    }
+
+    .palette-grid {
+        gap: 12px;
+    }
+
+    .palette-card {
+        padding: 12px;
+    }
+
+    .swatch {
+        height: 60px;
+    }
+
+    .palette-card h3 {
+        font-size: 13px;
+    }
+
+    .decision h3 {
+        font-size: 21px;
+    }
+
+    .note {
+        padding: 18px;
+        font-size: 12px;
+    }
+
+    .prototype-panel {
+        padding: 38px 18px;
+        border-radius: 28px;
+    }
+
+    .lightbox {
+        width: calc(100vw - 24px);
+        padding: 12px;
+        border-radius: 18px;
+    }
+
+    .lightbox-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .lightbox-control,
+    .close-lightbox {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    footer {
+        padding: 55px 20px;
+    }
+
+    footer h2 {
+        font-size: 29px;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 360px) {
+
+    .container {
+        width: calc(100% - 24px);
+    }
+
+    .hero-card {
+        padding: 26px 14px 16px;
+    }
+
+    .hero-title {
+        font-size: 34px;
+    }
+
+    .hero-subtitle {
+        font-size: 18px;
+    }
+
+    .project-meta {
+        grid-template-columns: minmax(0,1fr);
+    }
+
+    .gallery {
+        grid-template-columns: minmax(0,1fr);
+    }
+
+    .screen-card {
+        padding: 18px;
+    }
+
+    .screen-card figcaption h3 {
+        font-size: 20px;
+    }
+
+    .screen-card figcaption p {
+        font-size: 13px;
+    }
+
+    .feature-block {
+        padding: 12px;
+    }
+
+    .info-card,
+    .status-card {
+        padding: 20px;
+    }
+
+    .btn {
+        padding-inline: 16px;
+    }
+}
+
+/* TOUCH DEVICE HOVER FIX */
+
+@media (hover: none) {
+
+    .info-card:hover,
+    .screen-card:hover,
+    .btn:hover,
+    .hero-phone:hover {
+        transform: none;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .glow {
+        display: none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="glow" aria-hidden="true"></div>
+
+<div class="progress-bar"
+     id="progressBar"
+     aria-hidden="true"></div>
+
+<!-- NAVIGATION -->
+
+<nav>
+
+    <a href="index.html" class="nav-logo">
+        Kaviya
+    </a>
+
+    <button class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open navigation"
+            aria-expanded="false"
+            aria-controls="navLinks">
+
+        <i class="fa-solid fa-bars"></i>
+
+    </button>
+
+    <div class="nav-links" id="navLinks">
+
+        <a href="index.html">
+            <i class="fa-solid fa-arrow-left"></i>
+            Portfolio
+        </a>
+
+        <a href="#overview">Overview</a>
+
+        <a href="#experience">Experience</a>
+
+        <a href="#design-system">Design System</a>
+
+        <a href="#edge-cases">Edge Cases</a>
+
+    </div>
+
+</nav>
+
+<main>
+
+<!-- ==========================================
+     HERO
+========================================== -->
+
+<header class="hero container">
+
+    <div class="hero-card">
+
+        <div class="hero-content">
+
+            <div class="eyebrow">
+                Product Design / Enterprise UX
+            </div>
+
+            <h1 class="hero-title">
+                AMIRA <span>Audit</span>
+            </h1>
+
+            <h2 class="hero-subtitle">
+                Simplifying structural inspections.
+                From site evidence to audit reports.
+            </h2>
+
+            <p class="hero-description">
+
+                A mobile structural audit workflow
+                redesign that explores how field engineers
+                can capture observations, manage evidence,
+                continue inspections offline and prepare
+                structured reports through a connected
+                enterprise experience.
+
+            </p>
+
+            <div class="tags">
+
+                <span class="tag">UI/UX Design</span>
+                <span class="tag">Enterprise UX</span>
+                <span class="tag">Mobile Workflow</span>
+                <span class="tag">Offline-first UX</span>
+                <span class="tag">Design System</span>
+                <span class="tag">Figma</span>
+
+            </div>
+
+            <div class="buttons">
+
+                <a href="#overview"
+                   class="btn btn-primary">
+
+                    Explore Case Study
+                    <i class="fa-solid fa-arrow-down"></i>
+
+                </a>
+
+                <a href="https://www.figma.com/design/eBeXxrk0Mhydlhn5GOUErg/AMIRA-Audit?node-id=0-1&amp;t=1CYQpbtoclELJYes-1"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn btn-secondary">
+
+                    <i class="fa-brands fa-figma"></i>
+
+                    View Figma Design
+
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="hero-visual">
+
+            <div class="hero-phones">
+
+                <div class="hero-phone side">
+
+                    <button class="zoom"
+                            aria-label="Enlarge audit dashboard">
+
+                        <img src="AMIRA_Audit_Dashboard 1.png"
+                             alt="AMIRA Audit dashboard"
+                             fetchpriority="high">
+
+                    </button>
+
+                </div>
+
+                <div class="hero-phone center">
+
+                    <button class="zoom"
+                            aria-label="Enlarge visual observation">
+
+                        <img src="Visual Observation.png"
+                             alt="AMIRA visual observation workflow"
+                             fetchpriority="high">
+
+                    </button>
+
+                </div>
+
+                <div class="hero-phone side">
+
+                    <button class="zoom"
+                            aria-label="Enlarge photo evidence">
+
+                        <img src="Photo Evidence.png"
+                             alt="AMIRA photo evidence management"
+                             fetchpriority="high">
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="showcase-label">
+                FIELD INSPECTION · EVIDENCE · REPORTING
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- PROJECT METADATA -->
+
+    <div class="project-meta">
+
+        <div class="meta-item">
+
+            <i class="fa-solid fa-layer-group"></i>
+
+            <div class="meta-label">
+                Project Type
+            </div>
+
+            <div class="meta-value">
+                Enterprise Workflow Redesign
+            </div>
+
+        </div>
+
+        <div class="meta-item">
+
+            <i class="fa-solid fa-mobile-screen-button"></i>
+
+            <div class="meta-label">
+                Platform
+            </div>
+
+            <div class="meta-value">
+                Mobile Application
+            </div>
+
+        </div>
+
+        <div class="meta-item">
+
+            <i class="fa-brands fa-figma"></i>
+
+            <div class="meta-label">
+                Tools
+            </div>
+
+            <div class="meta-value">
+                Figma
+            </div>
+
+        </div>
+
+        <div class="meta-item">
+
+            <i class="fa-solid fa-pen-ruler"></i>
+
+            <div class="meta-label">
+                Scope
+            </div>
+
+            <div class="meta-value">
+                UI/UX, Workflow & Design System
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+<!-- ==========================================
+     01 — PROJECT OVERVIEW
+========================================== -->
+
+<section class="section container reveal"
+         id="overview">
+
+    <div class="eyebrow">
+        01 / Project Overview
+    </div>
+
+    <h2 class="section-title">
+        Built around the realities of field inspections.
+    </h2>
+
+    <p class="section-description">
+
+        AMIRA Audit explores a structured mobile
+        workflow for engineers conducting building
+        inspections and structural assessments.
+
+        The redesigned experience brings project
+        information, visual observations, photographic
+        evidence, measurement corrections and report
+        preparation into one guided workflow.
+
+        <br><br>
+
+        The design considers demanding field conditions
+        such as intermittent connectivity, extensive
+        documentation, limited attention and the need
+        to preserve inspection information reliably.
+
+    </p>
+
+    <div class="card-grid">
+
+        <article class="info-card">
+
+            <div class="card-icon">
+                <i class="fa-solid fa-building-shield"></i>
+            </div>
+
+            <h3>Structured Inspections</h3>
+
+            <p>
+                Guide engineers through project setup,
+                visual observations and technical
+                documentation using a clear sequence
+                of focused tasks.
+            </p>
+
+        </article>
+
+        <article class="info-card">
+
+            <div class="card-icon">
+                <i class="fa-solid fa-camera"></i>
+            </div>
+
+            <h3>Evidence Management</h3>
+
+            <p>
+                Organize photographs, categorize
+                structural issues and associate
+                evidence with the appropriate
+                inspection observations.
+            </p>
+
+        </article>
+
+        <article class="info-card">
+
+            <div class="card-icon">
+                <i class="fa-solid fa-file-pdf"></i>
+            </div>
+
+            <h3>Report Preparation</h3>
+
+            <p>
+                Review inspection information,
+                identify incomplete measurements
+                and support structured audit
+                report generation.
+            </p>
+
+        </article>
+
+    </div>
+
+    <div class="note">
+
+        <strong>Project scope:</strong>
+
+        This case study presents a product design
+        and workflow redesign. Offline storage,
+        synchronization, validation and PDF generation
+        are represented as proposed product
+        functionality rather than verified
+        production implementations.
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+     02 — PROBLEM SPACE
+========================================== -->
+
+<section class="section container reveal"
+         id="problem">
+
+    <div class="eyebrow">
+        02 / Problem Space
+    </div>
+
+    <h2 class="section-title">
+        Field engineers need reliability,
+        not additional complexity.
+    </h2>
+
+    <p class="section-description">
+
+        Structural inspections involve collecting
+        detailed information across multiple locations,
+        observations and evidence files.
+
+        Managing those details on a mobile device
+        introduces challenges when connectivity,
+        time and attention are limited.
+
+        The redesign addresses the following
+        potential sources of workflow friction.
+
+    </p>
+
+    <div class="card-grid">
+
+        <article class="info-card">
+
+            <span class="card-number">
+                PROBLEM 01
+            </span>
+
+            <h3>Complex Data Capture</h3>
+
+            <p>
+                Multiple inspection fields and
+                technical measurements can make
+                the documentation process difficult
+                to navigate consistently.
+            </p>
+
+        </article>
+
+        <article class="info-card">
+
+            <span class="card-number">
+                PROBLEM 02
+            </span>
+
+            <h3>Intermittent Connectivity</h3>
+
+            <p>
+                Construction sites and enclosed
+                areas may have unreliable internet,
+                creating uncertainty about whether
+                observations and photographs are saved.
+            </p>
+
+        </article>
+
+        <article class="info-card">
+
+            <span class="card-number">
+                PROBLEM 03
+            </span>
+
+            <h3>Evidence Organization</h3>
+
+            <p>
+                Large photograph collections can
+                make it difficult to identify,
+                categorize and associate evidence
+                with the correct structural issue.
+            </p>
+
+        </article>
+
+    </div>
+
+    <div class="challenge">
+
+        <div class="challenge-label">
+            Design Challenge
+        </div>
+
+        <h3>
+
+            How might we create a reliable mobile
+            inspection experience that helps field
+            engineers capture evidence and complete
+            audit documentation with greater clarity
+            and confidence?
+
+        </h3>
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+     03 — INTENDED USERS
+========================================== -->
+
+<section class="section container reveal"
+         id="users">
+
+    <div class="eyebrow">
+        03 / Intended Users
+    </div>
+
+    <h2 class="section-title">
+        Designed for technical professionals.
+    </h2>
+
+    <p class="section-description">
+
+        The proposed experience focuses on professionals
+        responsible for documenting structural conditions,
+        reviewing site evidence and preparing inspection
+        deliverables.
+
+    </p>
+
+    <div class="card-grid">
+
+        <article class="info-card">
+
+            <div class="card-icon">
+                <i class="fa-solid fa-helmet-safety"></i>
+            </div>
+
+            <h3>Field Engineers</h3>
+
+            <p>
+                Capture observations, document
+                visible structural issues and
+                associate site photographs
+                during inspections.
+            </p>
+
+        </article>
+
+        <article class="info-card">
+
+            <div class="card-icon">
+                <i class="fa-solid fa-building"></i>
+            </div>
+
+            <h3>Structural Inspectors</h3>
+
+            <p>
+                Record inspection details,
+                categorize structural conditions
+                and maintain organized technical
+                documentation.
+            </p>
+
+        </article>
+
+        <article class="info-card">
+
+            <div class="card-icon">
+                <i class="fa-solid fa-clipboard-check"></i>
+            </div>
+
+            <h3>Audit Reviewers</h3>
+
+            <p>
+                Review recorded information,
+                identify incomplete fields
+                and prepare inspection reports
+                for further review.
+            </p>
+
+        </article>
+
+    </div>
+
+    <div class="note">
+
+        <strong>Research context:</strong>
+
+        These intended user groups and workflow
+        considerations represent the design framing
+        of the project. They are not presented as
+        findings from formal participant research.
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+     04 — DESIGN GOALS
+========================================== -->
+
+<section class="section container reveal"
+         id="goals">
+
+    <div class="eyebrow">
+        04 / Design Goals
+    </div>
+
+    <h2 class="section-title">
+        Prioritizing clarity and operational confidence.
+    </h2>
+
+    <p class="section-description">
+
+        The redesign focuses on reducing unnecessary
+        interaction complexity while keeping important
+        inspection information visible and actionable.
+
+    </p>
+
+    <div class="card-grid">
+
+        <article class="info-card">
+
+            <span class="card-number">01</span>
+
+            <h3>Clear Navigation</h3>
+
+            <p>
+                Provide a predictable inspection
+                sequence with consistent headers,
+                progress indicators and primary actions.
+            </p>
+
+        </article>
+
+        <article class="info-card">
+
+            <span class="card-number">02</span>
+
+            <h3>Accessible Controls</h3>
+
+            <p>
+                Use readable labels, generous
+                touch targets and consistent
+                input sizes to support mobile
+                interaction in field environments.
+            </p>
+
+        </article>
+
+        <article class="info-card">
+
+            <span class="card-number">03</span>
+
+            <h3>Offline Confidence</h3>
+
+            <p>
+                Communicate local saving and
+                synchronization states so that
+                connectivity loss does not
+                unnecessarily interrupt work.
+            </p>
+
+        </article>
+
+        <article class="info-card">
+
+            <span class="card-number">04</span>
+
+            <h3>Evidence Clarity</h3>
+
+            <p>
+                Make photograph selection,
+                issue categorization and
+                evidence reassignment easier
+                to understand.
+            </p>
+
+        </article>
+
+        <article class="info-card">
+
+            <span class="card-number">05</span>
+
+            <h3>Error Prevention</h3>
+
+            <p>
+                Identify incomplete information
+                before report generation and
+                guide users directly to the
+                relevant correction screen.
+            </p>
+
+        </article>
+
+        <article class="info-card">
+
+            <span class="card-number">06</span>
+
+            <h3>Enterprise Consistency</h3>
+
+            <p>
+                Establish a precise visual
+                language that remains consistent
+                across forms, evidence, system
+                feedback and report preparation.
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+     05 — DESIGN APPROACH
+========================================== -->
+
+<section class="section container reveal"
+         id="approach">
+
+    <div class="eyebrow">
+        05 / Design Approach
+    </div>
+
+    <h2 class="section-title">
+        A focused workflow instead of a dense interface.
+    </h2>
+
+    <p class="section-description">
+
+        The approach combines structured information
+        architecture, a consistent component system
+        and visible feedback throughout the inspection
+        journey.
+
+        Each screen is designed around a recognizable
+        task rather than presenting every available
+        operation at the same time.
+
+    </p>
+
+    <div class="card-grid">
+
+        <article class="info-card">
+
+            <div class="card-icon">
+                <i class="fa-solid fa-sitemap"></i>
+            </div>
+
+            <h3>Information Architecture</h3>
+
+            <p>
+                Separate project setup, observations,
+                evidence management and reporting
+                into distinct but connected stages.
+            </p>
+
+        </article>
+
+        <article class="info-card">
+
+            <div class="card-icon">
+                <i class="fa-solid fa-hand-pointer"></i>
+            </div>
+
+            <h3>Interaction Design</h3>
+
+            <p>
+                Place important actions in predictable
+                locations and use clear state changes
+                to communicate selection and validation.
+            </p>
+
+        </article>
+
+        <article class="info-card">
+
+            <div class="card-icon">
+                <i class="fa-solid fa-palette"></i>
+            </div>
+
+            <h3>Visual Design</h3>
+
+            <p>
+                Combine dark navy surfaces,
+                blue primary actions and
+                semantic status colours within
+                a restrained technical interface.
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+     06 — USER FLOW
+========================================== -->
+
+<section class="section container reveal"
+         id="user-flow">
+
+    <div class="eyebrow">
+        06 / User Flow
+    </div>
+
+    <h2 class="section-title">
+        From inspection setup to report generation.
+    </h2>
+
+    <p class="section-description">
+
+        The proposed user flow begins with authentication
+        and an audit workspace before progressing through
+        project setup, observations and evidence management.
+
+        Missing information is handled through a
+        targeted correction flow, while connectivity
+        loss is considered a recoverable system state.
+
+    </p>
+
+    <div class="journey">
+
+        <span class="journey-step">
+            Authentication
+        </span>
+
+        <i class="fa-solid fa-arrow-right journey-arrow"></i>
+
+        <span class="journey-step">
+            Audit Workspace
+        </span>
+
+        <i class="fa-solid fa-arrow-right journey-arrow"></i>
+
+        <span class="journey-step">
+            Project Setup
+        </span>
+
+        <i class="fa-solid fa-arrow-right journey-arrow"></i>
+
+        <span class="journey-step">
+            Observations
+        </span>
+
+        <i class="fa-solid fa-arrow-right journey-arrow"></i>
+
+        <span class="journey-step">
+            Evidence
+        </span>
+
+        <i class="fa-solid fa-arrow-right journey-arrow"></i>
+
+        <span class="journey-step">
+            Review
+        </span>
+
+        <i class="fa-solid fa-arrow-right journey-arrow"></i>
+
+        <span class="journey-step">
+            Report
+        </span>
+
+    </div>
+
+    <figure class="board">
+
+        <button class="zoom"
+                aria-label="Enlarge AMIRA user flow">
+
+            <img src="AMIRA_User_Flow 1.png"
+                 alt="AMIRA Audit complete user flow diagram"
+                 loading="lazy">
+
+            <span class="zoom-icon">
+                <i class="fa-solid fa-expand"></i>
+            </span>
+
+        </button>
+
+        <figcaption>
+
+            <span>
+                Complete inspection workflow and conditional paths
+            </span>
+
+            <span>
+                Click to enlarge
+            </span>
+
+        </figcaption>
+
+    </figure>
+
+    <div class="note">
+
+        <strong>Workflow consideration:</strong>
+
+        Offline mode and missing-measurement correction
+        are intended as conditional experiences.
+        Although the initial wizard screens retain
+        six-step numbering, these states do not need
+        to be compulsory stages in every inspection.
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+     07 — PRODUCT EXPERIENCE
+========================================== -->
+
+<section class="section container reveal"
+         id="experience">
+
+    <div class="eyebrow">
+        07 / Product Experience
+    </div>
+
+    <h2 class="section-title">
+        A connected mobile inspection experience.
+    </h2>
+
+    <p class="section-description">
+
+        The redesigned interface covers the complete
+        conceptual journey from entering the audit
+        workspace to preparing a structural inspection
+        report.
+
+        Each screen focuses on a specific task
+        while maintaining a consistent visual
+        and interaction language.
+
+    </p>
+
+    <!-- AUTHENTICATION AND DASHBOARD -->
+
+    <article class="feature-block">
+
+        <div class="feature-visual">
+
+            <div class="feature-phones">
+
+                <div class="feature-phone">
+
+                    <div class="phone-shell">
+
+                        <button class="zoom"
+                                aria-label="Enlarge login screen">
+
+                            <img src="AMIRA_Login 1.png"
+                                 alt="AMIRA Audit login screen"
+                                 loading="lazy">
+
+                        </button>
+
+                    </div>
+
+                    <div class="phone-label">
+                        Authentication
+                    </div>
+
+                </div>
+
+                <div class="feature-phone">
+
+                    <div class="phone-shell">
+
+                        <button class="zoom"
+                                aria-label="Enlarge audit dashboard">
+
+                            <img src="AMIRA_Audit_Dashboard 1.png"
+                                 alt="AMIRA Audit workspace dashboard"
+                                 loading="lazy">
+
+                        </button>
+
+                    </div>
+
+                    <div class="phone-label">
+                        Audit workspace
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="feature-content">
+
+            <span class="feature-kicker">
+                01 / Entry Experience
+            </span>
+
+            <h3>
+                A clear starting point for every inspection.
+            </h3>
+
+            <p>
+
+                A focused authentication screen provides
+                entry to the application, followed by
+                a workspace designed around starting,
+                resuming and reviewing audits.
+
+            </p>
+
+            <div class="feature-list">
+
+                <div class="feature-point">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    <div>
+
+                        <strong>
+                            Authentication
+                        </strong>
+
+                        <p>
+                            Dedicated work email and
+                            password fields with a
+                            straightforward sign-in action.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="feature-point">
+
+                    <i class="fa-solid fa-circle-plus"></i>
+
+                    <div>
+
+                        <strong>
+                            Start a new audit
+                        </strong>
+
+                        <p>
+                            A prominent primary action
+                            establishes the main purpose
+                            of the workspace.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="feature-point">
+
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+
+                    <div>
+
+                        <strong>
+                            Resume existing work
+                        </strong>
+
+                        <p>
+                            Saved inspection drafts
+                            provide a clear path back
+                            to unfinished documentation.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </article>
+
+    <!-- PROJECT SETUP -->
+
+    <article class="feature-block reverse">
+
+        <div class="feature-visual">
+
+            <div class="feature-phones single">
+
+                <div class="feature-phone">
+
+                    <div class="phone-shell">
+
+                        <button class="zoom"
+                                aria-label="Enlarge project setup">
+
+                            <img src="Project site basics.png"
+                                 alt="Project and site basics form"
+                                 loading="lazy">
+
+                        </button>
+
+                    </div>
+
+                    <div class="phone-label">
+                        Project & site basics
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="feature-content">
+
+            <span class="feature-kicker">
+                02 / Project Setup
+            </span>
+
+            <h3>
+                Capture essential project information.
+            </h3>
+
+            <p>
+
+                The initial inspection form establishes
+                the context of the audit through project
+                details, inspection type and location
+                information.
+
+                A segmented progress indicator and
+                consistent field styling help establish
+                a predictable workflow.
+
+            </p>
+
+            <div class="feature-list">
+
+                <div class="feature-point">
+
+                    <i class="fa-solid fa-list-check"></i>
+
+                    <div>
+
+                        <strong>
+                            Structured form fields
+                        </strong>
+
+                        <p>
+                            Clearly labelled project,
+                            client and inspection date
+                            fields separate essential
+                            information.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="feature-point">
+
+                    <i class="fa-solid fa-sliders"></i>
+
+                    <div>
+
+                        <strong>
+                            Inspection type
+                        </strong>
+
+                        <p>
+                            Visual and Visual + NDT
+                            options are presented
+                            through a clear selection control.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="feature-point">
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    <div>
+
+                        <strong>
+                            Location feedback
+                        </strong>
+
+                        <p>
+                            Detected location information
+                            is presented as a separate
+                            and recognizable system state.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </article>
+
+    <!-- VISUAL OBSERVATION -->
+
+    <article class="feature-block">
+
+        <div class="feature-visual">
+
+            <div class="feature-phones">
+
+                <div class="feature-phone">
+
+                    <div class="phone-shell">
+
+                        <button class="zoom"
+                                aria-label="Enlarge visual observation">
+
+                            <img src="Visual Observation.png"
+                                 alt="Visual observation capture form"
+                                 loading="lazy">
+
+                        </button>
+
+                    </div>
+
+                    <div class="phone-label">
+                        Default state
+                    </div>
+
+                </div>
+
+                <div class="feature-phone">
+
+                    <div class="phone-shell">
+
+                        <button class="zoom"
+                                aria-label="Enlarge issue category dropdown">
+
+                            <img src="Visual Observation Dropdown.png"
+                                 alt="Expanded issue category dropdown"
+                                 loading="lazy">
+
+                        </button>
+
+                    </div>
+
+                    <div class="phone-label">
+                        Issue category selection
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="feature-content">
+
+            <span class="feature-kicker">
+                03 / Observation Capture
+            </span>
+
+            <h3>
+                Turn structural observations into organized data.
+            </h3>
+
+            <p>
+
+                The observation screen combines site
+                evidence, structural issue categorization,
+                severity selection and descriptive notes
+                within a focused documentation experience.
+
+            </p>
+
+            <div class="feature-list">
+
+                <div class="feature-point">
+
+                    <i class="fa-solid fa-camera"></i>
+
+                    <div>
+
+                        <strong>
+                            Dedicated evidence capture
+                        </strong>
+
+                        <p>
+                            A clearly defined camera action
+                            communicates where inspectors
+                            can capture site photographs.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="feature-point">
+
+                    <i class="fa-solid fa-list"></i>
+
+                    <div>
+
+                        <strong>
+                            Structured issue categories
+                        </strong>
+
+                        <p>
+                            Rust stain, moisture, active
+                            crack and beam damage can
+                            be selected through a
+                            full-width dropdown.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="feature-point">
+
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+
+                    <div>
+
+                        <strong>
+                            Severity communication
+                        </strong>
+
+                        <p>
+                            Low, medium and high severity
+                            are distinguished using text,
+                            colour and consistent selection
+                            containers.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="feature-point">
+
+                    <i class="fa-solid fa-align-left"></i>
+
+                    <div>
+
+                        <strong>
+                            Multiline observations
+                        </strong>
+
+                        <p>
+                            A larger notes field supports
+                            the documentation of more
+                            detailed structural conditions.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </article>
+
+    <!-- PHOTO EVIDENCE -->
+
+    <article class="feature-block reverse">
+
+        <div class="feature-visual">
+
+            <div class="feature-phones">
+
+                <div class="feature-phone">
+
+                    <div class="phone-shell">
+
+                        <button class="zoom"
+                                aria-label="Enlarge photo evidence">
+
+                            <img src="Photo Evidence.png"
+                                 alt="Photo evidence management screen"
+                                 loading="lazy">
+
+                        </button>
+
+                    </div>
+
+                    <div class="phone-label">
+                        Evidence library
+                    </div>
+
+                </div>
+
+                <div class="feature-phone">
+
+                    <div class="phone-shell">
+
+                        <button class="zoom"
+                                aria-label="Enlarge evidence reassignment">
+
+                            <img src="Photo Evidence Dropdown.png"
+                                 alt="Expanded observation reassignment dropdown"
+                                 loading="lazy">
+
+                        </button>
+
+                    </div>
+
+                    <div class="phone-label">
+                        Observation reassignment
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="feature-content">
+
+            <span class="feature-kicker">
+                04 / Evidence Management
+            </span>
+
+            <h3>
+                Make every inspection photograph easier to identify.
+            </h3>
+
+            <p>
+
+                Evidence is presented through a
+                structured photograph grid with
+                descriptive labels, location identifiers
+                and visible selection feedback.
+
+                The redesign prioritizes recognizable
+                visual information over dense
+                file-management controls.
+
+            </p>
+
+            <div class="feature-list">
+
+                <div class="feature-point">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <div>
+
+                        <strong>
+                            Searchable evidence
+                        </strong>
+
+                        <p>
+                            Search is positioned prominently
+                            to support retrieval by photograph,
+                            floor or issue type.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="feature-point">
+
+                    <i class="fa-solid fa-check-double"></i>
+
+                    <div>
+
+                        <strong>
+                            Clear selection feedback
+                        </strong>
+
+                        <p>
+                            Selected evidence is distinguished
+                            through a highlighted border
+                            and selection indicator.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="feature-point">
+
+                    <i class="fa-solid fa-tags"></i>
+
+                    <div>
+
+                        <strong>
+                            Evidence reassignment
+                        </strong>
+
+                        <p>
+                            A dedicated observation selector
+                            provides a direct way to associate
+                            photographs with relevant issues.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="feature-point">
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                    <div>
+
+                        <strong>
+                            Action hierarchy
+                        </strong>
+
+                        <p>
+                            Attach & Continue is prioritized,
+                            while Save Draft remains available
+                            as a secondary action.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </article>
+
+    <!-- OFFLINE MODE -->
+
+    <article class="feature-block">
+
+        <div class="feature-visual">
+
+            <div class="feature-phones single">
+
+                <div class="feature-phone">
+
+                    <div class="phone-shell">
+
+                        <button class="zoom"
+                                aria-label="Enlarge offline mode">
+
+                            <img src="Offline Mode.png"
+                                 alt="Offline mode and synchronization status"
+                                 loading="lazy">
+
+                        </button>
+
+                    </div>
+
+                    <div class="phone-label">
+                        Offline continuity
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="feature-content">
+
+            <span class="feature-kicker">
+                05 / Offline Continuity
+            </span>
+
+            <h3>
+                Connectivity loss should not stop an inspection.
+            </h3>
+
+            <p>
+
+                The offline state communicates
+                the connection status, local saving
+                and recent synchronization activity
+                without treating connectivity loss
+                as an unrecoverable failure.
+
+            </p>
+
+            <div class="feature-list">
+
+                <div class="feature-point">
+
+                    <i class="fa-solid fa-wifi"></i>
+
+                    <div>
+
+                        <strong>
+                            Visible connection status
+                        </strong>
+
+                        <p>
+                            An amber warning distinguishes
+                            offline operation from
+                            normal connected activity.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="feature-point">
+
+                    <i class="fa-solid fa-floppy-disk"></i>
+
+                    <div>
+
+                        <strong>
+                            Local saving feedback
+                        </strong>
+
+                        <p>
+                            Auto-save confirmation
+                            communicates the intended
+                            preservation of inspection data.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="feature-point">
+
+                    <i class="fa-solid fa-arrows-rotate"></i>
+
+                    <div>
+
+                        <strong>
+                            Synchronization transparency
+                        </strong>
+
+                        <p>
+                            Synced and pending items
+                            are distinguished using
+                            clear labels and semantic colours.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="feature-point">
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                    <div>
+
+                        <strong>
+                            Continue inspection
+                        </strong>
+
+                        <p>
+                            The primary action allows
+                            the user to proceed rather
+                            than wait for connectivity.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </article>
+
+    <!-- REVIEW AND VALIDATION -->
+
+    <article class="feature-block reverse">
+
+        <div class="feature-visual">
+
+            <div class="feature-phones">
+
+                <div class="feature-phone">
+
+                    <div class="phone-shell">
+
+                        <button class="zoom"
+                                aria-label="Enlarge review required state">
+
+                            <img src="Review Generate.png"
+                                 alt="Review and generate with missing information"
+                                 loading="lazy">
+
+                        </button>
+
+                    </div>
+
+                    <div class="phone-label">
+                        Review required
+                    </div>
+
+                </div>
+
+                <div class="feature-phone">
+
+                    <div class="phone-shell">
+
+                        <button class="zoom"
+                                aria-label="Enlarge completed review">
+
+                            <img src="AMIRA_Review_Completed 1.png"
+                                 alt="Completed audit review"
+                                 loading="lazy">
+
+                        </button>
+
+                    </div>
+
+                    <div class="phone-label">
+                        Completed validation
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="feature-content">
+
+            <span class="feature-kicker">
+                06 / Review & Validation
+            </span>
+
+            <h3>
+                Prevent incomplete reports before generation.
+            </h3>
+
+            <p>
+
+                The review screen groups inspection
+                information into recognizable sections,
+                allowing users to distinguish completed
+                documentation from items requiring attention.
+
+            </p>
+
+            <div class="feature-list">
+
+                <div class="feature-point">
+
+                    <i class="fa-solid fa-clipboard-check"></i>
+
+                    <div>
+
+                        <strong>
+                            Structured review checklist
+                        </strong>
+
+                        <p>
+                            Project details, visual
+                            observations and measurements
+                            are presented with separate
+                            completion statuses.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="feature-point">
+
+                    <i class="fa-solid fa-pen-to-square"></i>
+
+                    <div>
+
+                        <strong>
+                            Direct error correction
+                        </strong>
+
+                        <p>
+                            An edit action near missing
+                            information provides a focused
+                            route to the relevant field.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="feature-point">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    <div>
+
+                        <strong>
+                            Conditional report generation
+                        </strong>
+
+                        <p>
+                            The proposed interaction
+                            disables generation until
+                            mandatory information is
+                            completed.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </article>
+
+    <!-- CRACK MEASUREMENT -->
+
+    <article class="feature-block">
+
+        <div class="feature-visual">
+
+            <div class="feature-phones">
+
+                <div class="feature-phone">
+
+                    <div class="phone-shell">
+
+                        <button class="zoom"
+                                aria-label="Enlarge missing measurement">
+
+                            <img src="Crack Observation.png"
+                                 alt="Missing crack width measurement state"
+                                 loading="lazy">
+
+                        </button>
+
+                    </div>
+
+                    <div class="phone-label">
+                        Missing measurement
+                    </div>
+
+                </div>
+
+                <div class="feature-phone">
+
+                    <div class="phone-shell">
+
+                        <button class="zoom"
+                                aria-label="Enlarge filled measurement state">
+
+                            <img src="AMIRA_Crack_Observation_Filled 1.png"
+                                 alt="Completed crack width measurement"
+                                 loading="lazy">
+
+                        </button>
+
+                    </div>
+
+                    <div class="phone-label">
+                        Measurement entered
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="feature-content">
+
+            <span class="feature-kicker">
+                07 / Error Recovery
+            </span>
+
+            <h3>
+                Correct the missing field without restarting the audit.
+            </h3>
+
+            <p>
+
+                When a required crack-width measurement
+                is missing, the proposed correction flow
+                takes the inspector directly to the
+                associated structural observation.
+
+                The user can complete the missing
+                information and return to the review
+                screen.
+
+            </p>
+
+            <div class="feature-list">
+
+                <div class="feature-point">
+
+                    <i class="fa-solid fa-location-crosshairs"></i>
+
+                    <div>
+
+                        <strong>
+                            Preserved observation context
+                        </strong>
+
+                        <p>
+                            The structural element,
+                            location and issue type
+                            remain visible during correction.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="feature-point">
+
+                    <i class="fa-solid fa-ruler"></i>
+
+                    <div>
+
+                        <strong>
+                            Measurement clarity
+                        </strong>
+
+                        <p>
+                            A full-width input with
+                            a fixed millimetre unit
+                            communicates the expected
+                            measurement format.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="feature-point">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <div>
+
+                        <strong>
+                            Input validation states
+                        </strong>
+
+                        <p>
+                            Empty and completed field
+                            states illustrate how the
+                            save action changes when
+                            required information is entered.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="feature-point">
+
+                    <i class="fa-solid fa-arrow-turn-up"></i>
+
+                    <div>
+
+                        <strong>
+                            Save and return
+                        </strong>
+
+                        <p>
+                            After correction, the
+                            intended flow returns the
+                            user to the review stage.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </article>
+
+    <!-- REPORT GENERATION -->
+
+    <article class="feature-block reverse">
+
+        <div class="feature-visual">
+
+            <div class="feature-phones single">
+
+                <div class="feature-phone">
+
+                    <div class="phone-shell">
+
+                        <button class="zoom"
+                                aria-label="Enlarge report generated screen">
+
+                            <img src="AMIRA_Report_Generated 1.png"
+                                 alt="Structural audit report generated confirmation"
+                                 loading="lazy">
+
+                        </button>
+
+                    </div>
+
+                    <div class="phone-label">
+                        Report completion
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="feature-content">
+
+            <span class="feature-kicker">
+                08 / Workflow Completion
+            </span>
+
+            <h3>
+                End the inspection with clear confirmation.
+            </h3>
+
+            <p>
+
+                The report-generated state provides
+                a recognizable end to the inspection
+                journey, communicating successful
+                completion and presenting the next
+                available actions.
+
+            </p>
+
+            <div class="feature-list">
+
+                <div class="feature-point">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <div>
+
+                        <strong>
+                            Success confirmation
+                        </strong>
+
+                        <p>
+                            A visible success indicator
+                            distinguishes completion from
+                            the preceding review stage.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="feature-point">
+
+                    <i class="fa-solid fa-file-pdf"></i>
+
+                    <div>
+
+                        <strong>
+                            Report information
+                        </strong>
+
+                        <p>
+                            Important report details
+                            are grouped into a clear
+                            summary.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="feature-point">
+
+                    <i class="fa-solid fa-share-from-square"></i>
+
+                    <div>
+
+                        <strong>
+                            View and export options
+                        </strong>
+
+                        <p>
+                            Dedicated actions represent
+                            opening and sharing the
+                            generated report.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="feature-point">
+
+                    <i class="fa-solid fa-house"></i>
+
+                    <div>
+
+                        <strong>
+                            Return to workspace
+                        </strong>
+
+                        <p>
+                            A clear return action closes
+                            the workflow and reconnects
+                            the user with the audit dashboard.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </article>
+
+</section>
+
+<!-- ==========================================
+     08 — KEY UX DECISIONS
+========================================== -->
+
+<section class="section container reveal"
+         id="decisions">
+
+    <div class="eyebrow">
+        08 / Key UX Decisions
+    </div>
+
+    <h2 class="section-title">
+        Every interface decision serves the workflow.
+    </h2>
+
+    <p class="section-description">
+
+        The visual redesign extends beyond appearance
+        by considering how interaction patterns,
+        information hierarchy and feedback can support
+        technical documentation.
+
+    </p>
+
+    <div class="split-layout">
+
+        <div>
+
+            <article class="decision">
+
+                <h3>
+                    Predictable primary actions
+                </h3>
+
+                <p>
+                    Important inspection actions
+                    are positioned consistently
+                    near the bottom of the screen,
+                    supporting familiarity and
+                    easier reach.
+                </p>
+
+            </article>
+
+            <article class="decision">
+
+                <h3>
+                    Larger touch targets
+                </h3>
+
+                <p>
+                    Generous input heights and
+                    spacing are intended to reduce
+                    interaction difficulty in mobile
+                    field environments.
+                </p>
+
+            </article>
+
+            <article class="decision">
+
+                <h3>
+                    Clear input hierarchy
+                </h3>
+
+                <p>
+                    Labels, placeholders,
+                    supporting descriptions
+                    and selected values use
+                    distinct visual treatments.
+                </p>
+
+            </article>
+
+        </div>
+
+        <div>
+
+            <article class="decision">
+
+                <h3>
+                    Visible system status
+                </h3>
+
+                <p>
+                    Offline, locally saved and
+                    synchronized states are
+                    communicated explicitly rather
+                    than relying on colour alone.
+                </p>
+
+            </article>
+
+            <article class="decision">
+
+                <h3>
+                    Targeted error recovery
+                </h3>
+
+                <p>
+                    Missing measurements are
+                    connected to a dedicated
+                    correction experience instead
+                    of requiring the entire audit
+                    to be repeated.
+                </p>
+
+            </article>
+
+            <article class="decision">
+
+                <h3>
+                    Meaningful progress feedback
+                </h3>
+
+                <p>
+                    A segmented progress indicator
+                    communicates the structure of
+                    the wizard while maintaining
+                    a consistent visual reference.
+                </p>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+     09 — COMPLETE SCREEN GALLERY
+========================================== -->
+
+<section class="section container reveal"
+         id="gallery">
+
+    <div class="eyebrow">
+        09 / Complete Interface
+    </div>
+
+    <h2 class="section-title">
+        The complete AMIRA Audit experience.
+    </h2>
+
+    <p class="section-description">
+
+        Thirteen high-fidelity mobile screens and
+        interaction states illustrate the proposed
+        inspection journey, including entry,
+        documentation, evidence management,
+        error recovery and report completion.
+
+        Select any screen to view it in greater detail.
+
+    </p>
+
+    <div class="gallery">
+
+        <!-- SCREEN 01 -->
+
+        <figure class="screen-card">
+
+            <div class="screen-number">
+                SCREEN 01
+            </div>
+
+            <div class="phone-shell">
+
+                <button class="zoom"
+                        aria-label="Enlarge login">
+
+                    <img src="AMIRA_Login 1.png"
+                         alt="Login screen"
+                         loading="lazy">
+
+                    <span class="zoom-icon">
+                        <i class="fa-solid fa-expand"></i>
+                    </span>
+
+                </button>
+
+            </div>
+
+            <figcaption>
+
+                <h3>Login</h3>
+
+                <p>
+                    Focused authentication for
+                    entering the audit workspace.
+                </p>
+
+            </figcaption>
+
+        </figure>
+
+        <!-- SCREEN 02 -->
+
+        <figure class="screen-card">
+
+            <div class="screen-number">
+                SCREEN 02
+            </div>
+
+            <div class="phone-shell">
+
+                <button class="zoom"
+                        aria-label="Enlarge dashboard">
+
+                    <img src="AMIRA_Audit_Dashboard 1.png"
+                         alt="Audit dashboard"
+                         loading="lazy">
+
+                    <span class="zoom-icon">
+                        <i class="fa-solid fa-expand"></i>
+                    </span>
+
+                </button>
+
+            </div>
+
+            <figcaption>
+
+                <h3>Audit Dashboard</h3>
+
+                <p>
+                    Start new inspections and
+                    resume existing audit drafts.
+                </p>
+
+            </figcaption>
+
+        </figure>
+
+        <!-- SCREEN 03 -->
+
+        <figure class="screen-card">
+
+            <div class="screen-number">
+                SCREEN 03
+            </div>
+
+            <div class="phone-shell">
+
+                <button class="zoom"
+                        aria-label="Enlarge project basics">
+
+                    <img src="Project site basics.png"
+                         alt="Project and site basics"
+                         loading="lazy">
+
+                    <span class="zoom-icon">
+                        <i class="fa-solid fa-expand"></i>
+                    </span>
+
+                </button>
+
+            </div>
+
+            <figcaption>
+
+                <h3>Project & Site Basics</h3>
+
+                <p>
+                    Establish the project,
+                    client, inspection and
+                    location information.
+                </p>
+
+            </figcaption>
+
+        </figure>
+
+        <!-- SCREEN 04 -->
+
+        <figure class="screen-card">
+
+            <div class="screen-number">
+                SCREEN 04
+            </div>
+
+            <div class="phone-shell">
+
+                <button class="zoom"
+                        aria-label="Enlarge visual observation">
+
+                    <img src="Visual Observation.png"
+                         alt="Visual observation screen"
+                         loading="lazy">
+
+                    <span class="zoom-icon">
+                        <i class="fa-solid fa-expand"></i>
+                    </span>
+
+                </button>
+
+            </div>
+
+            <figcaption>
+
+                <h3>Visual Observation</h3>
+
+                <p>
+                    Capture photographs,
+                    structural issues and
+                    observation notes.
+                </p>
+
+            </figcaption>
+
+        </figure>
+
+        <!-- SCREEN 05 -->
+
+        <figure class="screen-card">
+
+            <div class="screen-number">
+                SCREEN 05
+            </div>
+
+            <div class="phone-shell">
+
+                <button class="zoom"
+                        aria-label="Enlarge issue dropdown">
+
+                    <img src="Visual Observation Dropdown.png"
+                         alt="Visual observation dropdown"
+                         loading="lazy">
+
+                    <span class="zoom-icon">
+                        <i class="fa-solid fa-expand"></i>
+                    </span>
+
+                </button>
+
+            </div>
+
+            <figcaption>
+
+                <h3>Issue Category</h3>
+
+                <p>
+                    Expanded category
+                    selection interaction.
+                </p>
+
+            </figcaption>
+
+        </figure>
+
+        <!-- SCREEN 06 -->
+
+        <figure class="screen-card">
+
+            <div class="screen-number">
+                SCREEN 06
+            </div>
+
+            <div class="phone-shell">
+
+                <button class="zoom"
+                        aria-label="Enlarge evidence library">
+
+                    <img src="Photo Evidence.png"
+                         alt="Photo evidence screen"
+                         loading="lazy">
+
+                    <span class="zoom-icon">
+                        <i class="fa-solid fa-expand"></i>
+                    </span>
+
+                </button>
+
+            </div>
+
+            <figcaption>
+
+                <h3>Photo Evidence</h3>
+
+                <p>
+                    Search, select and organize
+                    structural evidence.
+                </p>
+
+            </figcaption>
+
+        </figure>
+
+        <!-- SCREEN 07 -->
+
+        <figure class="screen-card">
+
+            <div class="screen-number">
+                SCREEN 07
+            </div>
+
+            <div class="phone-shell">
+
+                <button class="zoom"
+                        aria-label="Enlarge evidence dropdown">
+
+                    <img src="Photo Evidence Dropdown.png"
+                         alt="Photo evidence reassignment dropdown"
+                         loading="lazy">
+
+                    <span class="zoom-icon">
+                        <i class="fa-solid fa-expand"></i>
+                    </span>
+
+                </button>
+
+            </div>
+
+            <figcaption>
+
+                <h3>Evidence Reassignment</h3>
+
+                <p>
+                    Associate selected photographs
+                    with relevant observations.
+                </p>
+
+            </figcaption>
+
+        </figure>
+
+        <!-- SCREEN 08 -->
+
+        <figure class="screen-card">
+
+            <div class="screen-number">
+                SCREEN 08
+            </div>
+
+            <div class="phone-shell">
+
+                <button class="zoom"
+                        aria-label="Enlarge offline mode">
+
+                    <img src="Offline Mode.png"
+                         alt="Offline mode screen"
+                         loading="lazy">
+
+                    <span class="zoom-icon">
+                        <i class="fa-solid fa-expand"></i>
+                    </span>
+
+                </button>
+
+            </div>
+
+            <figcaption>
+
+                <h3>Offline Mode</h3>
+
+                <p>
+                    Local storage and
+                    synchronization feedback.
+                </p>
+
+            </figcaption>
+
+        </figure>
+
+        <!-- SCREEN 09 -->
+
+        <figure class="screen-card">
+
+            <div class="screen-number">
+                SCREEN 09
+            </div>
+
+            <div class="phone-shell">
+
+                <button class="zoom"
+                        aria-label="Enlarge review screen">
+
+                    <img src="Review Generate.png"
+                         alt="Review and generate screen"
+                         loading="lazy">
+
+                    <span class="zoom-icon">
+                        <i class="fa-solid fa-expand"></i>
+                    </span>
+
+                </button>
+
+            </div>
+
+            <figcaption>
+
+                <h3>Review & Generate</h3>
+
+                <p>
+                    Identify incomplete
+                    inspection information
+                    before generating a report.
+                </p>
+
+            </figcaption>
+
+        </figure>
+
+        <!-- SCREEN 10 -->
+
+        <figure class="screen-card">
+
+            <div class="screen-number">
+                SCREEN 10
+            </div>
+
+            <div class="phone-shell">
+
+                <button class="zoom"
+                        aria-label="Enlarge crack observation">
+
+                    <img src="Crack Observation.png"
+                         alt="Crack observation missing measurement"
+                         loading="lazy">
+
+                    <span class="zoom-icon">
+                        <i class="fa-solid fa-expand"></i>
+                    </span>
+
+                </button>
+
+            </div>
+
+            <figcaption>
+
+                <h3>Crack Observation</h3>
+
+                <p>
+                    Correct a missing
+                    crack-width measurement.
+                </p>
+
+            </figcaption>
+
+        </figure>
+
+        <!-- SCREEN 11 -->
+
+        <figure class="screen-card">
+
+            <div class="screen-number">
+                SCREEN 11
+            </div>
+
+            <div class="phone-shell">
+
+                <button class="zoom"
+                        aria-label="Enlarge completed measurement">
+
+                    <img src="AMIRA_Crack_Observation_Filled 1.png"
+                         alt="Crack observation filled state"
+                         loading="lazy">
+
+                    <span class="zoom-icon">
+                        <i class="fa-solid fa-expand"></i>
+                    </span>
+
+                </button>
+
+            </div>
+
+            <figcaption>
+
+                <h3>Measurement Entered</h3>
+
+                <p>
+                    Completed input and
+                    enabled save action.
+                </p>
+
+            </figcaption>
+
+        </figure>
+
+        <!-- SCREEN 12 -->
+
+        <figure class="screen-card">
+
+            <div class="screen-number">
+                SCREEN 12
+            </div>
+
+            <div class="phone-shell">
+
+                <button class="zoom"
+                        aria-label="Enlarge completed review">
+
+                    <img src="AMIRA_Review_Completed 1.png"
+                         alt="Review completed screen"
+                         loading="lazy">
+
+                    <span class="zoom-icon">
+                        <i class="fa-solid fa-expand"></i>
+                    </span>
+
+                </button>
+
+            </div>
+
+            <figcaption>
+
+                <h3>Review Completed</h3>
+
+                <p>
+                    Resolved validation issues
+                    and enabled report generation.
+                </p>
+
+            </figcaption>
+
+        </figure>
+
+        <!-- SCREEN 13 -->
+
+        <figure class="screen-card">
+
+            <div class="screen-number">
+                SCREEN 13
+            </div>
+
+            <div class="phone-shell">
+
+                <button class="zoom"
+                        aria-label="Enlarge report generated">
+
+                    <img src="AMIRA_Report_Generated 1.png"
+                         alt="Report generated success screen"
+                         loading="lazy">
+
+                    <span class="zoom-icon">
+                        <i class="fa-solid fa-expand"></i>
+                    </span>
+
+                </button>
+
+            </div>
+
+            <figcaption>
+
+                <h3>Report Generated</h3>
+
+                <p>
+                    Completion confirmation
+                    with report access and
+                    export actions.
+                </p>
+
+            </figcaption>
+
+        </figure>
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+     10 — DESIGN SYSTEM
+========================================== -->
+
+<section class="section container reveal"
+         id="design-system">
+
+    <div class="eyebrow">
+        10 / Design System
+    </div>
+
+    <h2 class="section-title">
+        A consistent visual language for technical workflows.
+    </h2>
+
+    <p class="section-description">
+
+        AMIRA uses a dark navy interface, restrained
+        blue accents and semantic status colours.
+
+        The design system documents the recurring
+        typography, spacing, input fields, buttons,
+        selection controls and feedback states
+        used throughout the mobile experience.
+
+    </p>
+
+    <div class="palette-grid">
+
+        <div class="palette-card">
+
+            <div class="swatch"
+                 style="background:#0B1421;">
+            </div>
+
+            <h3>Background</h3>
+
+            <p>#0B1421</p>
+
+        </div>
+
+        <div class="palette-card">
+
+            <div class="swatch"
+                 style="background:#122236;">
+            </div>
+
+            <h3>Surface</h3>
+
+            <p>#122236</p>
+
+        </div>
+
+        <div class="palette-card">
+
+            <div class="swatch"
+                 style="background:#3478E5;">
+            </div>
+
+            <h3>Primary Action</h3>
+
+            <p>#3478E5</p>
+
+        </div>
+
+        <div class="palette-card">
+
+            <div class="swatch"
+                 style="background:#F4F7FC;">
+            </div>
+
+            <h3>Primary Text</h3>
+
+            <p>#F4F7FC</p>
+
+        </div>
+
+        <div class="palette-card">
+
+            <div class="swatch"
+                 style="background:#9BB1C9;">
+            </div>
+
+            <h3>Secondary Text</h3>
+
+            <p>#9BB1C9</p>
+
+        </div>
+
+        <div class="palette-card">
+
+            <div class="swatch"
+                 style="background:#62DDB1;">
+            </div>
+
+            <h3>Success</h3>
+
+            <p>#62DDB1</p>
+
+        </div>
+
+        <div class="palette-card">
+
+            <div class="swatch"
+                 style="background:#F4AD45;">
+            </div>
+
+            <h3>Warning</h3>
+
+            <p>#F4AD45</p>
+
+        </div>
+
+        <div class="palette-card">
+
+            <div class="swatch"
+                 style="background:#FF7777;">
+            </div>
+
+            <h3>Critical</h3>
+
+            <p>#FF7777</p>
+
+        </div>
+
+    </div>
+
+    <figure class="board">
+
+        <button class="zoom"
+                aria-label="Enlarge AMIRA design system">
+
+            <img src="AMIRA_Design_System 1.png"
+                 alt="AMIRA Audit design system, typography and components"
+                 loading="lazy">
+
+            <span class="zoom-icon">
+                <i class="fa-solid fa-expand"></i>
+            </span>
+
+        </button>
+
+        <figcaption>
+
+            <span>
+                Colour tokens, typography, spacing and component states
+            </span>
+
+            <span>
+                Click to enlarge
+            </span>
+
+        </figcaption>
+
+    </figure>
+
+    <div class="note">
+
+        <strong>Component principles:</strong>
+
+        Consistent input heights, predictable
+        24 px horizontal margins, rounded surface
+        treatments and recognizable button states
+        help maintain visual continuity across
+        the inspection workflow.
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+     11 — EDGE CASES
+========================================== -->
+
+<section class="section container reveal"
+         id="edge-cases">
+
+    <div class="eyebrow">
+        11 / Edge Cases & Error States
+    </div>
+
+    <h2 class="section-title">
+        Designing beyond the ideal inspection journey.
+    </h2>
+
+    <p class="section-description">
+
+        Field inspection workflows need to consider
+        incomplete information, connectivity changes
+        and operations that may not complete as expected.
+
+        The documented edge cases explore how feedback
+        and recovery actions could keep the user
+        informed throughout these situations.
+
+    </p>
+
+    <div class="status-grid">
+
+        <article class="status-card">
+
+            <span class="status-tag amber">
+
+                <i class="fa-solid fa-triangle-exclamation"></i>
+
+                Connection interrupted
+
+            </span>
+
+            <h3>Offline Operation</h3>
+
+            <p>
+
+                Communicate connection loss
+                while representing local saving
+                and pending synchronization.
+
+            </p>
+
+        </article>
+
+        <article class="status-card">
+
+            <span class="status-tag blue">
+
+                <i class="fa-solid fa-arrows-rotate"></i>
+
+                Action required
+
+            </span>
+
+            <h3>Missing Information</h3>
+
+            <p>
+
+                Clearly identify required
+                measurements and provide
+                a direct correction path.
+
+            </p>
+
+        </article>
+
+        <article class="status-card">
+
+            <span class="status-tag green">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                Resolved
+
+            </span>
+
+            <h3>Successful Recovery</h3>
+
+            <p>
+
+                Update the review state
+                after correction and enable
+                the next available action.
+
+            </p>
+
+        </article>
+
+    </div>
+
+    <figure class="board">
+
+        <button class="zoom"
+                aria-label="Enlarge error states board">
+
+            <img src="AMIRA_Edge_Cases 1.png"
+                 alt="AMIRA Audit edge cases and error states"
+                 loading="lazy">
+
+            <span class="zoom-icon">
+                <i class="fa-solid fa-expand"></i>
+            </span>
+
+        </button>
+
+        <figcaption>
+
+            <span>
+                Proposed system feedback and recovery scenarios
+            </span>
+
+            <span>
+                Click to enlarge
+            </span>
+
+        </figcaption>
+
+    </figure>
+
+    <div class="note">
+
+        <strong>Documentation scope:</strong>
+
+        The edge cases board documents both designed
+        interaction states and proposed recovery
+        scenarios, including missing search results
+        and report generation failure.
+
+        These scenarios are design considerations,
+        not results from completed usability testing.
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+     12 — FIELD CONSTRAINTS
+========================================== -->
+
+<section class="section container reveal"
+         id="constraints">
+
+    <div class="eyebrow">
+        12 / Field Constraints
+    </div>
+
+    <h2 class="section-title">
+        Considering the environment, not just the screen.
+    </h2>
+
+    <p class="section-description">
+
+        The design considers how a mobile application
+        might be used in construction sites, basements,
+        outdoor environments and other locations where
+        structural inspections are conducted.
+
+    </p>
+
+    <div class="card-grid two">
+
+        <article class="info-card">
+
+            <div class="card-icon">
+                <i class="fa-solid fa-wifi"></i>
+            </div>
+
+            <h3>Limited Connectivity</h3>
+
+            <p>
+                Propose offline continuation and
+                synchronization feedback to reduce
+                dependence on constant internet access.
+            </p>
+
+        </article>
+
+        <article class="info-card">
+
+            <div class="card-icon">
+                <i class="fa-solid fa-hand"></i>
+            </div>
+
+            <h3>Mobile Interaction</h3>
+
+            <p>
+                Consider one-handed operation
+                and gloved interaction through
+                larger input controls and
+                predictable action placement.
+            </p>
+
+        </article>
+
+        <article class="info-card">
+
+            <div class="card-icon">
+                <i class="fa-solid fa-sun"></i>
+            </div>
+
+            <h3>Environmental Readability</h3>
+
+            <p>
+                Use distinct text hierarchy,
+                consistent surfaces and
+                recognizable status labels.
+
+                Outdoor readability would require
+                validation under real site conditions.
+            </p>
+
+        </article>
+
+        <article class="info-card">
+
+            <div class="card-icon">
+                <i class="fa-solid fa-images"></i>
+            </div>
+
+            <h3>Photo-heavy Documentation</h3>
+
+            <p>
+                Organize evidence using
+                visual previews, descriptive
+                labels and dedicated reassignment
+                interactions.
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+     13 — DESIGN OUTCOME
+========================================== -->
+
+<section class="section container reveal"
+         id="outcome">
+
+    <div class="eyebrow">
+        13 / Design Outcome
+    </div>
+
+    <h2 class="section-title">
+        A more complete and consistent inspection concept.
+    </h2>
+
+    <p class="section-description">
+
+        The resulting design extends the original
+        inspection wizard into a connected product
+        experience covering authentication,
+        audit management, structured data capture,
+        evidence organization and report completion.
+
+    </p>
+
+    <div class="card-grid">
+
+        <article class="info-card">
+
+            <div class="card-icon">
+                <i class="fa-solid fa-mobile-screen-button"></i>
+            </div>
+
+            <h3>13 Interface Screens</h3>
+
+            <p>
+
+                High-fidelity screens and interaction
+                states representing the proposed
+                end-to-end mobile audit journey.
+
+            </p>
+
+        </article>
+
+        <article class="info-card">
+
+            <div class="card-icon">
+                <i class="fa-solid fa-diagram-project"></i>
+            </div>
+
+            <h3>Connected Workflow</h3>
+
+            <p>
+
+                A documented user flow covering
+                inspection progression, conditional
+                offline states and measurement recovery.
+
+            </p>
+
+        </article>
+
+        <article class="info-card">
+
+            <div class="card-icon">
+                <i class="fa-solid fa-layer-group"></i>
+            </div>
+
+            <h3>Design Documentation</h3>
+
+            <p>
+
+                A consistent design system
+                and edge cases board supporting
+                the explanation of interface decisions.
+
+            </p>
+
+        </article>
+
+    </div>
+
+    <div class="note">
+
+        <strong>Outcome context:</strong>
+
+        The deliverables represent design outputs.
+        No measured improvement in inspection speed,
+        error rates, productivity or report accuracy
+        is claimed.
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+     14 — LEARNINGS AND REFLECTION
+========================================== -->
+
+<section class="section container reveal"
+         id="reflection">
+
+    <div class="eyebrow">
+        14 / Learnings & Reflection
+    </div>
+
+    <h2 class="section-title">
+        Designing for operational efficiency.
+    </h2>
+
+    <p class="section-description">
+
+        This project strengthened my understanding
+        of enterprise UX and the importance of
+        designing around complex operational
+        workflows rather than focusing only on
+        visual presentation.
+
+        <br><br>
+
+        Working with structural inspection scenarios
+        highlighted how information architecture,
+        visible system feedback and error prevention
+        can influence the usability of a technical
+        product.
+
+    </p>
+
+    <div class="card-grid">
+
+        <article class="info-card">
+
+            <span class="card-number">01</span>
+
+            <h3>Workflow Thinking</h3>
+
+            <p>
+
+                Individual screens need to
+                remain connected to the
+                broader operational journey,
+                including interruptions and
+                correction paths.
+
+            </p>
+
+        </article>
+
+        <article class="info-card">
+
+            <span class="card-number">02</span>
+
+            <h3>Feedback Matters</h3>
+
+            <p>
+
+                Saving, synchronization,
+                validation and completion
+                states are essential parts
+                of a dependable interface.
+
+            </p>
+
+        </article>
+
+        <article class="info-card">
+
+            <span class="card-number">03</span>
+
+            <h3>Consistency Builds Clarity</h3>
+
+            <p>
+
+                Consistent typography,
+                component styling and
+                predictable actions help
+                establish coherence across
+                complex product experiences.
+
+            </p>
+
+        </article>
+
+    </div>
+
+    <div class="challenge">
+
+        <div class="challenge-label">
+            Future Improvements
+        </div>
+
+        <h3>
+
+            Validate the proposed workflow with
+            field engineers, test readability and
+            touch interactions in real inspection
+            environments, and refine the inspection
+            stages around actual operational and
+            reporting requirements.
+
+        </h3>
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+     15 — FIGMA DESIGN
+========================================== -->
+
+<section class="section container reveal"
+         id="figma">
+
+    <div class="prototype-panel">
+
+        <div class="prototype-icon">
+
+            <i class="fa-brands fa-figma"></i>
+
+        </div>
+
+        <div class="eyebrow">
+            15 / Design Exploration
+        </div>
+
+        <h2 class="section-title">
+            Explore AMIRA Audit in Figma.
+        </h2>
+
+        <p class="section-description">
+
+            View the complete high-fidelity mobile
+            interface, inspection workflow,
+            interaction states, design system
+            and edge case documentation.
+
+        </p>
+
+        <div class="buttons">
+
+            <a href="https://www.figma.com/design/eBeXxrk0Mhydlhn5GOUErg/AMIRA-Audit?node-id=0-1&amp;t=1CYQpbtoclELJYes-1"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-primary">
+
+                <i class="fa-brands fa-figma"></i>
+
+                View Complete Figma Design
+
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+            </a>
+
+            <a href="index.html"
+               class="btn btn-secondary">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Back to Portfolio
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- ==========================================
+     FOOTER
+========================================== -->
+
+<footer>
+
+    <h2>
+        Thank you for exploring AMIRA Audit.
+    </h2>
+
+    <p>
+
+        Designing thoughtful digital experiences
+        around real operational needs.
+
+    </p>
+
+    <div class="buttons">
+
+        <a href="index.html"
+           class="btn btn-secondary">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Explore Other Projects
+
+        </a>
+
+    </div>
+
+    <div class="footer-credit">
+
+        Designed by Kaviya Alagu V
+
+    </div>
+
+</footer>
+
+<!-- ==========================================
+     IMAGE LIGHTBOX
+========================================== -->
+
+<dialog class="lightbox"
+        id="lightbox"
+        aria-labelledby="lightboxTitle">
+
+    <div class="lightbox-header">
+
+        <h3 id="lightboxTitle">
+            Design Preview
+        </h3>
+
+        <div class="lightbox-controls">
+
+            <button class="lightbox-control"
+                    id="previousImage"
+                    aria-label="Previous image">
+
+                <i class="fa-solid fa-chevron-left"></i>
+
+            </button>
+
+            <button class="lightbox-control"
+                    id="nextImage"
+                    aria-label="Next image">
+
+                <i class="fa-solid fa-chevron-right"></i>
+
+            </button>
+
+            <button class="lightbox-control"
+                    id="toggleZoom"
+                    aria-pressed="false">
+
+                <i class="fa-solid fa-magnifying-glass-plus"></i>
+
+                Fit Width
+
+            </button>
+
+            <button class="close-lightbox"
+                    id="closeLightbox">
+
+                <i class="fa-solid fa-xmark"></i>
+
+                Close
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <img id="lightboxImage"
+         alt="Enlarged design preview">
+
+</dialog>
+
+<!-- ==========================================
+     JAVASCRIPT
+========================================== -->
+
+<script>
+
+/* SCROLL PROGRESS */
+
+const progressBar =
+    document.getElementById("progressBar");
+
+function updateProgress() {
+
+    const scrollTop =
+        window.scrollY ||
+        document.documentElement.scrollTop;
+
+    const scrollHeight =
+        document.documentElement.scrollHeight -
+        window.innerHeight;
+
+    const progress =
+        scrollHeight > 0
+        ? (scrollTop / scrollHeight) * 100
+        : 0;
+
+    progressBar.style.width =
+        Math.min(100,Math.max(0,progress)) + "%";
+
+}
+
+window.addEventListener(
+    "scroll",
+    updateProgress,
+    { passive:true }
+);
+
+window.addEventListener(
+    "resize",
+    updateProgress
+);
+
+updateProgress();
+
+/* MOBILE NAVIGATION */
+
+const menuToggle =
+    document.getElementById("menuToggle");
+
+const navLinks =
+    document.getElementById("navLinks");
+
+function closeMenu() {
+
+    navLinks.classList.remove("show");
+
+    menuToggle.setAttribute(
+        "aria-expanded",
+        "false"
+    );
+
+    menuToggle.setAttribute(
+        "aria-label",
+        "Open navigation"
+    );
+
+    menuToggle.innerHTML =
+        '<i class="fa-solid fa-bars"></i>';
+
+}
+
+menuToggle.addEventListener("click", () => {
+
+    const isOpen =
+        navLinks.classList.toggle("show");
+
+    menuToggle.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+    );
+
+    menuToggle.setAttribute(
+        "aria-label",
+        isOpen
+        ? "Close navigation"
+        : "Open navigation"
+    );
+
+    menuToggle.innerHTML = isOpen
+        ? '<i class="fa-solid fa-xmark"></i>'
+        : '<i class="fa-solid fa-bars"></i>';
+
+});
+
+navLinks.querySelectorAll("a")
+    .forEach(link => {
+
+        link.addEventListener(
+            "click",
+            closeMenu
+        );
+
+    });
+
+document.addEventListener("click",event => {
+
+    if (
+        !navLinks.contains(event.target) &&
+        !menuToggle.contains(event.target)
+    ) {
+        closeMenu();
+    }
+
+});
+
+document.addEventListener("keydown",event => {
+
+    if (event.key === "Escape") {
+        closeMenu();
+    }
+
+});
+
+window.addEventListener("resize",() => {
+
+    if (window.innerWidth > 768) {
+        closeMenu();
+    }
+
+});
+
+/* CURSOR GLOW */
+
+const glow =
+    document.querySelector(".glow");
+
+const reducedMotion =
+    window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+const finePointer =
+    window.matchMedia(
+        "(pointer: fine)"
+    ).matches;
+
+if (finePointer && !reducedMotion) {
+
+    document.addEventListener(
+        "mousemove",
+        event => {
+
+            glow.style.left =
+                event.clientX + "px";
+
+            glow.style.top =
+                event.clientY + "px";
+
+            glow.style.opacity = "1";
+
+        }
+    );
+
+    document.addEventListener(
+        "mouseleave",
+        () => {
+
+            glow.style.opacity = "0";
+
+        }
+    );
+
+}
+
+/* SCROLL REVEAL */
+
+const revealElements =
+    document.querySelectorAll(".reveal");
+
+if (
+    "IntersectionObserver" in window &&
+    !reducedMotion
+) {
+
+    document.body.classList.add(
+        "reveal-ready"
+    );
+
+    const observer =
+        new IntersectionObserver(
+            entries => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add(
+                            "visible"
+                        );
+
+                        observer.unobserve(
+                            entry.target
+                        );
+
+                    }
+
+                });
+
+            },
+            {
+                threshold: 0,
+                rootMargin: "0px 0px -30px 0px"
+            }
+        );
+
+    revealElements.forEach(element => {
+
+        observer.observe(element);
+
+    });
+
+} else {
+
+    revealElements.forEach(element => {
+
+        element.classList.add("visible");
+
+    });
+
+}
+
+/* IMAGE LIGHTBOX */
+
+const lightbox =
+    document.getElementById("lightbox");
+
+const lightboxImage =
+    document.getElementById("lightboxImage");
+
+const lightboxTitle =
+    document.getElementById("lightboxTitle");
+
+const closeLightbox =
+    document.getElementById("closeLightbox");
+
+const previousImage =
+    document.getElementById("previousImage");
+
+const nextImage =
+    document.getElementById("nextImage");
+
+const toggleZoom =
+    document.getElementById("toggleZoom");
+
+const zoomButtons =
+    Array.from(
+        document.querySelectorAll(".zoom")
+    );
+
+/* UNIQUE IMAGE COLLECTION */
+
+const imageCollection = [];
+
+zoomButtons.forEach(button => {
+
+    const image =
+        button.querySelector("img");
+
+    if (!image) return;
+
+    const source =
+        image.getAttribute("src");
+
+    const exists =
+        imageCollection.some(item => {
+
+            return item.src === source;
+
+        });
+
+    if (!exists) {
+
+        imageCollection.push({
+
+            src: source,
+
+            alt: image.alt ||
+                 "AMIRA design preview"
+
+        });
+
+    }
+
+});
+
+let currentImageIndex = 0;
+
+let previousBodyOverflow = "";
+
+function resetZoom() {
+
+    lightboxImage.classList.remove(
+        "enlarged"
+    );
+
+    toggleZoom.setAttribute(
+        "aria-pressed",
+        "false"
+    );
+
+    toggleZoom.innerHTML =
+        '<i class="fa-solid fa-magnifying-glass-plus"></i> Fit Width';
+
+}
+
+function showImage(index) {
+
+    if (!imageCollection.length) return;
+
+    currentImageIndex =
+        (
+            index +
+            imageCollection.length
+        ) % imageCollection.length;
+
+    const image =
+        imageCollection[currentImageIndex];
+
+    lightboxImage.src = image.src;
+
+    lightboxImage.alt = image.alt;
+
+    lightboxTitle.textContent =
+        image.alt +
+        " (" +
+        (currentImageIndex + 1) +
+        "/" +
+        imageCollection.length +
+        ")";
+
+    resetZoom();
+
+    lightbox.scrollTop = 0;
+
+}
+
+zoomButtons.forEach(button => {
+
+    button.addEventListener("click",() => {
+
+        const image =
+            button.querySelector("img");
+
+        if (!image) return;
+
+        const source =
+            image.getAttribute("src");
+
+        const index =
+            imageCollection.findIndex(item => {
+
+                return item.src === source;
+
+            });
+
+        if (index < 0) return;
+
+        showImage(index);
+
+        if (
+            typeof lightbox.showModal ===
+            "function"
+        ) {
+
+            previousBodyOverflow =
+                document.body.style.overflow;
+
+            lightbox.showModal();
+
+            document.body.style.overflow =
+                "hidden";
+
+        } else {
+
+            window.open(source,"_blank");
+
+        }
+
+    });
+
+});
+
+previousImage.addEventListener("click",() => {
+
+    showImage(currentImageIndex - 1);
+
+});
+
+nextImage.addEventListener("click",() => {
+
+    showImage(currentImageIndex + 1);
+
+});
+
+toggleZoom.addEventListener("click",() => {
+
+    const enlarged =
+        lightboxImage.classList.toggle(
+            "enlarged"
+        );
+
+    toggleZoom.setAttribute(
+        "aria-pressed",
+        String(enlarged)
+    );
+
+    toggleZoom.innerHTML = enlarged
+
+        ? '<i class="fa-solid fa-magnifying-glass-minus"></i> Fit Screen'
+
+        : '<i class="fa-solid fa-magnifying-glass-plus"></i> Fit Width';
+
+});
+
+closeLightbox.addEventListener("click",() => {
+
+    lightbox.close();
+
+});
+
+lightbox.addEventListener("close",() => {
+
+    document.body.style.overflow =
+        previousBodyOverflow;
+
+    resetZoom();
+
+});
+
+lightbox.addEventListener("click",event => {
+
+    if (event.target !== lightbox) return;
+
+    const rect =
+        lightbox.getBoundingClientRect();
+
+    const outside =
+        event.clientX < rect.left ||
+        event.clientX > rect.right ||
+        event.clientY < rect.top ||
+        event.clientY > rect.bottom;
+
+    if (outside) {
+
+        lightbox.close();
+
+    }
+
+});
+
+document.addEventListener("keydown",event => {
+
+    if (!lightbox.open) return;
+
+    if (event.key === "ArrowLeft") {
+
+        event.preventDefault();
+
+        showImage(currentImageIndex - 1);
+
+    }
+
+    if (event.key === "ArrowRight") {
+
+        event.preventDefault();
+
+        showImage(currentImageIndex + 1);
+
+    }
+
+});
+
+/* MISSING IMAGE FALLBACK */
+
+document.querySelectorAll("main img")
+    .forEach(image => {
+
+        function handleImageError() {
+
+            if (
+                image.dataset.errorHandled ===
+                "true"
+            ) return;
+
+            image.dataset.errorHandled = "true";
+
+            const fileName =
+                image.getAttribute("src");
+
+            const fallback =
+                document.createElement("div");
+
+            fallback.className =
+                "missing-image";
+
+            fallback.textContent =
+                "Image unavailable: " +
+                fileName;
+
+            image.insertAdjacentElement(
+                "afterend",
+                fallback
+            );
+
+            image.style.display = "none";
+
+        }
+
+        image.addEventListener(
+            "error",
+            handleImageError
+        );
+
+        if (
+            image.complete &&
+            image.naturalWidth === 0
+        ) {
+
+            handleImageError();
+
+        }
+
+    });
+
+window.addEventListener(
+    "load",
+    updateProgress
+);
+
+</script>
+
+</body>
+</html>
