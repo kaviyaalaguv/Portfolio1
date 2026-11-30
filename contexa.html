@@ -1,0 +1,4753 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Contexa | Product Design Case Study</title>
+
+<meta name="description" content="Contexa is an AI-powered meeting workspace concept that transforms conversations into searchable knowledge, meeting summaries and actionable tasks.">
+
+<link rel="icon" type="image/png" href="contexa-icon.png">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,700&family=Poppins:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ==========================================
+   DESIGN TOKENS
+========================================== */
+
+:root {
+    --background: #000;
+    --text: #fff;
+    --muted: rgba(255,255,255,0.72);
+    --subtle: rgba(255,255,255,0.48);
+    --purple: #7c3aed;
+    --indigo: #6366f1;
+    --highlight: #c4b5fd;
+    --border: rgba(255,255,255,0.08);
+    --glass: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.06),
+        rgba(255,255,255,0.02)
+    );
+}
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 110px;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(124,58,237,0.15),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at top right,
+            rgba(59,130,246,0.12),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at bottom center,
+            rgba(255,255,255,0.03),
+            transparent 35%
+        ),
+        #000;
+
+    overflow-x: hidden;
+    position: relative;
+    isolation: isolate;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+    color: inherit;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--highlight);
+    outline-offset: 5px;
+}
+
+::selection {
+    background: #7c3aed;
+    color: #fff;
+}
+
+/* BACKGROUND GLOWS */
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.18;
+    z-index: -1;
+    pointer-events: none;
+}
+
+body::before {
+    background: #7c3aed;
+    top: -120px;
+    left: -120px;
+}
+
+body::after {
+    background: #2563eb;
+    bottom: -180px;
+    right: -120px;
+}
+
+.glow {
+    position: fixed;
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(
+        circle,
+        rgba(255,255,255,0.14),
+        transparent 70%
+    );
+    pointer-events: none;
+    transform: translate(-50%,-50%);
+    z-index: 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* SCROLL PROGRESS */
+
+.progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    width: 0%;
+    background: linear-gradient(
+        90deg,
+        #7c3aed,
+        #6366f1,
+        #c4b5fd
+    );
+    box-shadow: 0 0 15px rgba(124,58,237,0.5);
+    z-index: 3000;
+}
+
+/* NAVIGATION */
+
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 22px 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0,0,0,0.42);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    z-index: 1000;
+}
+
+.nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.nav-links a {
+    position: relative;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    color: var(--muted);
+    transition: 0.35s ease;
+}
+
+.nav-links a:hover {
+    background: rgba(255,255,255,0.06);
+    color: #fff;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    bottom: 6px;
+    height: 2px;
+    width: 0;
+    background: #fff;
+    transition: 0.35s ease;
+}
+
+.nav-links a:hover::after {
+    width: calc(100% - 28px);
+}
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 8px;
+}
+
+/* GENERAL LAYOUT */
+
+main, footer {
+    position: relative;
+    z-index: 1;
+}
+
+.container {
+    width: min(1320px, calc(100% - 140px));
+    margin-inline: auto;
+}
+
+.section {
+    padding: 85px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--highlight);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.eyebrow::before {
+    content: "";
+    width: 22px;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        #7c3aed,
+        #6366f1
+    );
+}
+
+.section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(32px,4vw,48px);
+    font-weight: 600;
+    letter-spacing: -1px;
+    line-height: 1.18;
+    margin-bottom: 24px;
+}
+
+.section-description {
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--muted);
+    max-width: 850px;
+    margin-bottom: 38px;
+}
+
+h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+p {
+    color: var(--muted);
+    line-height: 1.9;
+}
+
+/* BUTTONS */
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 28px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.4s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(
+        135deg,
+        #7c3aed,
+        #6366f1
+    );
+    border: 1px solid transparent;
+    color: #fff;
+    box-shadow: 0 12px 35px rgba(124,58,237,0.32);
+}
+
+.btn-primary:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 20px 45px rgba(124,58,237,0.42);
+}
+
+.btn-secondary {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #fff;
+}
+
+.btn-secondary:hover {
+    background: rgba(255,255,255,0.09);
+    transform: translateY(-4px);
+    border-color: rgba(255,255,255,0.3);
+}
+
+/* HERO */
+
+.hero {
+    padding: 155px 0 65px;
+}
+
+.hero-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+    gap: 48px;
+    padding: 58px 48px;
+    border-radius: 38px;
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.045),
+        rgba(255,255,255,0.018)
+    );
+    border: 1px solid rgba(255,255,255,0.06);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 20px 70px rgba(0,0,0,0.42);
+}
+
+.hero-card::before {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(124,58,237,0.28),
+        transparent 72%
+    );
+    top: -40px;
+    right: -30px;
+    filter: blur(28px);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.hero-content {
+    min-width: 0;
+}
+
+.hero-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(44px,5.5vw,85px);
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -3px;
+    margin: 12px 0 24px;
+}
+
+.hero-title span {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    background: linear-gradient(
+        135deg,
+        #fff,
+        #c4b5fd
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+    font-size: 23px;
+    line-height: 1.5;
+    font-weight: 500;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 18px;
+}
+
+.hero-description {
+    font-size: 15px;
+    line-height: 1.9;
+    color: rgba(255,255,255,0.64);
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.tag {
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(124,58,237,0.14);
+    color: #c4b5fd;
+    font-size: 12px;
+}
+
+/* DESKTOP HERO SHOWCASE */
+
+.hero-visual {
+    position: relative;
+    min-width: 0;
+    padding: 30px;
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(124,58,237,0.25),
+            transparent 60%
+        ),
+        radial-gradient(
+            circle at bottom right,
+            rgba(99,102,241,0.18),
+            transparent 60%
+        ),
+        rgba(255,255,255,0.025);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    overflow: hidden;
+}
+
+.hero-main-screen {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.hero-main-screen img {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.5);
+}
+
+.hero-secondary-screens {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.hero-secondary-screens img {
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+}
+
+.hero-main-screen,
+.hero-secondary-screens > div {
+    transition: 0.45s ease;
+}
+
+.hero-main-screen:hover,
+.hero-secondary-screens > div:hover {
+    transform: translateY(-5px);
+}
+
+.hero-screen-label {
+    display: block;
+    margin-top: 12px;
+    font-size: 11px;
+    color: var(--subtle);
+    text-align: center;
+}
+
+/* PROJECT METADATA */
+
+.project-meta {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 25px;
+    margin-top: 30px;
+    padding: 32px;
+    border-radius: 28px;
+    background: var(--glass);
+    border: 1px solid var(--border);
+}
+
+.meta-item {
+    min-width: 0;
+}
+
+.meta-item i {
+    font-size: 20px;
+    color: var(--highlight);
+    margin-bottom: 14px;
+}
+
+.meta-label {
+    font-size: 11px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--subtle);
+    margin-bottom: 7px;
+}
+
+.meta-value {
+    font-size: 15px;
+    font-weight: 500;
+    color: #fff;
+}
+
+/* INFORMATION CARDS */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 24px;
+}
+
+.card-grid.two {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+}
+
+.info-card {
+    position: relative;
+    overflow: hidden;
+    padding: 34px;
+    border-radius: 32px;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+    transition: 0.45s ease;
+}
+
+.info-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        rgba(255,255,255,0.07),
+        transparent 45%
+    );
+    opacity: 0;
+    transition: 0.45s ease;
+    pointer-events: none;
+}
+
+.info-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(255,255,255,0.16);
+    box-shadow: 0 22px 60px rgba(124,58,237,0.16);
+}
+
+.info-card:hover::before {
+    opacity: 1;
+}
+
+.card-icon {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    background: linear-gradient(
+        135deg,
+        #7c3aed,
+        #6366f1
+    );
+    color: #fff;
+    font-size: 23px;
+    margin-bottom: 24px;
+    box-shadow: 0 12px 30px rgba(124,58,237,0.28);
+}
+
+.card-number {
+    display: inline-block;
+    color: var(--highlight);
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.info-card h3 {
+    font-size: 24px;
+    line-height: 1.3;
+    margin-bottom: 14px;
+}
+
+.info-card p {
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* DESIGN CHALLENGE */
+
+.challenge {
+    position: relative;
+    overflow: hidden;
+    margin-top: 32px;
+    padding: 42px;
+    border-radius: 32px;
+    background: linear-gradient(
+        135deg,
+        rgba(124,58,237,0.16),
+        rgba(99,102,241,0.06)
+    );
+    border: 1px solid rgba(124,58,237,0.22);
+}
+
+.challenge-label {
+    color: var(--highlight);
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+.challenge h3 {
+    font-size: clamp(23px,3vw,35px);
+    line-height: 1.5;
+    max-width: 950px;
+}
+
+/* PRODUCT JOURNEY */
+
+.journey {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 28px 0 40px;
+}
+
+.journey-step {
+    padding: 12px 18px;
+    border-radius: 999px;
+    background: rgba(124,58,237,0.12);
+    border: 1px solid rgba(124,58,237,0.2);
+    color: #ddd6fe;
+    font-size: 13px;
+}
+
+.journey-arrow {
+    color: rgba(255,255,255,0.35);
+    font-size: 12px;
+}
+
+.split-layout {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 42px;
+    align-items: center;
+}
+
+.decision {
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.decision:first-child {
+    padding-top: 0;
+}
+
+.decision:last-child {
+    border-bottom: none;
+}
+
+.decision h3 {
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.decision p {
+    font-size: 15px;
+}
+
+/* SCREEN GALLERY */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 26px;
+}
+
+.screen-card {
+    position: relative;
+    overflow: hidden;
+    padding: 25px;
+    border-radius: 28px;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+    transition: 0.45s ease;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.screen-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(255,255,255,0.16);
+    box-shadow: 0 22px 60px rgba(124,58,237,0.16);
+}
+
+.screen-number {
+    color: var(--highlight);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    margin-bottom: 18px;
+}
+
+.zoom {
+    display: block;
+    position: relative;
+    width: 100%;
+    padding: 0;
+    background: transparent;
+    border: none;
+    cursor: zoom-in;
+}
+
+.screen-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    transition: 0.45s ease;
+}
+
+.screen-card:hover img {
+    transform: scale(1.015);
+}
+
+.zoom-icon {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.65);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 50%;
+    font-size: 12px;
+    opacity: 0;
+    transition: 0.3s ease;
+}
+
+.zoom:hover .zoom-icon,
+.zoom:focus-visible .zoom-icon {
+    opacity: 1;
+}
+
+.screen-card figcaption {
+    margin-top: 22px;
+}
+
+.screen-card figcaption h3 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.screen-card figcaption p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.65);
+}
+
+/* FEATURE HIGHLIGHTS */
+
+.feature-block {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 42px;
+    align-items: center;
+    margin-bottom: 40px;
+    padding: 35px;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 34px;
+}
+
+.feature-block.reverse {
+    grid-template-columns: 0.85fr 1.15fr;
+}
+
+.feature-block.reverse .feature-image {
+    order: 2;
+}
+
+.feature-block.reverse .feature-content {
+    order: 1;
+}
+
+.feature-image {
+    padding: 20px;
+    background:
+        radial-gradient(
+            circle at top,
+            rgba(124,58,237,0.18),
+            transparent 65%
+        ),
+        rgba(255,255,255,0.025);
+    border-radius: 26px;
+    border: 1px solid var(--border);
+    min-width: 0;
+}
+
+.feature-image img {
+    width: 100%;
+    margin: auto;
+    border-radius: 10px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.45);
+}
+
+.feature-content h3 {
+    font-size: clamp(25px,3vw,35px);
+    line-height: 1.25;
+    margin: 20px 0 18px;
+}
+
+.feature-content > p {
+    font-size: 15px;
+    margin-bottom: 24px;
+}
+
+.feature-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.feature-point {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.feature-point i {
+    color: var(--highlight);
+    margin-top: 6px;
+    font-size: 15px;
+}
+
+.feature-point strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.feature-point p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* DESIGN DOCUMENTATION */
+
+.board {
+    padding: 22px;
+    border-radius: 28px;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+}
+
+.board img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+}
+
+.board figcaption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 4px 0;
+    color: rgba(255,255,255,0.6);
+    font-size: 12px;
+}
+
+.landing-showcase {
+    display: grid;
+    grid-template-columns: 1fr 0.85fr;
+    gap: 45px;
+    align-items: start;
+}
+
+.landing-showcase .board {
+    max-width: 740px;
+}
+
+/* DESIGN NOTES */
+
+.note {
+    margin-top: 30px;
+    padding: 22px 26px;
+    border-left: 3px solid #7c3aed;
+    border-radius: 0 18px 18px 0;
+    background: rgba(124,58,237,0.08);
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.note strong {
+    color: var(--highlight);
+    font-weight: 500;
+}
+
+/* EVALUATION AND EDGE CASES */
+
+.evaluation-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.evaluation-card {
+    padding: 30px;
+    border-radius: 28px;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    transition: 0.4s ease;
+}
+
+.evaluation-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(124,58,237,0.12);
+}
+
+.evaluation-card h3 {
+    font-size: 23px;
+    margin: 16px 0 14px;
+}
+
+.evaluation-card p {
+    font-size: 14px;
+}
+
+.evaluation-label {
+    display: inline-block;
+    font-size: 11px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    color: var(--highlight);
+    background: rgba(124,58,237,0.14);
+}
+
+.eval-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 22px 0;
+}
+
+.eval-heading {
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+/* FIGMA SECTION */
+
+.prototype-panel {
+    position: relative;
+    overflow: hidden;
+    padding: 65px 45px;
+    text-align: center;
+    border-radius: 38px;
+    background:
+        radial-gradient(
+            circle at top center,
+            rgba(124,58,237,0.2),
+            transparent 65%
+        ),
+        var(--glass);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.prototype-panel .section-description {
+    margin-inline: auto;
+    margin-bottom: 0;
+}
+
+.prototype-panel .buttons {
+    justify-content: center;
+}
+
+.prototype-icon {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(
+        135deg,
+        #7c3aed,
+        #6366f1
+    );
+    border-radius: 22px;
+    font-size: 32px;
+    box-shadow: 0 12px 30px rgba(124,58,237,0.28);
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 80px 24px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+footer h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 36px;
+    letter-spacing: -1px;
+    margin-bottom: 14px;
+}
+
+footer p {
+    font-size: 14px;
+}
+
+footer .buttons {
+    justify-content: center;
+}
+
+.footer-credit {
+    margin-top: 45px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+}
+
+/* IMAGE LIGHTBOX */
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(96vw,1500px);
+    max-height: 94vh;
+    max-height: 94dvh;
+    padding: 22px;
+    border-radius: 26px;
+    background: #101010;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.12);
+    overflow: auto;
+}
+
+.lightbox::backdrop {
+    background: rgba(0,0,0,0.88);
+    backdrop-filter: blur(12px);
+}
+
+.lightbox-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.lightbox-header h3 {
+    font-size: 17px;
+}
+
+.lightbox-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.lightbox-control {
+    padding: 10px 15px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: rgba(255,255,255,0.06);
+    cursor: pointer;
+}
+
+.close-lightbox {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(
+        135deg,
+        #7c3aed,
+        #6366f1
+    );
+    color: #fff;
+    cursor: pointer;
+}
+
+.lightbox img {
+    display: block;
+    max-width: 100%;
+    max-height: 78vh;
+    max-height: 78dvh;
+    object-fit: contain;
+    margin: auto;
+    border-radius: 8px;
+}
+
+.lightbox img.enlarged {
+    width: 100%;
+    max-height: none;
+}
+
+.missing-image {
+    padding: 24px 12px;
+    border: 1px dashed rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.04);
+    border-radius: 12px;
+    color: var(--highlight);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+
+/* SCROLL REVEAL */
+
+.reveal {
+    opacity: 1;
+    transform: none;
+}
+
+.reveal-ready .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition:
+        opacity 0.75s ease,
+        transform 0.75s cubic-bezier(.2,.8,.2,1);
+}
+
+.reveal-ready .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* TABLET */
+
+@media(max-width:1100px) {
+
+    .container {
+        width: calc(100% - 70px);
+    }
+
+    nav {
+        padding: 20px 35px;
+    }
+
+    .hero-card {
+        padding: 42px 32px;
+        gap: 30px;
+    }
+
+    .info-card {
+        padding: 26px;
+    }
+
+    .feature-block {
+        gap: 30px;
+        padding: 30px;
+    }
+
+}
+
+@media(max-width:900px) {
+
+    .hero-card {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-content {
+        text-align: center;
+    }
+
+    .hero-content .buttons,
+    .hero-content .tags {
+        justify-content: center;
+    }
+
+    .project-meta {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .card-grid,
+    .evaluation-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .split-layout,
+    .landing-showcase {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-block,
+    .feature-block.reverse {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-block.reverse .feature-image,
+    .feature-block.reverse .feature-content {
+        order: initial;
+    }
+
+}
+
+/* MOBILE */
+
+@media(max-width:768px) {
+
+    .container {
+        width: calc(100% - 36px);
+    }
+
+    nav {
+        padding: 18px 22px;
+    }
+
+    .nav-logo {
+        font-size: 27px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        position: fixed;
+        top: 78px;
+        right: 18px;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        min-width: 220px;
+        padding: 18px;
+        border-radius: 24px;
+        background: rgba(10,10,10,0.98);
+        backdrop-filter: blur(18px);
+        border: 1px solid var(--border);
+        box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 12px 14px;
+    }
+
+    .nav-links a::after {
+        display: none;
+    }
+
+    body::before,
+    body::after,
+    .glow {
+        display: none;
+    }
+
+    .hero {
+        padding: 115px 0 40px;
+    }
+
+    .hero-card {
+        padding: 38px 20px 24px;
+        border-radius: 30px;
+        gap: 35px;
+    }
+
+    .hero-title {
+        font-size: clamp(36px,10vw,54px);
+        letter-spacing: -2px;
+    }
+
+    .hero-subtitle {
+        font-size: 20px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .hero-visual {
+        padding: 16px;
+        border-radius: 20px;
+    }
+
+    .hero-secondary-screens {
+        gap: 10px;
+    }
+
+    .section {
+        padding: 60px 0;
+    }
+
+    .section-title {
+        font-size: 34px;
+    }
+
+    .section-description {
+        font-size: 14px;
+    }
+
+    .project-meta {
+        padding: 22px;
+        gap: 24px 15px;
+    }
+
+    .meta-value {
+        font-size: 13px;
+    }
+
+    .card-grid,
+    .card-grid.two,
+    .evaluation-grid,
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery {
+        gap: 20px;
+    }
+
+    .screen-card {
+        padding: 18px;
+        border-radius: 20px;
+    }
+
+    .screen-card img {
+        border-radius: 8px;
+    }
+
+    .screen-card figcaption h3 {
+        font-size: 19px;
+    }
+
+    .screen-card figcaption p {
+        font-size: 13px;
+    }
+
+    .zoom-icon {
+        opacity: 1;
+        width: 28px;
+        height: 28px;
+        font-size: 11px;
+        bottom: 8px;
+        right: 8px;
+    }
+
+    .info-card,
+    .evaluation-card {
+        padding: 26px;
+        border-radius: 26px;
+    }
+
+    .challenge {
+        padding: 28px;
+        border-radius: 26px;
+    }
+
+    .feature-block {
+        padding: 20px;
+        border-radius: 26px;
+        gap: 28px;
+    }
+
+    .feature-image {
+        padding: 12px;
+    }
+
+    .board {
+        padding: 12px;
+        border-radius: 20px;
+    }
+
+    .board figcaption {
+        font-size: 11px;
+    }
+
+    .note {
+        padding: 18px;
+        font-size: 12px;
+    }
+
+    .prototype-panel {
+        padding: 45px 22px;
+        border-radius: 28px;
+    }
+
+    .lightbox {
+        padding: 12px;
+        border-radius: 18px;
+    }
+
+    .lightbox-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    footer h2 {
+        font-size: 29px;
+    }
+
+}
+
+@media(prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .glow {
+        display: none;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="glow" aria-hidden="true"></div>
+
+<div class="progress-bar"
+     id="progressBar"
+     aria-hidden="true"></div>
+
+<!-- ==========================================
+     NAVIGATION
+========================================== -->
+
+<nav>
+
+    <a href="index.html" class="nav-logo">
+        Kaviya
+    </a>
+
+    <button class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open navigation"
+            aria-expanded="false"
+            aria-controls="navLinks">
+
+        <i class="fa-solid fa-bars"></i>
+
+    </button>
+
+    <div class="nav-links" id="navLinks">
+
+        <a href="index.html">
+            <i class="fa-solid fa-arrow-left"></i>
+            Portfolio
+        </a>
+
+        <a href="#overview">Overview</a>
+
+        <a href="#experience">Experience</a>
+
+        <a href="#design-system">Design System</a>
+
+        <a href="#evaluation">Evaluation</a>
+
+    </div>
+
+</nav>
+
+<main>
+
+<!-- ==========================================
+     HERO
+========================================== -->
+
+<header class="hero container">
+
+    <div class="hero-card">
+
+        <div class="hero-content">
+
+            <div class="eyebrow">
+                Product Design / AI SaaS
+            </div>
+
+            <h1 class="hero-title">
+                Cont<span>exa</span>
+            </h1>
+
+            <h2 class="hero-subtitle">
+                Transform meetings into action.
+                Turn conversations into knowledge.
+            </h2>
+
+            <p class="hero-description">
+
+                An AI-powered meeting workspace concept
+                designed to bring meeting summaries,
+                searchable transcripts, action items
+                and contextual AI assistance into
+                one connected experience.
+
+            </p>
+
+            <div class="tags">
+
+                <span class="tag">UI/UX Design</span>
+                <span class="tag">Product Design</span>
+                <span class="tag">Enterprise SaaS</span>
+                <span class="tag">AI Interaction</span>
+                <span class="tag">Design System</span>
+                <span class="tag">Figma</span>
+
+            </div>
+
+            <div class="buttons">
+
+                <a href="#overview"
+                   class="btn btn-primary">
+
+                    Explore Case Study
+                    <i class="fa-solid fa-arrow-down"></i>
+
+                </a>
+
+                <a href="https://www.figma.com/design/2vIPgWFmIiCLp4xb41S8AG/Contexa?node-id=19-595&t=k1Z2gmhIZAXfRQFv-1"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn btn-secondary">
+
+                    <i class="fa-brands fa-figma"></i>
+
+                    View Figma Design
+
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="hero-visual">
+
+            <div class="hero-main-screen">
+
+                <button class="zoom"
+                        aria-label="Enlarge Contexa dashboard">
+
+                    <img src="Dashboard.png"
+                         alt="Contexa dashboard"
+                         fetchpriority="high">
+
+                </button>
+
+                <span class="hero-screen-label">
+                    Unified meeting workspace
+                </span>
+
+            </div>
+
+            <div class="hero-secondary-screens">
+
+                <div>
+
+                    <button class="zoom"
+                            aria-label="Enlarge meeting details">
+
+                        <img src="Meeting_Details.png"
+                             alt="Contexa meeting details">
+
+                    </button>
+
+                    <span class="hero-screen-label">
+                        Meeting intelligence
+                    </span>
+
+                </div>
+
+                <div>
+
+                    <button class="zoom"
+                            aria-label="Enlarge AI chat">
+
+                        <img src="AI_Chat.png"
+                             alt="Contexa AI assistant">
+
+                    </button>
+
+                    <span class="hero-screen-label">
+                        Contextual AI
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- PROJECT METADATA -->
+
+    <div class="project-meta">
+
+        <div class="meta-item">
+
+            <i class="fa-solid fa-layer-group"></i>
+
+            <div class="meta-label">Project Type</div>
+
+            <div class="meta-value">
+                Self-initiated Product Concept
+            </div>
+
+        </div>
+
+        <div class="meta-item">
+
+            <i class="fa-solid fa-desktop"></i>
+
+            <div class="meta-label">Platform</div>
+
+            <div class="meta-value">
+                Desktop / Web Application
+            </div>
+
+        </div>
+
+        <div class="meta-item">
+
+            <i class="fa-brands fa-figma"></i>
+
+            <div class="meta-label">Tools</div>
+
+            <div class="meta-value">
+                Figma
+            </div>
+
+        </div>
+
+        <div class="meta-item">
+
+            <i class="fa-solid fa-pen-ruler"></i>
+
+            <div class="meta-label">Scope</div>
+
+            <div class="meta-value">
+                UI/UX, User Flow & Design System
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+<!-- ==========================================
+     01 — OVERVIEW
+========================================== -->
+
+<section class="section container reveal"
+         id="overview">
+
+    <div class="eyebrow">
+        01 / Project Overview
+    </div>
+
+    <h2 class="section-title">
+        Meetings should create progress,
+        not more work.
+    </h2>
+
+    <p class="section-description">
+
+        Contexa explores how artificial intelligence
+        can help teams manage the information generated
+        during everyday meetings. The proposed workspace
+        connects conversations, decisions, responsibilities
+        and organizational knowledge in a single interface.
+
+        <br><br>
+
+        Instead of manually revisiting recordings,
+        searching through scattered notes or repeatedly
+        asking colleagues for updates, users can access
+        structured meeting information and retrieve
+        relevant context through search and AI-assisted
+        interaction.
+
+    </p>
+
+    <div class="card-grid">
+
+        <article class="info-card">
+
+            <div class="card-icon">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </div>
+
+            <h3>Meeting Intelligence</h3>
+
+            <p>
+                Transform meeting conversations into
+                structured summaries, key decisions
+                and important discussion points.
+            </p>
+
+        </article>
+
+        <article class="info-card">
+
+            <div class="card-icon">
+                <i class="fa-solid fa-list-check"></i>
+            </div>
+
+            <h3>Actionable Outcomes</h3>
+
+            <p>
+                Make follow-up responsibilities,
+                priorities and deadlines easier
+                to identify and manage.
+            </p>
+
+        </article>
+
+        <article class="info-card">
+
+            <div class="card-icon">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+
+            <h3>Searchable Knowledge</h3>
+
+            <p>
+                Retrieve previous conversations,
+                meeting information and relevant
+                decisions through a connected workspace.
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+     02 — PROBLEM
+========================================== -->
+
+<section class="section container reveal"
+         id="problem">
+
+    <div class="eyebrow">
+        02 / Problem Space
+    </div>
+
+    <h2 class="section-title">
+        Important information gets lost
+        after meetings.
+    </h2>
+
+    <p class="section-description">
+
+        Meetings generate valuable information,
+        but that information can become fragmented
+        across recordings, personal notes, messages
+        and task-management tools.
+
+        Contexa addresses three potential sources
+        of friction within this workflow.
+
+    </p>
+
+    <div class="card-grid">
+
+        <article class="info-card">
+
+            <span class="card-number">
+                PROBLEM 01
+            </span>
+
+            <h3>Information Fragmentation</h3>
+
+            <p>
+                Meeting decisions and discussions
+                can become distributed across
+                multiple documents, applications
+                and communication channels.
+            </p>
+
+        </article>
+
+        <article class="info-card">
+
+            <span class="card-number">
+                PROBLEM 02
+            </span>
+
+            <h3>Manual Follow-ups</h3>
+
+            <p>
+                Teams may need to manually extract
+                responsibilities, confirm deadlines
+                and revisit conversations to understand
+                what needs to happen next.
+            </p>
+
+        </article>
+
+        <article class="info-card">
+
+            <span class="card-number">
+                PROBLEM 03
+            </span>
+
+            <h3>Difficult Retrieval</h3>
+
+            <p>
+                Finding a specific decision within
+                a long recording or transcript
+                can interrupt work and create
+                unnecessary effort.
+            </p>
+
+        </article>
+
+    </div>
+
+    <div class="challenge">
+
+        <div class="challenge-label">
+            Design Challenge
+        </div>
+
+        <h3>
+
+            How might we help teams turn meeting
+            conversations into accessible,
+            actionable knowledge without introducing
+            additional complexity into their workflow?
+
+        </h3>
+
+    </div>
+
+    <div class="note">
+
+        <strong>Project context:</strong>
+
+        These problem statements represent the
+        conceptual starting point of the design.
+        They are not presented as findings from
+        formal interviews or quantitative research.
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+     03 — USERS AND GOALS
+========================================== -->
+
+<section class="section container reveal"
+         id="users">
+
+    <div class="eyebrow">
+        03 / Intended Users
+    </div>
+
+    <h2 class="section-title">
+        Designed for collaborative teams.
+    </h2>
+
+    <p class="section-description">
+
+        The concept focuses on professionals who
+        regularly participate in meetings and need
+        to retrieve information, coordinate work
+        and follow up on decisions.
+
+    </p>
+
+    <div class="card-grid">
+
+        <article class="info-card">
+
+            <div class="card-icon">
+                <i class="fa-solid fa-briefcase"></i>
+            </div>
+
+            <h3>Project Managers</h3>
+
+            <p>
+                Review decisions, monitor responsibilities
+                and maintain visibility into project
+                discussions and upcoming tasks.
+            </p>
+
+        </article>
+
+        <article class="info-card">
+
+            <div class="card-icon">
+                <i class="fa-solid fa-people-group"></i>
+            </div>
+
+            <h3>Cross-functional Teams</h3>
+
+            <p>
+                Access shared meeting context,
+                understand priorities and reduce
+                dependence on scattered individual notes.
+            </p>
+
+        </article>
+
+        <article class="info-card">
+
+            <div class="card-icon">
+                <i class="fa-solid fa-user-tie"></i>
+            </div>
+
+            <h3>Team Leads</h3>
+
+            <p>
+                Retrieve earlier decisions,
+                review discussion outcomes
+                and understand outstanding work.
+            </p>
+
+        </article>
+
+    </div>
+
+    <div class="note">
+
+        <strong>Design goal:</strong>
+
+        Create a clear enterprise SaaS experience
+        that prioritizes information retrieval,
+        meeting comprehension and task visibility
+        while keeping the interface approachable.
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+     04 — DESIGN APPROACH
+========================================== -->
+
+<section class="section container reveal"
+         id="approach">
+
+    <div class="eyebrow">
+        04 / Design Approach
+    </div>
+
+    <h2 class="section-title">
+        Clarity before feature density.
+    </h2>
+
+    <p class="section-description">
+
+        The visual and interaction design prioritizes
+        familiar navigation, generous whitespace,
+        structured information and consistent components.
+
+        The interface takes inspiration from the
+        document-oriented simplicity of modern
+        productivity and enterprise SaaS products.
+
+    </p>
+
+    <div class="card-grid">
+
+        <article class="info-card">
+
+            <span class="card-number">01</span>
+
+            <h3>Information Architecture</h3>
+
+            <p>
+                Organize the workspace around meetings,
+                summaries, transcripts, search and
+                follow-up responsibilities.
+            </p>
+
+        </article>
+
+        <article class="info-card">
+
+            <span class="card-number">02</span>
+
+            <h3>Core User Journeys</h3>
+
+            <p>
+                Establish a clear path from
+                authentication and workspace setup
+                to reviewing meeting information.
+            </p>
+
+        </article>
+
+        <article class="info-card">
+
+            <span class="card-number">03</span>
+
+            <h3>Visual Hierarchy</h3>
+
+            <p>
+                Separate primary information
+                from supporting details using
+                typography, spacing and layout.
+            </p>
+
+        </article>
+
+        <article class="info-card">
+
+            <span class="card-number">04</span>
+
+            <h3>Contextual AI</h3>
+
+            <p>
+                Position AI as a tool for understanding
+                existing meeting information rather
+                than as an unrelated experience.
+            </p>
+
+        </article>
+
+        <article class="info-card">
+
+            <span class="card-number">05</span>
+
+            <h3>Consistent Components</h3>
+
+            <p>
+                Establish reusable patterns for
+                navigation, cards, buttons,
+                tables and interaction states.
+            </p>
+
+        </article>
+
+        <article class="info-card">
+
+            <span class="card-number">06</span>
+
+            <h3>Edge-case Thinking</h3>
+
+            <p>
+                Consider how the interface should
+                communicate incomplete information,
+                unavailable content and recovery actions.
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+     05 — USER FLOW
+========================================== -->
+
+<section class="section container reveal"
+         id="user-flow">
+
+    <div class="eyebrow">
+        05 / Information Architecture
+    </div>
+
+    <h2 class="section-title">
+        A connected meeting workflow.
+    </h2>
+
+    <p class="section-description">
+
+        The proposed user journey separates initial
+        workspace setup from everyday meeting activities.
+        Once users enter the workspace, they can
+        navigate directly to meeting information,
+        AI assistance, search and action items.
+
+    </p>
+
+    <div class="journey">
+
+        <span class="journey-step">Discover</span>
+
+        <i class="fa-solid fa-arrow-right journey-arrow"></i>
+
+        <span class="journey-step">Authenticate</span>
+
+        <i class="fa-solid fa-arrow-right journey-arrow"></i>
+
+        <span class="journey-step">Connect Workspace</span>
+
+        <i class="fa-solid fa-arrow-right journey-arrow"></i>
+
+        <span class="journey-step">Review Meetings</span>
+
+        <i class="fa-solid fa-arrow-right journey-arrow"></i>
+
+        <span class="journey-step">Retrieve & Act</span>
+
+    </div>
+
+    <figure class="board">
+
+        <button class="zoom"
+                aria-label="Enlarge Contexa user flow">
+
+            <img src="User_Flow.png"
+                 alt="Contexa user flow diagram"
+                 loading="lazy">
+
+            <span class="zoom-icon">
+                <i class="fa-solid fa-expand"></i>
+            </span>
+
+        </button>
+
+        <figcaption>
+
+            <span>
+                User flow and navigation structure
+            </span>
+
+            <span>Click to enlarge</span>
+
+        </figcaption>
+
+    </figure>
+
+</section>
+
+<!-- ==========================================
+     06 — LANDING PAGE
+========================================== -->
+
+<section class="section container reveal"
+         id="landing">
+
+    <div class="eyebrow">
+        06 / Product Discovery
+    </div>
+
+    <h2 class="section-title">
+        Communicating value from the first interaction.
+    </h2>
+
+    <p class="section-description">
+
+        The landing page introduces Contexa through
+        a product-first marketing experience,
+        focusing on meeting productivity and
+        the value of connected organizational knowledge.
+
+    </p>
+
+    <div class="landing-showcase">
+
+        <figure class="board">
+
+            <button class="zoom"
+                    aria-label="Enlarge Contexa landing page">
+
+                <img src="Landing page.png"
+                     alt="Contexa complete landing page"
+                     loading="lazy">
+
+                <span class="zoom-icon">
+                    <i class="fa-solid fa-expand"></i>
+                </span>
+
+            </button>
+
+            <figcaption>
+
+                <span>01 / Landing Page</span>
+
+                <span>Click to enlarge</span>
+
+            </figcaption>
+
+        </figure>
+
+        <div>
+
+            <div class="decision">
+
+                <h3>Clear Value Proposition</h3>
+
+                <p>
+                    The headline communicates the
+                    intended product outcome before
+                    introducing individual features.
+                </p>
+
+            </div>
+
+            <div class="decision">
+
+                <h3>Product-led Communication</h3>
+
+                <p>
+                    Interface previews help visitors
+                    understand the proposed experience
+                    through visual examples.
+                </p>
+
+            </div>
+
+            <div class="decision">
+
+                <h3>Focused Calls to Action</h3>
+
+                <p>
+                    Primary and secondary actions
+                    establish a clear path from
+                    product discovery to onboarding.
+                </p>
+
+            </div>
+
+            <div class="decision">
+
+                <h3>Consistent Brand Language</h3>
+
+                <p>
+                    Purple accents, structured
+                    typography and restrained
+                    visual elements establish a
+                    recognizable SaaS identity.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+     07 — AUTHENTICATION AND ONBOARDING
+========================================== -->
+
+<section class="section container reveal"
+         id="onboarding">
+
+    <div class="eyebrow">
+        07 / Getting Started
+    </div>
+
+    <h2 class="section-title">
+        A focused entry into the workspace.
+    </h2>
+
+    <p class="section-description">
+
+        Authentication and workspace configuration
+        are treated as separate stages to make the
+        onboarding experience easier to understand.
+
+        Users first establish their identity and
+        then connect their preferred meeting platforms.
+
+    </p>
+
+    <div class="gallery">
+
+        <figure class="screen-card">
+
+            <span class="screen-number">
+                02 / AUTHENTICATION
+            </span>
+
+            <button class="zoom"
+                    aria-label="Enlarge authentication screen">
+
+                <img src="Authentication.png"
+                     alt="Contexa authentication screen"
+                     loading="lazy">
+
+                <span class="zoom-icon">
+                    <i class="fa-solid fa-expand"></i>
+                </span>
+
+            </button>
+
+            <figcaption>
+
+                <h3>Authentication</h3>
+
+                <p>
+                    A focused sign-in experience with
+                    familiar authentication options
+                    and a concise introduction to
+                    the product's benefits.
+                </p>
+
+            </figcaption>
+
+        </figure>
+
+        <figure class="screen-card">
+
+            <span class="screen-number">
+                07 / WORKSPACE ONBOARDING
+            </span>
+
+            <button class="zoom"
+                    aria-label="Enlarge workspace onboarding">
+
+                <img src="Workspace_Onboarding.png"
+                     alt="Contexa workspace onboarding"
+                     loading="lazy">
+
+                <span class="zoom-icon">
+                    <i class="fa-solid fa-expand"></i>
+                </span>
+
+            </button>
+
+            <figcaption>
+
+                <h3>Workspace Onboarding</h3>
+
+                <p>
+                    A dedicated configuration stage
+                    for proposed meeting-platform
+                    connections, including Zoom,
+                    Google Meet and Microsoft Teams.
+                </p>
+
+            </figcaption>
+
+        </figure>
+
+    </div>
+
+    <div class="note">
+
+        <strong>UX decision:</strong>
+
+        Separating account authentication from
+        integration setup helps distinguish
+        identity-related actions from workspace
+        configuration.
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+     08 — CORE EXPERIENCE
+========================================== -->
+
+<section class="section container reveal"
+         id="experience">
+
+    <div class="eyebrow">
+        08 / Core Product Experience
+    </div>
+
+    <h2 class="section-title">
+        From conversations to meaningful outcomes.
+    </h2>
+
+    <p class="section-description">
+
+        The core workspace is organized around
+        three important activities: understanding
+        meetings, retrieving information and
+        managing follow-up responsibilities.
+
+    </p>
+
+    <!-- DASHBOARD -->
+
+    <article class="feature-block">
+
+        <div class="feature-image">
+
+            <button class="zoom"
+                    aria-label="Enlarge dashboard">
+
+                <img src="Dashboard.png"
+                     alt="Contexa dashboard"
+                     loading="lazy">
+
+                <span class="zoom-icon">
+                    <i class="fa-solid fa-expand"></i>
+                </span>
+
+            </button>
+
+        </div>
+
+        <div class="feature-content">
+
+            <span class="tag">01 / Daily Overview</span>
+
+            <h3>
+                A dashboard that prioritizes what matters.
+            </h3>
+
+            <p>
+                The dashboard presents upcoming meetings,
+                AI-generated summaries and action items
+                without relying on unnecessary
+                analytics or visual complexity.
+            </p>
+
+            <div class="feature-list">
+
+                <div class="feature-point">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <div>
+
+                        <strong>Meeting Visibility</strong>
+
+                        <p>
+                            Understand the day's
+                            scheduled conversations.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="feature-point">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <div>
+
+                        <strong>Summary-first Information</strong>
+
+                        <p>
+                            Review important meeting
+                            context at a glance.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="feature-point">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <div>
+
+                        <strong>Follow-up Awareness</strong>
+
+                        <p>
+                            Identify pending responsibilities
+                            and their priorities.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </article>
+
+    <!-- MEETING DETAILS -->
+
+    <article class="feature-block reverse">
+
+        <div class="feature-image">
+
+            <button class="zoom"
+                    aria-label="Enlarge meeting details">
+
+                <img src="Meeting_Details.png"
+                     alt="Contexa meeting details workspace"
+                     loading="lazy">
+
+                <span class="zoom-icon">
+                    <i class="fa-solid fa-expand"></i>
+                </span>
+
+            </button>
+
+        </div>
+
+        <div class="feature-content">
+
+            <span class="tag">02 / Meeting Intelligence</span>
+
+            <h3>
+                Understand the outcome,
+                not just the conversation.
+            </h3>
+
+            <p>
+                The meeting details screen brings
+                structured summaries, participants,
+                key decisions and follow-up actions
+                into a single document-oriented view.
+            </p>
+
+            <div class="feature-list">
+
+                <div class="feature-point">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <div>
+
+                        <strong>Structured Summaries</strong>
+
+                        <p>
+                            Separate the main discussion
+                            from supporting information.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="feature-point">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <div>
+
+                        <strong>Key Decisions</strong>
+
+                        <p>
+                            Give important meeting
+                            outcomes dedicated visibility.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="feature-point">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <div>
+
+                        <strong>Contextual Assistance</strong>
+
+                        <p>
+                            Provide suggested questions
+                            related to the current meeting.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </article>
+
+    <!-- AI CHAT -->
+
+    <article class="feature-block">
+
+        <div class="feature-image">
+
+            <button class="zoom"
+                    aria-label="Enlarge AI chat screen">
+
+                <img src="AI_Chat.png"
+                     alt="Contexa AI chat assistant"
+                     loading="lazy">
+
+                <span class="zoom-icon">
+                    <i class="fa-solid fa-expand"></i>
+                </span>
+
+            </button>
+
+        </div>
+
+        <div class="feature-content">
+
+            <span class="tag">03 / Conversational AI</span>
+
+            <h3>
+                Ask questions instead of searching manually.
+            </h3>
+
+            <p>
+                The AI chat concept enables users
+                to ask natural-language questions
+                about previous meetings and receive
+                structured, contextual responses.
+            </p>
+
+            <div class="feature-list">
+
+                <div class="feature-point">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <div>
+
+                        <strong>Natural-language Interaction</strong>
+
+                        <p>
+                            Use familiar conversational
+                            queries to retrieve information.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="feature-point">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <div>
+
+                        <strong>Scannable AI Responses</strong>
+
+                        <p>
+                            Organize answers into overview,
+                            decisions, planned work and risks.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="feature-point">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <div>
+
+                        <strong>Suggested Follow-ups</strong>
+
+                        <p>
+                            Help users discover useful
+                            questions and continue
+                            their investigation.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </article>
+
+    <!-- SEARCH -->
+
+    <article class="feature-block reverse">
+
+        <div class="feature-image">
+
+            <button class="zoom"
+                    aria-label="Enlarge universal search">
+
+                <img src="Search.png"
+                     alt="Contexa universal search"
+                     loading="lazy">
+
+                <span class="zoom-icon">
+                    <i class="fa-solid fa-expand"></i>
+                </span>
+
+            </button>
+
+        </div>
+
+        <div class="feature-content">
+
+            <span class="tag">04 / Knowledge Retrieval</span>
+
+            <h3>
+                Make previous conversations discoverable.
+            </h3>
+
+            <p>
+                Universal search provides a
+                centralized entry point for
+                retrieving relevant meeting
+                information and related content.
+            </p>
+
+            <div class="feature-list">
+
+                <div class="feature-point">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <div>
+
+                        <strong>Centralized Search</strong>
+
+                        <p>
+                            Reduce the need to navigate
+                            between multiple sections.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="feature-point">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <div>
+
+                        <strong>Structured Results</strong>
+
+                        <p>
+                            Present relevant information
+                            through recognizable result patterns.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="feature-point">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <div>
+
+                        <strong>Context Preservation</strong>
+
+                        <p>
+                            Help users understand the
+                            relationship between a result
+                            and its original meeting.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </article>
+
+    <!-- TRANSCRIPT -->
+
+    <article class="feature-block">
+
+        <div class="feature-image">
+
+            <button class="zoom"
+                    aria-label="Enlarge meeting transcript">
+
+                <img src="Meeting_Transcript.png"
+                     alt="Contexa meeting transcript"
+                     loading="lazy">
+
+                <span class="zoom-icon">
+                    <i class="fa-solid fa-expand"></i>
+                </span>
+
+            </button>
+
+        </div>
+
+        <div class="feature-content">
+
+            <span class="tag">05 / Conversation Context</span>
+
+            <h3>
+                Revisit the original discussion.
+            </h3>
+
+            <p>
+                The transcript experience provides
+                a more detailed view of meeting
+                conversations, complementing the
+                summarized information.
+            </p>
+
+            <div class="feature-list">
+
+                <div class="feature-point">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <div>
+
+                        <strong>Speaker Identification</strong>
+
+                        <p>
+                            Distinguish individual
+                            contributions within the discussion.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="feature-point">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <div>
+
+                        <strong>Conversation Structure</strong>
+
+                        <p>
+                            Present transcript content
+                            in a readable sequence.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="feature-point">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <div>
+
+                        <strong>Supporting Context</strong>
+
+                        <p>
+                            Allow users to refer back
+                            to detailed meeting information
+                            when summaries are insufficient.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </article>
+
+    <!-- ACTION ITEMS -->
+
+    <article class="feature-block reverse">
+
+        <div class="feature-image">
+
+            <button class="zoom"
+                    aria-label="Enlarge action items">
+
+                <img src="Action_Items.png"
+                     alt="Contexa action items workspace"
+                     loading="lazy">
+
+                <span class="zoom-icon">
+                    <i class="fa-solid fa-expand"></i>
+                </span>
+
+            </button>
+
+        </div>
+
+        <div class="feature-content">
+
+            <span class="tag">06 / Follow-up Management</span>
+
+            <h3>
+                Turn decisions into visible responsibilities.
+            </h3>
+
+            <p>
+                The action items workspace brings
+                meeting-related tasks into a
+                dedicated view, helping users
+                understand what requires attention.
+            </p>
+
+            <div class="feature-list">
+
+                <div class="feature-point">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <div>
+
+                        <strong>Task Organization</strong>
+
+                        <p>
+                            Present follow-up work
+                            in a consistent table structure.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="feature-point">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <div>
+
+                        <strong>Priority Visibility</strong>
+
+                        <p>
+                            Differentiate high, medium
+                            and low priority responsibilities.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="feature-point">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <div>
+
+                        <strong>Progress Awareness</strong>
+
+                        <p>
+                            Make task-related information
+                            and completion states easier
+                            to scan.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </article>
+
+</section>
+
+<!-- ==========================================
+     09 — KEY UX DECISIONS
+========================================== -->
+
+<section class="section container reveal"
+         id="decisions">
+
+    <div class="eyebrow">
+        09 / Design Rationale
+    </div>
+
+    <h2 class="section-title">
+        Intentional decisions behind the interface.
+    </h2>
+
+    <p class="section-description">
+
+        The design balances enterprise functionality
+        with simplicity. Each major interface decision
+        is intended to support a specific user need.
+
+    </p>
+
+    <div class="card-grid two">
+
+        <article class="info-card">
+
+            <span class="card-number">DECISION 01</span>
+
+            <h3>Persistent Navigation</h3>
+
+            <p>
+                A consistent sidebar provides recognizable
+                access to the dashboard, meetings,
+                AI chat and search, reducing the need
+                to remember navigation paths.
+            </p>
+
+        </article>
+
+        <article class="info-card">
+
+            <span class="card-number">DECISION 02</span>
+
+            <h3>Summary-first Hierarchy</h3>
+
+            <p>
+                Important outcomes appear before
+                detailed meeting content, allowing
+                users to choose how deeply they
+                want to explore a conversation.
+            </p>
+
+        </article>
+
+        <article class="info-card">
+
+            <span class="card-number">DECISION 03</span>
+
+            <h3>AI as a Supporting Layer</h3>
+
+            <p>
+                AI assistance complements structured
+                meeting information rather than
+                replacing conventional navigation,
+                search and transcript access.
+            </p>
+
+        </article>
+
+        <article class="info-card">
+
+            <span class="card-number">DECISION 04</span>
+
+            <h3>Tables for Structured Information</h3>
+
+            <p>
+                Meeting lists and action items use
+                familiar table patterns to support
+                comparison, scanning and organization.
+            </p>
+
+        </article>
+
+        <article class="info-card">
+
+            <span class="card-number">DECISION 05</span>
+
+            <h3>Semantic Priority Indicators</h3>
+
+            <p>
+                Consistent colors and text labels
+                distinguish task priorities and
+                provide supporting visual cues
+                without relying exclusively on color.
+            </p>
+
+        </article>
+
+        <article class="info-card">
+
+            <span class="card-number">DECISION 06</span>
+
+            <h3>Restrained Visual Language</h3>
+
+            <p>
+                Neutral backgrounds, clear typography
+                and selective purple accents maintain
+                focus on meeting content and
+                important actions.
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+     10 — COMPLETE SCREEN GALLERY
+========================================== -->
+
+<section class="section container reveal"
+         id="screens">
+
+    <div class="eyebrow">
+        10 / Interface Showcase
+    </div>
+
+    <h2 class="section-title">
+        The complete Contexa experience.
+    </h2>
+
+    <p class="section-description">
+
+        Ten high-fidelity interface screens covering
+        product discovery, authentication,
+        workspace configuration, meeting management,
+        AI assistance and knowledge retrieval.
+
+        Select any image to explore the
+        interface in greater detail.
+
+    </p>
+
+    <div class="gallery">
+
+        <!-- SCREEN 01 -->
+
+        <figure class="screen-card">
+
+            <span class="screen-number">
+                SCREEN 01
+            </span>
+
+            <button class="zoom"
+                    aria-label="Enlarge landing page">
+
+                <img src="Landing page.png"
+                     alt="Contexa landing page"
+                     loading="lazy">
+
+                <span class="zoom-icon">
+                    <i class="fa-solid fa-expand"></i>
+                </span>
+
+            </button>
+
+            <figcaption>
+
+                <h3>Landing Page</h3>
+
+                <p>
+                    Product introduction, core benefits,
+                    interface previews and entry points
+                    into the proposed experience.
+                </p>
+
+            </figcaption>
+
+        </figure>
+
+        <!-- SCREEN 02 -->
+
+        <figure class="screen-card">
+
+            <span class="screen-number">
+                SCREEN 02
+            </span>
+
+            <button class="zoom"
+                    aria-label="Enlarge authentication">
+
+                <img src="Authentication.png"
+                     alt="Contexa authentication"
+                     loading="lazy">
+
+                <span class="zoom-icon">
+                    <i class="fa-solid fa-expand"></i>
+                </span>
+
+            </button>
+
+            <figcaption>
+
+                <h3>Authentication</h3>
+
+                <p>
+                    A clear sign-in interface
+                    with familiar account access options.
+                </p>
+
+            </figcaption>
+
+        </figure>
+
+        <!-- SCREEN 03 -->
+
+        <figure class="screen-card">
+
+            <span class="screen-number">
+                SCREEN 03
+            </span>
+
+            <button class="zoom"
+                    aria-label="Enlarge dashboard">
+
+                <img src="Dashboard.png"
+                     alt="Contexa dashboard"
+                     loading="lazy">
+
+                <span class="zoom-icon">
+                    <i class="fa-solid fa-expand"></i>
+                </span>
+
+            </button>
+
+            <figcaption>
+
+                <h3>Dashboard</h3>
+
+                <p>
+                    A centralized overview of
+                    meetings, summaries and action items.
+                </p>
+
+            </figcaption>
+
+        </figure>
+
+        <!-- SCREEN 04 -->
+
+        <figure class="screen-card">
+
+            <span class="screen-number">
+                SCREEN 04
+            </span>
+
+            <button class="zoom"
+                    aria-label="Enlarge meeting details">
+
+                <img src="Meeting_Details.png"
+                     alt="Contexa meeting details"
+                     loading="lazy">
+
+                <span class="zoom-icon">
+                    <i class="fa-solid fa-expand"></i>
+                </span>
+
+            </button>
+
+            <figcaption>
+
+                <h3>Meeting Details</h3>
+
+                <p>
+                    Structured meeting summaries,
+                    decisions, participants and
+                    follow-up responsibilities.
+                </p>
+
+            </figcaption>
+
+        </figure>
+
+        <!-- SCREEN 05 -->
+
+        <figure class="screen-card">
+
+            <span class="screen-number">
+                SCREEN 05
+            </span>
+
+            <button class="zoom"
+                    aria-label="Enlarge AI chat">
+
+                <img src="AI_Chat.png"
+                     alt="Contexa AI chat"
+                     loading="lazy">
+
+                <span class="zoom-icon">
+                    <i class="fa-solid fa-expand"></i>
+                </span>
+
+            </button>
+
+            <figcaption>
+
+                <h3>AI Chat</h3>
+
+                <p>
+                    Conversational access to
+                    meeting knowledge through
+                    structured AI responses.
+                </p>
+
+            </figcaption>
+
+        </figure>
+
+        <!-- SCREEN 06 -->
+
+        <figure class="screen-card">
+
+            <span class="screen-number">
+                SCREEN 06
+            </span>
+
+            <button class="zoom"
+                    aria-label="Enlarge search">
+
+                <img src="Search.png"
+                     alt="Contexa search interface"
+                     loading="lazy">
+
+                <span class="zoom-icon">
+                    <i class="fa-solid fa-expand"></i>
+                </span>
+
+            </button>
+
+            <figcaption>
+
+                <h3>Universal Search</h3>
+
+                <p>
+                    Centralized discovery of
+                    relevant meeting information
+                    and associated content.
+                </p>
+
+            </figcaption>
+
+        </figure>
+
+        <!-- SCREEN 07 -->
+
+        <figure class="screen-card">
+
+            <span class="screen-number">
+                SCREEN 07
+            </span>
+
+            <button class="zoom"
+                    aria-label="Enlarge workspace onboarding">
+
+                <img src="Workspace_Onboarding.png"
+                     alt="Contexa workspace onboarding"
+                     loading="lazy">
+
+                <span class="zoom-icon">
+                    <i class="fa-solid fa-expand"></i>
+                </span>
+
+            </button>
+
+            <figcaption>
+
+                <h3>Workspace Onboarding</h3>
+
+                <p>
+                    A dedicated setup experience
+                    for configuring proposed
+                    meeting-platform integrations.
+                </p>
+
+            </figcaption>
+
+        </figure>
+
+        <!-- SCREEN 08 -->
+
+        <figure class="screen-card">
+
+            <span class="screen-number">
+                SCREEN 08
+            </span>
+
+            <button class="zoom"
+                    aria-label="Enlarge meetings list">
+
+                <img src="Meetings_List.png"
+                     alt="Contexa meetings list"
+                     loading="lazy">
+
+                <span class="zoom-icon">
+                    <i class="fa-solid fa-expand"></i>
+                </span>
+
+            </button>
+
+            <figcaption>
+
+                <h3>Meetings List</h3>
+
+                <p>
+                    An organized collection of
+                    meetings presented through
+                    a consistent enterprise table layout.
+                </p>
+
+            </figcaption>
+
+        </figure>
+
+        <!-- SCREEN 09 -->
+
+        <figure class="screen-card">
+
+            <span class="screen-number">
+                SCREEN 09
+            </span>
+
+            <button class="zoom"
+                    aria-label="Enlarge meeting transcript">
+
+                <img src="Meeting_Transcript.png"
+                     alt="Contexa meeting transcript"
+                     loading="lazy">
+
+                <span class="zoom-icon">
+                    <i class="fa-solid fa-expand"></i>
+                </span>
+
+            </button>
+
+            <figcaption>
+
+                <h3>Meeting Transcript</h3>
+
+                <p>
+                    A readable view of meeting
+                    conversations that preserves
+                    supporting discussion context.
+                </p>
+
+            </figcaption>
+
+        </figure>
+
+        <!-- SCREEN 10 -->
+
+        <figure class="screen-card">
+
+            <span class="screen-number">
+                SCREEN 10
+            </span>
+
+            <button class="zoom"
+                    aria-label="Enlarge action items">
+
+                <img src="Action_Items.png"
+                     alt="Contexa action items"
+                     loading="lazy">
+
+                <span class="zoom-icon">
+                    <i class="fa-solid fa-expand"></i>
+                </span>
+
+            </button>
+
+            <figcaption>
+
+                <h3>Action Items</h3>
+
+                <p>
+                    A dedicated workspace for
+                    meeting-related tasks,
+                    priorities and progress visibility.
+                </p>
+
+            </figcaption>
+
+        </figure>
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+     11 — DESIGN SYSTEM
+========================================== -->
+
+<section class="section container reveal"
+         id="design-system">
+
+    <div class="eyebrow">
+        11 / Visual Language
+    </div>
+
+    <h2 class="section-title">
+        A consistent and scalable design system.
+    </h2>
+
+    <p class="section-description">
+
+        Contexa uses a minimal enterprise design
+        language that emphasizes readability,
+        recognizable interaction patterns
+        and consistent visual hierarchy.
+
+        The design system documents the foundational
+        visual choices and reusable interface patterns
+        supporting the product concept.
+
+    </p>
+
+    <figure class="board">
+
+        <button class="zoom"
+                aria-label="Enlarge Contexa design system">
+
+            <img src="Design_System.png"
+                 alt="Contexa design system documentation"
+                 loading="lazy">
+
+            <span class="zoom-icon">
+                <i class="fa-solid fa-expand"></i>
+            </span>
+
+        </button>
+
+        <figcaption>
+
+            <span>
+                Color, typography, components
+                and interface patterns
+            </span>
+
+            <span>Click to enlarge</span>
+
+        </figcaption>
+
+    </figure>
+
+    <div class="card-grid"
+         style="margin-top:30px;">
+
+        <article class="info-card">
+
+            <div class="card-icon">
+                <i class="fa-solid fa-palette"></i>
+            </div>
+
+            <h3>Color System</h3>
+
+            <p>
+                Purple establishes primary interaction
+                emphasis, while neutral surfaces
+                support content-focused layouts.
+                Semantic colors communicate
+                priorities and interface states.
+            </p>
+
+        </article>
+
+        <article class="info-card">
+
+            <div class="card-icon">
+                <i class="fa-solid fa-font"></i>
+            </div>
+
+            <h3>Typography</h3>
+
+            <p>
+                A structured typographic hierarchy
+                differentiates page titles, section
+                headings, body content and supporting
+                metadata across the workspace.
+            </p>
+
+        </article>
+
+        <article class="info-card">
+
+            <div class="card-icon">
+                <i class="fa-solid fa-shapes"></i>
+            </div>
+
+            <h3>Reusable Patterns</h3>
+
+            <p>
+                Consistent buttons, navigation,
+                cards, badges and table patterns
+                establish a coherent visual
+                foundation across screens.
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+     12 — EDGE CASES AND EVALUATION
+========================================== -->
+
+<section class="section container reveal"
+         id="evaluation">
+
+    <div class="eyebrow">
+        12 / Interaction Reliability
+    </div>
+
+    <h2 class="section-title">
+        Designing beyond the ideal user journey.
+    </h2>
+
+    <p class="section-description">
+
+        A meeting workspace needs to communicate
+        more than successful outcomes.
+
+        Missing information, processing delays
+        and unsuccessful interactions require
+        clear feedback so users understand
+        what happened and what they can do next.
+
+    </p>
+
+    <figure class="board">
+
+        <button class="zoom"
+                aria-label="Enlarge edge cases documentation">
+
+            <img src="Edge_Cases.png"
+                 alt="Contexa edge cases and feedback states"
+                 loading="lazy">
+
+            <span class="zoom-icon">
+                <i class="fa-solid fa-expand"></i>
+            </span>
+
+        </button>
+
+        <figcaption>
+
+            <span>
+                Edge cases and interface feedback states
+            </span>
+
+            <span>Click to enlarge</span>
+
+        </figcaption>
+
+    </figure>
+
+    <h3 style="font-size:28px;margin:45px 0 20px;">
+
+        Scenario-based evaluation considerations
+
+    </h3>
+
+    <p class="section-description">
+
+        The following scenarios outline potential
+        usability risks and areas to validate
+        during future product testing.
+
+    </p>
+
+    <div class="evaluation-grid">
+
+        <article class="evaluation-card">
+
+            <span class="evaluation-label">
+                SCENARIO 01
+            </span>
+
+            <h3>First-time Workspace Setup</h3>
+
+            <p>
+                A new user signs in and attempts
+                to connect a meeting platform.
+            </p>
+
+            <div class="eval-divider"></div>
+
+            <div class="eval-heading">
+                Potential Risk
+            </div>
+
+            <p>
+                Users may be uncertain about
+                the difference between signing in
+                and granting integration access.
+            </p>
+
+            <div class="eval-divider"></div>
+
+            <div class="eval-heading">
+                Design Consideration
+            </div>
+
+            <p>
+                Separate authentication and
+                workspace setup into distinct,
+                understandable stages.
+            </p>
+
+        </article>
+
+        <article class="evaluation-card">
+
+            <span class="evaluation-label">
+                SCENARIO 02
+            </span>
+
+            <h3>Retrieving a Previous Decision</h3>
+
+            <p>
+                A returning user needs to
+                find an important decision
+                from an earlier meeting.
+            </p>
+
+            <div class="eval-divider"></div>
+
+            <div class="eval-heading">
+                Potential Risk
+            </div>
+
+            <p>
+                Relevant information may be
+                difficult to identify within
+                lengthy conversations.
+            </p>
+
+            <div class="eval-divider"></div>
+
+            <div class="eval-heading">
+                Design Consideration
+            </div>
+
+            <p>
+                Provide structured summaries,
+                universal search and contextual
+                AI assistance as complementary paths.
+            </p>
+
+        </article>
+
+        <article class="evaluation-card">
+
+            <span class="evaluation-label">
+                SCENARIO 03
+            </span>
+
+            <h3>Reviewing an AI-generated Answer</h3>
+
+            <p>
+                A team member asks the assistant
+                to summarize a previous discussion.
+            </p>
+
+            <div class="eval-divider"></div>
+
+            <div class="eval-heading">
+                Potential Risk
+            </div>
+
+            <p>
+                Users may interpret an AI-generated
+                response as complete or fully accurate
+                without checking its original context.
+            </p>
+
+            <div class="eval-divider"></div>
+
+            <div class="eval-heading">
+                Design Consideration
+            </div>
+
+            <p>
+                Maintain access to meeting details
+                and transcripts, communicate AI
+                limitations and explore stronger
+                source references in future iterations.
+            </p>
+
+        </article>
+
+    </div>
+
+    <div class="note">
+
+        <strong>Evaluation scope:</strong>
+
+        These scenarios are design-review considerations,
+        not results from completed participant-based
+        usability testing. The interface represents
+        a high-fidelity product concept rather than
+        a deployed AI application.
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+     13 — OUTCOME
+========================================== -->
+
+<section class="section container reveal"
+         id="outcome">
+
+    <div class="eyebrow">
+        13 / Project Outcome
+    </div>
+
+    <h2 class="section-title">
+        A unified concept for meeting intelligence.
+    </h2>
+
+    <p class="section-description">
+
+        Contexa brings meeting documentation,
+        AI-assisted information retrieval and
+        follow-up management into a cohesive
+        enterprise workspace concept.
+
+        The resulting design demonstrates how
+        these activities can share a consistent
+        visual language and navigation structure.
+
+    </p>
+
+    <div class="card-grid">
+
+        <article class="info-card">
+
+            <div class="card-icon">
+                <i class="fa-solid fa-desktop"></i>
+            </div>
+
+            <h3>10 Interface Screens</h3>
+
+            <p>
+                High-fidelity desktop interfaces
+                covering the main product journeys
+                and core workspace activities.
+            </p>
+
+        </article>
+
+        <article class="info-card">
+
+            <div class="card-icon">
+                <i class="fa-solid fa-sitemap"></i>
+            </div>
+
+            <h3>3 Documentation Boards</h3>
+
+            <p>
+                User flow, design system and
+                edge-case documentation supporting
+                the interface design.
+            </p>
+
+        </article>
+
+        <article class="info-card">
+
+            <div class="card-icon">
+                <i class="fa-solid fa-layer-group"></i>
+            </div>
+
+            <h3>Connected Experience</h3>
+
+            <p>
+                A consistent product concept
+                connecting meeting discovery,
+                comprehension, retrieval and
+                follow-up management.
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+     14 — REFLECTION
+========================================== -->
+
+<section class="section container reveal"
+         id="reflection">
+
+    <div class="eyebrow">
+        14 / Reflection
+    </div>
+
+    <h2 class="section-title">
+        What I learned from designing Contexa.
+    </h2>
+
+    <p class="section-description">
+
+        Designing Contexa strengthened my
+        understanding of enterprise SaaS products,
+        AI-assisted interactions, information
+        architecture and the importance of
+        maintaining consistency across
+        complex desktop interfaces.
+
+    </p>
+
+    <div class="card-grid two">
+
+        <article class="info-card">
+
+            <span class="card-number">
+                KEY LEARNING
+            </span>
+
+            <h3>Complexity requires structure.</h3>
+
+            <p>
+                A product containing meetings,
+                transcripts, summaries and tasks
+                requires a strong information hierarchy.
+                Visual simplicity depends on
+                thoughtful organization rather
+                than merely removing content.
+            </p>
+
+        </article>
+
+        <article class="info-card">
+
+            <span class="card-number">
+                KEY LEARNING
+            </span>
+
+            <h3>AI needs a meaningful purpose.</h3>
+
+            <p>
+                AI interactions become more
+                understandable when they support
+                an existing user goal, such as
+                retrieving a decision or
+                understanding a previous conversation.
+            </p>
+
+        </article>
+
+        <article class="info-card">
+
+            <span class="card-number">
+                FUTURE IMPROVEMENT
+            </span>
+
+            <h3>Validate the core workflows.</h3>
+
+            <p>
+                Conduct task-based usability sessions
+                with intended users to evaluate
+                onboarding, information retrieval
+                and action-item management.
+            </p>
+
+        </article>
+
+        <article class="info-card">
+
+            <span class="card-number">
+                FUTURE IMPROVEMENT
+            </span>
+
+            <h3>Strengthen trust and accessibility.</h3>
+
+            <p>
+                Explore transcript-linked AI citations,
+                permission management, meeting privacy,
+                keyboard navigation and accessibility
+                checks in future design iterations.
+            </p>
+
+        </article>
+
+    </div>
+
+    <div class="challenge">
+
+        <div class="challenge-label">
+            Final Reflection
+        </div>
+
+        <h3>
+
+            The most meaningful part of Contexa
+            was exploring how a complex,
+            information-heavy product could
+            remain clear, purposeful and
+            approachable.
+
+        </h3>
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+     15 — FIGMA DESIGN
+========================================== -->
+
+<section class="section container reveal"
+         id="prototype">
+
+    <div class="prototype-panel">
+
+        <div class="prototype-icon">
+            <i class="fa-brands fa-figma"></i>
+        </div>
+
+        <div class="eyebrow">
+            15 / Explore the Design
+        </div>
+
+        <h2 class="section-title">
+            Take a closer look at Contexa.
+        </h2>
+
+        <p class="section-description">
+
+            Explore the original Figma workspace
+            containing the high-fidelity interfaces,
+            user flow, design system and
+            edge-case documentation.
+
+        </p>
+
+        <div class="buttons">
+
+            <a href="https://www.figma.com/design/2vIPgWFmIiCLp4xb41S8AG/Contexa?node-id=19-595&t=k1Z2gmhIZAXfRQFv-1"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-primary">
+
+                <i class="fa-brands fa-figma"></i>
+
+                Open Contexa in Figma
+
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+            </a>
+
+            <a href="#screens"
+               class="btn btn-secondary">
+
+                View All Screens
+
+                <i class="fa-solid fa-arrow-up"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- ==========================================
+     FOOTER
+========================================== -->
+
+<footer>
+
+    <h2>Thank you for exploring Contexa.</h2>
+
+    <p>
+        A product design exploration of AI,
+        collaboration and connected knowledge.
+    </p>
+
+    <div class="buttons">
+
+        <a href="index.html"
+           class="btn btn-primary">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Back to Portfolio
+
+        </a>
+
+        <a href="#overview"
+           class="btn btn-secondary">
+
+            Back to Overview
+
+            <i class="fa-solid fa-arrow-up"></i>
+
+        </a>
+
+    </div>
+
+    <div class="footer-credit">
+
+        Designed by Kaviya Alagu V
+
+        <br>
+
+        Contexa — Product Design Case Study
+
+    </div>
+
+</footer>
+
+<!-- ==========================================
+     IMAGE LIGHTBOX
+========================================== -->
+
+<dialog class="lightbox"
+        id="lightbox"
+        aria-labelledby="lightboxTitle">
+
+    <div class="lightbox-header">
+
+        <h3 id="lightboxTitle">
+            Interface Preview
+        </h3>
+
+        <div class="lightbox-controls">
+
+            <button class="lightbox-control"
+                    id="previousImage"
+                    aria-label="Previous image">
+
+                <i class="fa-solid fa-chevron-left"></i>
+
+            </button>
+
+            <button class="lightbox-control"
+                    id="nextImage"
+                    aria-label="Next image">
+
+                <i class="fa-solid fa-chevron-right"></i>
+
+            </button>
+
+            <button class="lightbox-control"
+                    id="toggleZoom"
+                    aria-label="Toggle image enlargement">
+
+                <i class="fa-solid fa-magnifying-glass-plus"></i>
+
+                Zoom
+
+            </button>
+
+            <button class="close-lightbox"
+                    id="closeLightbox">
+
+                Close
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <img id="lightboxImage" alt="">
+
+</dialog>
+
+<script>
+
+/* ==========================================
+   SCROLL PROGRESS
+========================================== */
+
+const progressBar =
+    document.getElementById("progressBar");
+
+function updateProgress() {
+
+    const scrollTop =
+        document.documentElement.scrollTop;
+
+    const height =
+        document.documentElement.scrollHeight -
+        document.documentElement.clientHeight;
+
+    const progress =
+        height > 0 ? (scrollTop / height) * 100 : 0;
+
+    progressBar.style.width =
+        Math.min(100, Math.max(0, progress)) + "%";
+
+}
+
+window.addEventListener(
+    "scroll",
+    updateProgress,
+    { passive: true }
+);
+
+window.addEventListener(
+    "resize",
+    updateProgress
+);
+
+window.addEventListener(
+    "load",
+    updateProgress
+);
+
+updateProgress();
+
+/* ==========================================
+   CURSOR GLOW
+========================================== */
+
+const glow =
+    document.querySelector(".glow");
+
+if (
+    window.matchMedia(
+        "(hover: hover) and (pointer: fine)"
+    ).matches &&
+    !window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches
+) {
+
+    document.addEventListener(
+        "mousemove",
+        event => {
+
+            glow.style.left =
+                event.clientX + "px";
+
+            glow.style.top =
+                event.clientY + "px";
+
+            glow.style.opacity = "1";
+
+        },
+        { passive: true }
+    );
+
+    document.addEventListener(
+        "mouseleave",
+        () => {
+
+            glow.style.opacity = "0";
+
+        }
+    );
+
+}
+
+/* ==========================================
+   MOBILE NAVIGATION
+========================================== */
+
+const menuToggle =
+    document.getElementById("menuToggle");
+
+const navLinks =
+    document.getElementById("navLinks");
+
+function closeMenu() {
+
+    navLinks.classList.remove("show");
+
+    menuToggle.setAttribute(
+        "aria-expanded",
+        "false"
+    );
+
+    menuToggle.setAttribute(
+        "aria-label",
+        "Open navigation"
+    );
+
+    menuToggle.querySelector("i").className =
+        "fa-solid fa-bars";
+
+}
+
+menuToggle.addEventListener("click", () => {
+
+    const isOpen =
+        navLinks.classList.toggle("show");
+
+    menuToggle.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+    );
+
+    menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation" : "Open navigation"
+    );
+
+    menuToggle.querySelector("i").className =
+        isOpen
+        ? "fa-solid fa-xmark"
+        : "fa-solid fa-bars";
+
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+
+    link.addEventListener("click", closeMenu);
+
+});
+
+document.addEventListener("click", event => {
+
+    if (
+        !navLinks.contains(event.target) &&
+        !menuToggle.contains(event.target)
+    ) {
+
+        closeMenu();
+
+    }
+
+});
+
+document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape") {
+
+        closeMenu();
+
+    }
+
+});
+
+/* ==========================================
+   SCROLL REVEAL
+========================================== */
+
+if (
+    "IntersectionObserver" in window &&
+    !window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches
+) {
+
+    document.body.classList.add("reveal-ready");
+
+    const observer = new IntersectionObserver(
+
+        entries => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("visible");
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        },
+
+        {
+            threshold: 0,
+            rootMargin: "0px 0px -30px 0px"
+        }
+
+    );
+
+    document.querySelectorAll(".reveal").forEach(section => {
+
+        observer.observe(section);
+
+    });
+
+}
+
+/* ==========================================
+   IMAGE LIGHTBOX
+========================================== */
+
+const lightbox =
+    document.getElementById("lightbox");
+
+const lightboxImage =
+    document.getElementById("lightboxImage");
+
+const lightboxTitle =
+    document.getElementById("lightboxTitle");
+
+const closeLightbox =
+    document.getElementById("closeLightbox");
+
+const previousImage =
+    document.getElementById("previousImage");
+
+const nextImage =
+    document.getElementById("nextImage");
+
+const toggleZoom =
+    document.getElementById("toggleZoom");
+
+let lastFocusedElement = null;
+let currentImageIndex = 0;
+
+/* Exact Figma frame filenames */
+
+const galleryImages = [
+
+    {
+        src: "Landing page.png",
+        title: "Contexa Landing Page"
+    },
+
+    {
+        src: "Authentication.png",
+        title: "Contexa Authentication"
+    },
+
+    {
+        src: "Dashboard.png",
+        title: "Contexa Dashboard"
+    },
+
+    {
+        src: "Meeting_Details.png",
+        title: "Contexa Meeting Details"
+    },
+
+    {
+        src: "AI_Chat.png",
+        title: "Contexa AI Chat"
+    },
+
+    {
+        src: "Search.png",
+        title: "Contexa Universal Search"
+    },
+
+    {
+        src: "Workspace_Onboarding.png",
+        title: "Contexa Workspace Onboarding"
+    },
+
+    {
+        src: "Meetings_List.png",
+        title: "Contexa Meetings List"
+    },
+
+    {
+        src: "Meeting_Transcript.png",
+        title: "Contexa Meeting Transcript"
+    },
+
+    {
+        src: "Action_Items.png",
+        title: "Contexa Action Items"
+    },
+
+    {
+        src: "User_Flow.png",
+        title: "Contexa User Flow"
+    },
+
+    {
+        src: "Design_System.png",
+        title: "Contexa Design System"
+    },
+
+    {
+        src: "Edge_Cases.png",
+        title: "Contexa Edge Cases"
+    }
+
+];
+
+function showImage(index) {
+
+    currentImageIndex =
+        (index + galleryImages.length) %
+        galleryImages.length;
+
+    const item =
+        galleryImages[currentImageIndex];
+
+    lightboxImage.src = item.src;
+
+    lightboxImage.alt = item.title;
+
+    lightboxTitle.textContent =
+        item.title +
+        " — " +
+        (currentImageIndex + 1) +
+        " / " +
+        galleryImages.length;
+
+    lightboxImage.classList.remove("enlarged");
+
+    toggleZoom.setAttribute(
+        "aria-pressed",
+        "false"
+    );
+
+    lightbox.scrollTop = 0;
+
+}
+
+document.querySelectorAll(".zoom").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const image =
+            button.querySelector("img");
+
+        if (!image || !image.naturalWidth) return;
+
+        lastFocusedElement = button;
+
+        const source =
+            image.getAttribute("src");
+
+        const index =
+            galleryImages.findIndex(
+                item => item.src === source
+            );
+
+        if (index === -1) return;
+
+        showImage(index);
+
+        if (
+            typeof lightbox.showModal === "function"
+        ) {
+
+            lightbox.showModal();
+
+            document.body.style.overflow = "hidden";
+
+        } else {
+
+            window.open(
+                image.src,
+                "_blank",
+                "noopener,noreferrer"
+            );
+
+        }
+
+    });
+
+});
+
+previousImage.addEventListener("click", () => {
+
+    showImage(currentImageIndex - 1);
+
+});
+
+nextImage.addEventListener("click", () => {
+
+    showImage(currentImageIndex + 1);
+
+});
+
+toggleZoom.addEventListener("click", () => {
+
+    const enlarged =
+        lightboxImage.classList.toggle("enlarged");
+
+    toggleZoom.setAttribute(
+        "aria-pressed",
+        String(enlarged)
+    );
+
+});
+
+closeLightbox.addEventListener("click", () => {
+
+    lightbox.close();
+
+});
+
+lightbox.addEventListener("click", event => {
+
+    if (event.target === lightbox) {
+
+        lightbox.close();
+
+    }
+
+});
+
+lightbox.addEventListener("close", () => {
+
+    document.body.style.overflow = "";
+
+    if (lastFocusedElement) {
+
+        lastFocusedElement.focus();
+
+    }
+
+});
+
+document.addEventListener("keydown", event => {
+
+    if (!lightbox.open) return;
+
+    if (event.key === "ArrowRight") {
+
+        event.preventDefault();
+
+        showImage(currentImageIndex + 1);
+
+    }
+
+    if (event.key === "ArrowLeft") {
+
+        event.preventDefault();
+
+        showImage(currentImageIndex - 1);
+
+    }
+
+});
+
+/* ==========================================
+   MISSING IMAGE HANDLING
+========================================== */
+
+function handleMissingImage(image) {
+
+    if (image.dataset.failed === "true") return;
+
+    image.dataset.failed = "true";
+
+    const placeholder =
+        document.createElement("div");
+
+    placeholder.className = "missing-image";
+
+    placeholder.textContent =
+        "Image unavailable: " +
+        decodeURIComponent(
+            image.getAttribute("src") || ""
+        );
+
+    const parent =
+        image.closest(".zoom");
+
+    if (parent) {
+
+        parent.disabled = true;
+
+        parent.style.cursor = "default";
+
+        const icon =
+            parent.querySelector(".zoom-icon");
+
+        if (icon) icon.remove();
+
+    }
+
+    image.replaceWith(placeholder);
+
+    updateProgress();
+
+}
+
+document.querySelectorAll("main img").forEach(image => {
+
+    image.addEventListener("error", () => {
+
+        handleMissingImage(image);
+
+    });
+
+    if (image.complete && !image.naturalWidth) {
+
+        handleMissingImage(image);
+
+    }
+
+    image.addEventListener("load", updateProgress);
+
+});
+
+lightboxImage.addEventListener("error", () => {
+
+    lightboxTitle.textContent =
+        "Image unavailable — " +
+        galleryImages[currentImageIndex].src;
+
+});
+
+</script>
+
+</body>
+</html>
