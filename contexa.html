@@ -19,288 +19,6 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,700&family=Poppins:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-/* ==========================================
-   MOBILE RESPONSIVENESS & OVERFLOW FIX
-========================================== */
-
-html,
-body {
-    width: 100%;
-    max-width: 100%;
-    overflow-x: hidden;
-}
-
-main,
-header,
-section,
-footer {
-    max-width: 100%;
-}
-
-img,
-svg,
-video {
-    max-width: 100%;
-    height: auto;
-}
-
-.hero-card,
-.hero-content,
-.hero-visual,
-.project-meta,
-.info-card,
-.screen-card,
-.feature-block,
-.feature-content,
-.feature-image,
-.evaluation-card,
-.board,
-.prototype-panel {
-    min-width: 0;
-    max-width: 100%;
-}
-
-@media (max-width: 768px) {
-
-    html,
-    body {
-        overflow-x: clip;
-    }
-
-    .container {
-        width: calc(100% - 32px);
-        max-width: calc(100% - 32px);
-        margin-left: auto;
-        margin-right: auto;
-    }
-
-    .hero-card {
-        grid-template-columns: minmax(0, 1fr);
-        padding: 32px 18px 20px;
-        overflow: hidden;
-        gap: 28px;
-    }
-
-    .hero-card::before {
-        display: none;
-    }
-
-    .hero-title {
-        font-size: clamp(32px, 10vw, 48px);
-        letter-spacing: -1.5px;
-        overflow-wrap: anywhere;
-    }
-
-    .hero-subtitle {
-        font-size: 19px;
-        line-height: 1.5;
-    }
-
-    .hero-description {
-        font-size: 14px;
-        overflow-wrap: break-word;
-    }
-
-    .hero-visual {
-        width: 100%;
-        padding: 12px;
-        overflow: hidden;
-    }
-
-    .hero-secondary-screens {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-    }
-
-    .hero-secondary-screens > div {
-        min-width: 0;
-    }
-
-    .card-grid,
-    .card-grid.two,
-    .gallery,
-    .evaluation-grid,
-    .split-layout,
-    .landing-showcase,
-    .feature-block,
-    .feature-block.reverse {
-        grid-template-columns: minmax(0, 1fr);
-        width: 100%;
-    }
-
-    .project-meta {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        padding: 20px;
-        gap: 20px 12px;
-    }
-
-    .meta-value {
-        overflow-wrap: anywhere;
-    }
-
-    .section-title {
-        font-size: clamp(26px, 8vw, 34px);
-        overflow-wrap: break-word;
-    }
-
-    .section-description {
-        width: 100%;
-        overflow-wrap: break-word;
-    }
-
-    .buttons {
-        width: 100%;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 12px;
-    }
-
-    .btn {
-        width: 100%;
-        max-width: 100%;
-        padding: 14px 16px;
-        text-align: center;
-        white-space: normal;
-        font-size: 13px;
-    }
-
-    .tags {
-        max-width: 100%;
-        gap: 8px;
-    }
-
-    .tag {
-        font-size: 11px;
-        padding: 7px 11px;
-        max-width: 100%;
-    }
-
-    .journey {
-        width: 100%;
-        flex-wrap: wrap;
-    }
-
-    .journey-step {
-        max-width: 100%;
-        white-space: normal;
-        font-size: 12px;
-    }
-
-    .feature-block {
-        padding: 16px;
-    }
-
-    .feature-image {
-        width: 100%;
-        padding: 10px;
-        overflow: hidden;
-    }
-
-    .feature-content h3 {
-        font-size: 25px;
-        overflow-wrap: break-word;
-    }
-
-    .screen-card {
-        padding: 14px;
-    }
-
-    .screen-card:hover,
-    .info-card:hover,
-    .evaluation-card:hover {
-        transform: none;
-    }
-
-    .screen-card:hover img {
-        transform: none;
-    }
-
-    .board {
-        width: 100%;
-        padding: 10px;
-        overflow: hidden;
-    }
-
-    .board figcaption {
-        flex-wrap: wrap;
-    }
-
-    .challenge {
-        padding: 24px;
-    }
-
-    .challenge h3 {
-        font-size: 23px;
-        overflow-wrap: break-word;
-    }
-
-    .prototype-panel {
-        padding: 36px 18px;
-    }
-
-    nav {
-        width: 100%;
-        max-width: 100%;
-        padding: 16px 18px;
-    }
-
-    .nav-links {
-        min-width: 0;
-        width: min(260px, calc(100vw - 36px));
-        right: 18px;
-    }
-
-    .lightbox {
-        width: calc(100vw - 24px);
-        max-width: calc(100vw - 24px);
-        padding: 12px;
-    }
-
-    .lightbox-controls {
-        max-width: 100%;
-        flex-wrap: wrap;
-    }
-
-    .lightbox img {
-        max-width: 100%;
-    }
-
-    footer {
-        padding: 55px 20px;
-    }
-}
-
-/* EXTRA SMALL MOBILE SCREENS */
-
-@media (max-width: 360px) {
-
-    .container {
-        width: calc(100% - 24px);
-        max-width: calc(100% - 24px);
-    }
-
-    .hero-card {
-        padding: 26px 14px 16px;
-    }
-
-    .project-meta {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .section-title {
-        font-size: 26px;
-    }
-
-    .info-card,
-    .evaluation-card {
-        padding: 20px;
-    }
-
-    .feature-block {
-        padding: 12px;
-    }
-}
-
 <style>
 
 /* ==========================================
@@ -1765,7 +1483,126 @@ footer .buttons {
     }
 
 }
+/* MOBILE OVERFLOW FIX — desktop styles unchanged */
 
+@media (max-width: 900px) {
+
+    html, body {
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    @supports (overflow: clip) {
+        html, body {
+            overflow-x: clip;
+        }
+    }
+
+    .hero-card,
+    .split-layout,
+    .landing-showcase,
+    .feature-block,
+    .feature-block.reverse {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero-card,
+    .hero-visual,
+    .board,
+    .feature-content,
+    .feature-image,
+    .info-card,
+    .evaluation-card,
+    .screen-card,
+    .prototype-panel,
+    .project-meta,
+    .split-layout > *,
+    .landing-showcase > *,
+    .hero-secondary-screens > *,
+    .feature-point > * {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .hero-card {
+        overflow: hidden;
+    }
+
+    .hero-secondary-screens {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .meta-value,
+    .section-title,
+    .hero-title,
+    .feature-content,
+    .board figcaption,
+    .note {
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .card-grid,
+    .card-grid.two,
+    .evaluation-grid,
+    .gallery {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .nav-links {
+        min-width: 0;
+        width: min(260px, calc(100% - 36px));
+    }
+
+    .btn {
+        max-width: 100%;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .board figcaption {
+        flex-wrap: wrap;
+    }
+
+    .journey-step,
+    .tag {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    .lightbox {
+        max-width: calc(100% - 24px);
+    }
+
+    .lightbox-controls {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .hero-card {
+        padding-inline: 14px;
+    }
+
+    .hero-title {
+        font-size: clamp(30px, 10vw, 36px);
+    }
+
+    .project-meta {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .btn {
+        padding-inline: 16px;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+}
 </style>
 </head>
 
